@@ -1,4 +1,6 @@
-media: img
+media:
+  input: img
+  output: img
 content:
   - name: home
     label: Página Inicial
