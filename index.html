@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1424">
+  <meta name="description" content="Vôlei Fênix — formando atletas, construindo histórias.">
+  <title>Vôlei Fênix</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Vôlei Fênix início">
+        <img src="./assets/phoenix-mark.svg" alt="" class="brand-mark">
+        <span><strong>VÔLEI FÊNIX</strong><small>FORMANDO ATLETAS</small></span>
+      </a>
+      <button class="install-button" id="installButton" hidden>Instalar app</button>
+    </header>
+
+    <main id="app">
+      <section class="hero" id="inicio">
+        <div class="hero-content">
+          <span class="eyebrow">PROJETO ESPORTIVO · ITINGA — LAURO DE FREITAS</span>
+          <h1>Uma equipe.<br><em>Uma paixão.</em><br>Uma Fênix.</h1>
+          <p>Formando atletas, fortalecendo pessoas e construindo histórias dentro e fora da quadra.</p>
+          <div class="hero-actions">
+            <a class="button button-gold" href="#inscricoes">Quero fazer parte</a>
+            <a class="button button-ghost" href="#agenda">Ver agenda</a>
+          </div>
+        </div>
+        <div class="hero-emblem" aria-hidden="true">
+          <img src="./assets/phoenix-mark.svg" alt="">
+          <span>FÊNIX</span>
+          <small>VOLEIBOL</small>
+        </div>
+      </section>
+
+      <section class="quick-stats" aria-label="Destaques">
+        <div><strong>ESPÍRITO</strong><span>de equipe</span></div>
+        <div><strong>EVOLUÇÃO</strong><span>dentro e fora da quadra</span></div>
+        <div><strong>RESPEITO</strong><span>em cada jogo</span></div>
+      </section>
+
+      <section class="content-section" id="agenda">
+        <div class="section-heading"><div><span class="eyebrow">FIQUE POR DENTRO</span><h2>Agenda</h2></div><span class="section-tag">PRÓXIMAS ATIVIDADES</span></div>
+        <div class="card-grid" id="agendaList"></div>
+      </section>
+
+      <section class="content-section" id="elenco">
+        <div class="section-heading"><div><span class="eyebrow">QUEM FAZ ACONTECER</span><h2>Nosso elenco</h2></div><span class="section-tag">ATLETAS FÊNIX</span></div>
+        <div class="roster-note">Os perfis públicos serão publicados com autorização dos atletas ou responsáveis.</div>
+        <div class="roster-grid" id="rosterList"></div>
+      </section>
+
+      <section class="content-section" id="noticias">
+        <div class="section-heading"><div><span class="eyebrow">NA QUADRA E FORA DELA</span><h2>Notícias & resultados</h2></div><span class="section-tag">NOVIDADES</span></div>
+        <div class="news-grid" id="newsList"></div>
+      </section>
+
+      <section class="join-section" id="inscricoes">
+        <div class="join-copy"><span class="eyebrow">VEM SER FÊNIX</span><h2>Seu próximo capítulo começa na quadra.</h2><p>Tem interesse em conhecer a escolinha? Envie seus dados para que a equipe entre em contato.</p></div>
+        <form id="signupForm" class="signup-form">
+          <label>Nome do atleta<input name="athlete" required maxlength="80" placeholder="Nome completo"></label>
+          <label>Idade<input name="age" type="number" min="4" max="99" required placeholder="Idade"></label>
+          <label>Nome do responsável (se menor de 18)<input name="guardian" maxlength="80" placeholder="Nome do responsável"></label>
+          <label>WhatsApp para contato<input name="phone" required inputmode="tel" maxlength="25" placeholder="(71) 99999-9999"></label>
+          <label>Mensagem (opcional)<textarea name="message" rows="3" maxlength="500" placeholder="Conte um pouco sobre seu interesse"></textarea></label>
+          <label class="consent"><input type="checkbox" required> Autorizo o contato sobre esta manifestação de interesse. Entendo que este formulário é apenas uma solicitação inicial.</label>
+          <button class="button button-gold" type="submit">Enviar interesse pelo WhatsApp</button>
+          <small class="form-note">Protótipo: o envio abre uma conversa no WhatsApp. Nenhum dado é armazenado neste site.</small>
+          <p id="formFeedback" class="form-feedback" role="status"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand footer-brand" href="#inicio"><img src="./assets/phoenix-mark.svg" alt=""><span><strong>VÔLEI FÊNIX</strong><small>FORMANDO ATLETAS</small></span></a>
+      <p>© <span id="year"></span> Vôlei Fênix. Todos os direitos reservados.</p>
+      <p class="footer-location">Itinga · Lauro de Freitas · Bahia</p>
+    </footer>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <a href="#inicio"><span>⌂</span>Início</a>
+    <a href="#agenda"><span>▦</span>Agenda</a>
+    <a href="#elenco"><span>♙</span>Elenco</a>
+    <a href="#noticias"><span>▤</span>Notícias</a>
+    <a href="#inscricoes"><span>＋</span>Inscrição</a>
+  </nav>
+  <script src="./app.js"></script>
+</body>
+</html>
