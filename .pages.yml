@@ -1,0 +1,6 @@
+media: img
+content:
+  - name: home
+    label: Página Inicial
+    type: file
+    path: index.html
