@@ -1,38 +1,34 @@
-# Vôlei Fênix — primeiro protótipo
+# Vôlei Fênix Digital
 
-Este é o primeiro esqueleto visual de um site responsivo com estrutura de PWA (aplicativo web instalável).
+Projeto do site institucional e da área Digital do Vôlei Fênix, publicado no Cloudflare Pages.
 
-## O que já funciona
-- Interface responsiva com identidade preto, azul-escuro e dourado.
-- Navegação por seções.
-- Manifesto PWA e service worker para cache básico/offline.
-- Botão de instalação quando o navegador oferece suporte.
-- Formulário de interesse que pode abrir uma conversa no WhatsApp.
+## Estrutura pública
+- `/` — site institucional.
+- `/digital/` — portal Vôlei Fênix Digital.
+- `/digital/desafios.html` — central de desafios.
+- `/digital/desafios/` — Fênix Arena.
 
-## O que ainda é demonstração
-Agenda, elenco e notícias usam conteúdo ilustrativo. Ainda não existe banco de dados, login, painel administrativo ou envio privado de comunicados. O formulário não armazena dados; ele prepara uma mensagem para o WhatsApp depois de configurado.
+## PWA
+O projeto está preparado como Progressive Web App (PWA):
+- Manifesto em `manifest.webmanifest`, com escopo na raiz do domínio.
+- Ícones de instalação em `assets/icon-192.png`, `assets/icon-512.png` e `assets/icon-maskable-512.png`.
+- Registro do service worker em `pwa.js`.
+- Cache inicial das páginas principais, jogos e imagens em `sw.js`.
+- Estratégia de navegação online primeiro e fallback para conteúdo em cache quando estiver offline.
+- Botão de instalação com suporte ao prompt nativo do navegador e instruções para instalação manual.
 
-## Antes de publicar
-1. Abra `app.js` e configure `WHATSAPP_NUMBER` com o número oficial no formato internacional, apenas números (ex.: `5571999999999`).
-2. Substitua os conteúdos ilustrativos por informações aprovadas pelo projeto.
-3. Adicione ícones PNG reais `assets/icon-192.png` e `assets/icon-512.png` para a instalação PWA ficar completa.
-4. Faça testes em celular e computador.
-5. Para instalação PWA, publique em HTTPS.
+## Publicação no Cloudflare Pages
+1. Envie todos os arquivos e pastas deste projeto para a raiz do repositório GitHub, mantendo a estrutura.
+2. Faça commit na branch de produção (`main`, se essa for a branch configurada no Cloudflare Pages).
+3. Aguarde o deployment ficar concluído no Cloudflare Pages.
+4. Acesse `https://volei-fenix-digital.pages.dev/` em HTTPS.
+5. No Android, abra pelo Chrome e use o botão **Instalar aplicativo** ou o menu do navegador > **Instalar app**.
+6. No iPhone/iPad, abra no Safari, toque em Compartilhar e escolha **Adicionar à Tela de Início**.
 
-## Testar localmente
-A forma simples é usar um servidor local (não abrir o HTML diretamente como arquivo). Com Python instalado:
-```bash
-python -m http.server 8000
-```
-Depois abra `http://localhost:8000`.
+## Atualizações e modo offline
+Quando houver uma nova versão do site, o service worker utilizará um novo nome de cache e substituirá o cache anterior na ativação. A primeira visita precisa de internet para baixar os arquivos. Recursos externos, como fontes hospedadas por terceiros e funcionalidades que dependam de conexão, podem não estar disponíveis offline.
 
-## Publicação gratuita
-Pode ser hospedado em serviços com plano gratuito, como GitHub Pages ou Firebase Hosting, respeitando os limites e condições vigentes. Para recursos de backend, autenticação e banco de dados, integrar Supabase ou Firebase numa próxima etapa.
-
-## Próximas etapas de desenvolvimento
-1. Criar identidade definitiva e ícones do aplicativo.
-2. Definir perfis e permissões (público, atleta/responsável, professor/admin).
-3. Integrar banco de dados e autenticação.
-4. Criar painel administrativo.
-5. Implementar comunicados privados com regras de acesso.
-6. Revisar privacidade, consentimentos e LGPD antes de cadastrar menores.
+## Observações
+- A PWA é o mesmo site adaptado para instalação; não é um APK e não exige publicação na Play Store.
+- O funcionamento offline depende de cada conteúdo ter sido visitado ou incluído no cache. Conteúdo dinâmico ou remoto continua dependendo de conexão.
+- O projeto não implementa contas, sincronização de progresso entre aparelhos ou ranking online.
