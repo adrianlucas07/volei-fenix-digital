@@ -894,35 +894,68 @@ footer small {
 }
 
 /* Luz dourada animada no banner */
+/* EFEITO DE BRASAS DOURADAS */
 .hero::before {
   content: "";
   position: absolute;
-  width: 450px;
-  height: 450px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(214,173,88,.13),
-    transparent 70%
-  );
-  top: 5%;
-  right: 5%;
-  pointer-events: none;
-  animation: goldenLight 8s ease-in-out infinite alternate;
+  inset: 0;
   z-index: 1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(240,211,142,.8) 1px, transparent 3px),
+    radial-gradient(circle, rgba(214,173,88,.7) 2px, transparent 4px),
+    radial-gradient(circle, rgba(255,255,255,.5) 1px, transparent 3px),
+    radial-gradient(ellipse, rgba(214,173,88,.13), transparent 65%);
+  background-size:
+    170px 190px,
+    230px 260px,
+    290px 310px,
+    100% 100%;
+  background-position:
+    20px 30px,
+    100px 150px,
+    50px 80px,
+    center;
+  animation: phoenixEmbers 14s linear infinite;
 }
 
-@keyframes goldenLight {
-  from {
-    transform: translate(-20px, 10px) scale(.9);
-    opacity: .5;
+@keyframes phoenixEmbers {
+  0% {
+    background-position:
+      20px 30px,
+      100px 150px,
+      50px 80px,
+      center;
   }
+  100% {
+    background-position:
+      20px -350px,
+      100px -250px,
+      50px -450px,
+      center;
+  }
+}
+
+/* BRILHO NO NOME FÊNIX */
+.hero h1 em {
+  background: linear-gradient(
+    110deg,
+    #d6ad58 20%,
+    #fff0bd 45%,
+    #d6ad58 70%
+  );
+  background-size: 200% auto;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: phoenixShine 4s linear infinite;
+}
+
+@keyframes phoenixShine {
   to {
-    transform: translate(20px, -15px) scale(1.2);
-    opacity: 1;
+    background-position: 200% center;
   }
 }
-
 /* Botões com brilho */
 .button {
   position: relative;
