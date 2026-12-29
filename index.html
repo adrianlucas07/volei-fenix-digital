@@ -1053,6 +1053,8 @@ footer small {
 }
 
 /* Reflexo dourado nas imagens */
+/* Reflexo dourado — aparece somente no hover */
+
 .team-image::before,
 .gallery-tile::before,
 .feature-photo::before,
@@ -1064,6 +1066,7 @@ footer small {
   left: -100%;
   width: 45%;
   height: 200%;
+
   background: linear-gradient(
     90deg,
     transparent,
@@ -1071,9 +1074,21 @@ footer small {
     rgba(255,255,255,.12),
     transparent
   );
+
   transform: rotate(25deg);
-  transition: left .9s ease;
+  opacity: 0;
   pointer-events: none;
+}
+
+/* Ativa o reflexo apenas ao passar o mouse */
+
+.team-card:hover .team-image::before,
+.gallery-tile:hover::before,
+.feature-photo:hover::before,
+.structure-photo:hover::before {
+  opacity: 1;
+  left: 150%;
+  transition: left .9s ease, opacity .2s ease;
 }
 
 /* Movimento do reflexo */
