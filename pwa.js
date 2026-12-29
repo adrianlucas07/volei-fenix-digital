@@ -1,6 +1,6 @@
 (() => {
   // O botão de instalação aparece somente nas áreas Digital e Desafios.
-  // A página institucional principal e o jogo Fênix Arena ficam sem esse botão.
+  // A página institucional principal fica sem esse botão.
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
   const allowedPages = ['/digital', '/digital/index.html', '/digital/desafios.html'];
   if (!allowedPages.includes(path)) return;

@@ -1,12 +1,10 @@
-const CACHE_NAME = 'volei-fenix-digital-v4';
+const CACHE_NAME = 'volei-fenix-digital-v7';
 const CORE_ASSETS = [
   '/',
   '/index.html',
   '/digital/',
   '/digital/index.html',
   '/digital/desafios.html',
-  '/digital/desafios/',
-  '/digital/desafios/index.html',
   '/manifest.webmanifest',
   '/pwa.js',
   '/styles.css',
@@ -55,6 +53,8 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  // A API é dinâmica e autenticada: nunca deve entrar no cache offline.
+  if (url.pathname.startsWith('/api/')) return;
 
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
