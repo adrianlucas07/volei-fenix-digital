@@ -999,32 +999,119 @@ footer small {
   left: 150%;
 }
 
-/* Fotografias com zoom suave */
+/* =====================================
+   FOTOGRAFIAS — EFEITO CINEMATOGRÁFICO
+===================================== */
+
+/* Preparação dos cards */
+.team-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform .5s cubic-bezier(.2,.8,.2,1),
+    border-color .5s ease,
+    box-shadow .5s ease;
+}
+
+/* Zoom das imagens */
 .team-image,
 .gallery-tile,
 .feature-photo,
 .structure-photo {
-  transition: background-size .7s ease, filter .5s ease;
+  background-size: 100% 100%;
+  transition:
+    background-size .9s cubic-bezier(.2,.8,.2,1),
+    filter .7s ease;
 }
 
+/* Aproximação */
 .team-card:hover .team-image,
 .gallery-tile:hover,
 .feature-photo:hover,
 .structure-photo:hover {
-  filter: brightness(1.12);
-  background-size: 108%;
+  background-size: 115% 115%;
+  filter: brightness(1.18) contrast(1.05);
 }
 
-/* Cards */
-.team-card {
-  transition: transform .4s ease, border-color .4s ease,
-              box-shadow .4s ease;
+/* Reflexo dourado nas imagens */
+.team-image::before,
+.gallery-tile::before,
+.feature-photo::before,
+.structure-photo::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: -50%;
+  left: -100%;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(240,211,142,.28),
+    rgba(255,255,255,.12),
+    transparent
+  );
+  transform: rotate(25deg);
+  transition: left .9s ease;
+  pointer-events: none;
 }
 
+/* Movimento do reflexo */
+.team-card:hover .team-image::before,
+.gallery-tile:hover::before,
+.feature-photo:hover::before,
+.structure-photo:hover::before {
+  left: 150%;
+}
+
+/* Iluminação dos cards */
 .team-card:hover {
-  box-shadow: 0 15px 35px rgba(0,0,0,.25);
+  transform: translateY(-10px);
+  border-color: var(--gold);
+  box-shadow:
+    0 15px 40px rgba(0,0,0,.35),
+    0 0 22px rgba(214,173,88,.16);
 }
 
+/* Texto com mais destaque */
+.team-card-copy h3 {
+  transition: color .4s ease;
+}
+
+.team-card:hover .team-card-copy h3 {
+  color: var(--gold-light);
+}
+
+/* Movimento nas legendas */
+.gallery-tile span,
+.photo-label,
+.structure-photo span {
+  transition: transform .5s ease, color .5s ease;
+}
+
+.gallery-tile:hover span,
+.feature-photo:hover .photo-label,
+.structure-photo:hover span {
+  transform: translateY(-6px);
+  color: var(--gold-light);
+}
+
+/* Celulares */
+@media (hover: none) {
+  .team-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .team-card:hover .team-image,
+  .gallery-tile:hover,
+  .feature-photo:hover,
+  .structure-photo:hover {
+    background-size: 100% 100%;
+    filter: none;
+  }
+}
 /* Valores */
 .values article {
   transition: transform .35s ease;
