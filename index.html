@@ -369,6 +369,142 @@ button { font: inherit; }
 }
 .feature-info li::before { content: "✦"; color: var(--gold); margin-right: 12px; }
 
+/* FÊNIX DIGITAL */
+.digital-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 85% 20%, rgba(214,173,88,.12), transparent 38%),
+    linear-gradient(125deg, #142b49 0%, #101a2a 48%, #080d17 100%);
+  border-top: 1px solid rgba(214,173,88,.22);
+  border-bottom: 1px solid rgba(214,173,88,.18);
+}
+.digital-section::before {
+  content: "FÊNIX";
+  position: absolute;
+  z-index: -1;
+  right: -25px;
+  bottom: -65px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(150px, 27vw, 360px);
+  line-height: .8;
+  font-weight: 900;
+  letter-spacing: -8px;
+  color: rgba(255,255,255,.025);
+  pointer-events: none;
+}
+.digital-inner {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 65px;
+  align-items: center;
+}
+.digital-copy .section-kicker { margin-bottom: 25px; }
+.digital-copy h2 {
+  max-width: 720px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(43px, 6vw, 76px);
+  line-height: .94;
+  font-weight: 900;
+}
+.digital-copy h2 span { color: var(--gold); }
+.digital-copy > p {
+  max-width: 650px;
+  margin-top: 25px;
+  color: #c2cad5;
+  font-size: 14px;
+  line-height: 1.95;
+}
+.digital-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px 20px;
+  margin-top: 28px;
+  list-style: none;
+}
+.digital-features li {
+  color: #e0e4ea;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.digital-features li::before {
+  content: "✦";
+  color: var(--gold);
+  margin-right: 9px;
+}
+.digital-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+  margin-top: 34px;
+}
+.digital-actions .button { justify-content: center; }
+.digital-secondary {
+  color: var(--gold-light);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .6px;
+  transition: color .25s ease, transform .25s ease;
+}
+.digital-secondary:hover { color: white; transform: translateX(4px); }
+.digital-side {
+  position: relative;
+  padding: 34px;
+  border: 1px solid rgba(214,173,88,.35);
+  background: linear-gradient(145deg, rgba(255,255,255,.065), rgba(255,255,255,.018));
+  box-shadow: 0 22px 65px rgba(0,0,0,.22);
+}
+.digital-side::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 34px;
+  width: 58px;
+  height: 3px;
+  background: var(--gold);
+}
+.digital-side-label {
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+.digital-side h3 {
+  margin: 18px 0 12px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 36px;
+  line-height: 1;
+}
+.digital-side p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+.digital-side-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(214,173,88,.45);
+  border-radius: 50%;
+  color: var(--gold-light);
+  font-size: 34px;
+  box-shadow: 0 0 28px rgba(214,173,88,.1), inset 0 0 20px rgba(214,173,88,.06);
+}
+.digital-side-foot {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--gold-light);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
 /* TEAMS */
 .teams { background: #101a2a; padding-left: 6%; padding-right: 6%; }
 .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
@@ -607,6 +743,38 @@ footer small {
   padding-top: 20px;
 }
 
+/* BOTÃO FLUTUANTE FÊNIX DIGITAL */
+.digital-float {
+  position: fixed;
+  right: max(22px, env(safe-area-inset-right));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 0 19px;
+  border: 1px solid rgba(8,13,23,.2);
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: var(--black);
+  box-shadow: 0 8px 26px rgba(0,0,0,.35), 0 0 20px rgba(214,173,88,.16);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .3px;
+  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+}
+.digital-float:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0,0,0,.4), 0 0 24px rgba(214,173,88,.3);
+  filter: brightness(1.04);
+}
+.digital-float:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 4px;
+}
+
 /* ANIMAÇÕES PREMIUM */
 .site-header { animation: headerEnter .8s ease both; }
 @keyframes headerEnter {
@@ -754,6 +922,19 @@ footer small {
   .contact-panel { padding: 24px; }
   footer { flex-direction: column; align-items: flex-start; }
 
+  .digital-inner { grid-template-columns: 1fr; gap: 38px; }
+  .digital-section { padding-top: 78px; padding-bottom: 78px; }
+  .digital-side { padding: 27px; }
+  .digital-features { grid-template-columns: 1fr; gap: 12px; }
+  .digital-actions { align-items: flex-start; flex-direction: column; gap: 18px; }
+  .digital-float {
+    right: 14px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    min-height: 44px;
+    padding: 0 15px;
+    font-size: 10px;
+  }
+
   /* Em telas touch, não deixar efeitos de hover presos */
   .team-card:hover {
     transform: none;
@@ -770,6 +951,15 @@ footer small {
   .button:hover { transform: none; box-shadow: none; }
   .button-gold:hover { background: var(--gold); filter: none; }
   .button-outline:hover { background: transparent; color: var(--gold); }
+  .digital-float:hover { transform: none; box-shadow: 0 8px 26px rgba(0,0,0,.35), 0 0 20px rgba(214,173,88,.16); }
+}
+
+@media (max-width: 420px) {
+  .digital-float {
+    min-height: 42px;
+    padding: 0 13px;
+    font-size: 9px;
+  }
 }
 
 /* Acessibilidade */
@@ -807,6 +997,7 @@ footer small {
   <nav class="main-nav">
     <a href="#sobre">O projeto</a>
     <a href="#formacao">Formação</a>
+    <a href="/digital/">Fênix Digital ↗</a>
     <a href="#equipes">Equipes</a>
     <a href="#estrutura">Estrutura</a>
     <a href="#contato" class="nav-cta">Fale conosco</a>
@@ -874,9 +1065,38 @@ footer small {
   </div>
 </section>
 
+<section class="digital-section section" id="fenix-digital">
+  <div class="container digital-inner">
+    <div class="digital-copy reveal">
+      <div class="section-kicker">03 — CONHECIMENTO ALÉM DA QUADRA</div>
+      <h2>O FÊNIX TAMBÉM SE APRENDE <span>FORA DA QUADRA.</span></h2>
+      <p>O Vôlei Fênix Digital é uma plataforma gratuita e aberta ao público, criada para ampliar o acesso ao conhecimento e à aprendizagem do voleibol. Um espaço para atletas, treinadores, estudantes, professores e apaixonados pelo esporte aprenderem no próprio ritmo.</p>
+      <ul class="digital-features">
+        <li>Conteúdos educativos</li>
+        <li>Biblioteca técnica</li>
+        <li>Regras e arbitragem</li>
+        <li>Ciência do esporte</li>
+        <li>Preparação física</li>
+        <li>Desafios interativos</li>
+      </ul>
+      <div class="digital-actions">
+        <a class="button button-gold" href="/digital/">ACESSAR O FÊNIX DIGITAL ↗</a>
+        <a class="digital-secondary" href="/digital/desafios.html">Explorar os desafios interativos ↗</a>
+      </div>
+    </div>
+    <aside class="digital-side reveal" aria-label="Sobre a plataforma Fênix Digital">
+      <div class="digital-side-mark" aria-hidden="true">🏐</div>
+      <div class="digital-side-label">APRENDER • PRATICAR • EVOLUIR</div>
+      <h3>O conhecimento também transforma o jogo.</h3>
+      <p>Uma extensão do projeto Vôlei Fênix, conectando informação, formação esportiva e curiosidade em um ambiente digital acessível a todos.</p>
+      <div class="digital-side-foot">ACESSO GRATUITO · ABERTO AO PÚBLICO</div>
+    </aside>
+  </div>
+</section>
+
 <section class="teams section" id="equipes">
   <div class="container">
-    <div class="section-kicker">03 — DENTRO DE QUADRA</div>
+    <div class="section-kicker">04 — DENTRO DE QUADRA</div>
     <div class="section-heading">
       <h2>UM SÓ PROPÓSITO.<br><span>DIFERENTES DESAFIOS.</span></h2>
       <p>O Fênix reúne atletas e equipes em diferentes momentos da trajetória esportiva.</p>
@@ -906,7 +1126,7 @@ footer small {
 
 <section class="structure section dark-section" id="estrutura">
   <div class="container">
-    <div class="section-kicker">04 — NOSSA ESTRUTURA</div>
+    <div class="section-kicker">05 — NOSSA ESTRUTURA</div>
     <div class="structure-grid">
       <div>
         <h2>UM PROJETO<br>QUE <span>SE MOVE.</span></h2>
@@ -920,7 +1140,7 @@ footer small {
 
 <section class="gallery section">
   <div class="container">
-    <div class="section-kicker">05 — MOMENTOS FÊNIX</div>
+    <div class="section-kicker">06 — MOMENTOS FÊNIX</div>
     <div class="gallery-heading">
       <h2>HISTÓRIAS QUE<br><span>ACONTECEM EM QUADRA.</span></h2>
       <p>Treinos, jogos, conquistas e momentos que merecem ser lembrados.</p>
@@ -935,7 +1155,7 @@ footer small {
 
 <section class="contact section dark-section" id="contato">
   <div class="container">
-    <div class="section-kicker">06 — VEM COM A GENTE</div>
+    <div class="section-kicker">07 — VEM COM A GENTE</div>
     <div class="contact-grid">
       <div>
         <h2>SUA PRÓXIMA<br>HISTÓRIA COMEÇA<br><span>AQUI.</span></h2>
@@ -962,6 +1182,8 @@ footer small {
   <small>© <span id="year"></span> Vôlei Fênix. Todos os direitos reservados.</small>
 </footer>
 
+<a class="digital-float" href="/digital/" aria-label="Acessar Vôlei Fênix Digital">🏐 Fênix Digital ↗</a>
+
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -986,6 +1208,7 @@ document.querySelectorAll('.main-nav a').forEach(function(link) {
 const revealElements = document.querySelectorAll(
   '.section-kicker, .section-heading, .intro-grid, ' +
   '.values article, .feature-photo, .feature-info, ' +
+  '.digital-copy, .digital-side, ' +
   '.team-card, .statement p, .structure-grid, ' +
   '.staff-strip, .gallery-heading, .gallery-tile, ' +
   '.contact-grid'
