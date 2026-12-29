@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d17">
+  <meta name="description" content="Vôlei Fênix Digital — aprenda, estude e evolua no voleibol.">
+  <title>Vôlei Fênix Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--black:#080d17;--dark:#101a2a;--panel:#111e30;--blue:#142b49;--gold:#d6ad58;--gold-light:#f0d38e;--white:#f7f7f4;--muted:#aab2bf;--line:rgba(240,211,142,.16);--radius:22px;--shadow:0 20px 55px rgba(0,0,0,.28)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:var(--white);font-family:Manrope,Arial,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}.topbar{position:sticky;top:0;z-index:20;background:rgba(8,13,23,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em}.brand img{width:45px;height:45px;object-fit:contain}.brand small{display:block;color:var(--gold);font-size:10px;letter-spacing:.22em;text-transform:uppercase}.navlinks{display:flex;align-items:center;gap:24px;color:#d5d9e0;font-size:13px;font-weight:700}.navlinks a:hover{color:var(--gold-light)}.navback{border:1px solid var(--line);border-radius:999px;padding:9px 15px;color:var(--gold-light);font-size:12px;font-weight:800}.hero{position:relative;overflow:hidden;padding:90px 0 76px;background:radial-gradient(ellipse at 82% 15%,rgba(214,173,88,.16),transparent 32%),radial-gradient(ellipse at 5% 90%,rgba(20,43,73,.85),transparent 42%),linear-gradient(135deg,#080d17,#0d1727 60%,#101a2a)}.hero:after{content:"";position:absolute;width:440px;height:440px;border:1px solid rgba(214,173,88,.12);border-radius:50%;right:-120px;top:-190px;box-shadow:0 0 0 35px rgba(214,173,88,.025),0 0 0 75px rgba(214,173,88,.02)}.hero-inner{position:relative;z-index:1;max-width:790px}.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold-light);font-size:11px;font-weight:800;letter-spacing:.23em;text-transform:uppercase}.eyebrow:before{content:"";width:27px;height:2px;background:var(--gold)}h1,h2,h3,p{margin-top:0}.hero h1{font-family:"Barlow Condensed",sans-serif;font-size:clamp(52px,9vw,100px);line-height:.91;text-transform:uppercase;letter-spacing:.015em;margin:22px 0}.hero h1 span{color:var(--gold-light);text-shadow:0 0 30px rgba(214,173,88,.18)}.hero p{max-width:620px;color:#c0c7d1;font-size:16px}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 19px;border-radius:999px;font-size:13px;font-weight:800;transition:.25s;border:1px solid transparent;cursor:pointer}.btn-primary{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#15120b;box-shadow:0 8px 25px rgba(214,173,88,.16)}.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(214,173,88,.25)}.btn-ghost{border-color:rgba(240,211,142,.3);color:var(--gold-light)}.btn-ghost:hover{background:rgba(214,173,88,.08)}.quickstats{display:flex;flex-wrap:wrap;gap:28px;margin-top:44px;color:var(--muted);font-size:12px}.quickstats strong{display:block;color:var(--white);font-size:18px}.section{padding:74px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:28px}.section-head h2{font-family:"Barlow Condensed",sans-serif;font-size:clamp(36px,5vw,52px);line-height:1;margin:10px 0 0;text-transform:uppercase}.section-head p{max-width:490px;color:var(--muted);font-size:13px;margin:0}.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.module{position:relative;min-height:270px;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);padding:28px;background:linear-gradient(145deg,rgba(20,43,73,.88),rgba(16,26,42,.96));box-shadow:var(--shadow);transition:.3s}.module:hover{transform:translateY(-5px);border-color:rgba(240,211,142,.42)}.module-number{font-family:"Barlow Condensed",sans-serif;color:rgba(240,211,142,.2);font-size:76px;font-weight:800;line-height:1}.module-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:rgba(214,173,88,.12);border:1px solid rgba(214,173,88,.24);color:var(--gold-light);font-size:23px;margin:15px 0}.module h3{font-family:"Barlow Condensed",sans-serif;font-size:33px;text-transform:uppercase;margin:0 0 8px}.module p{color:#b8c1ce;font-size:13px;max-width:440px}.module .module-link{display:inline-flex;margin-top:12px;color:var(--gold-light);font-size:12px;font-weight:800;letter-spacing:.04em}.module .module-link span{margin-left:8px;transition:.2s}.module:hover .module-link span{transform:translateX(5px)}.module-bg{position:absolute;right:-25px;bottom:-70px;font-size:190px;opacity:.045;pointer-events:none}.library{background:linear-gradient(180deg,rgba(16,26,42,.35),rgba(16,26,42,.72));border-top:1px solid rgba(255,255,255,.035);border-bottom:1px solid rgba(255,255,255,.035)}.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:24px 0}.searchbox{position:relative;flex:1 1 260px}.searchbox input{width:100%;background:#0c1523;border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 44px;color:var(--white);outline:none}.searchbox input:focus{border-color:var(--gold)}.searchbox span{position:absolute;left:15px;top:11px;color:var(--gold-light);font-size:18px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:transparent;color:#c6cbd3;padding:10px 14px;border-radius:999px;font-size:11px;font-weight:800;cursor:pointer}.filter.active,.filter:hover{background:rgba(214,173,88,.13);border-color:rgba(214,173,88,.48);color:var(--gold-light)}.content-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.content-card{background:linear-gradient(145deg,#122239,#0e1827);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:21px;display:flex;flex-direction:column;min-height:215px;transition:.25s}.content-card:hover{border-color:rgba(214,173,88,.35);transform:translateY(-3px)}.tag{display:inline-flex;align-self:flex-start;border:1px solid rgba(214,173,88,.25);color:var(--gold-light);border-radius:999px;padding:5px 9px;font-size:9px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}.content-card h3{font-size:17px;line-height:1.3;margin:15px 0 8px}.content-card p{font-size:12px;color:var(--muted);margin-bottom:18px}.card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:auto;color:#8e9aab;font-size:10px}.card-bottom button{background:none;border:0;color:var(--gold-light);font-size:11px;font-weight:800;cursor:pointer;padding:5px}.empty{grid-column:1/-1;padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:18px}.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px}.level{border:1px solid var(--line);border-radius:16px;padding:18px;background:rgba(8,13,23,.45)}.level strong{display:block;color:var(--gold-light);font-family:"Barlow Condensed",sans-serif;font-size:22px;text-transform:uppercase}.level span{font-size:11px;color:var(--muted)}.callout{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:30px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(110deg,rgba(214,173,88,.1),rgba(20,43,73,.35))}.callout h2{font-family:"Barlow Condensed",sans-serif;font-size:32px;text-transform:uppercase;margin:0 0 5px}.callout p{color:var(--muted);font-size:12px;margin:0}.footer{padding:30px 0;color:#7f8b9c;font-size:11px;border-top:1px solid var(--line)}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.76);display:none;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal-box{width:min(620px,100%);max-height:85vh;overflow:auto;background:#101c2d;border:1px solid rgba(240,211,142,.3);border-radius:22px;padding:27px;box-shadow:var(--shadow)}.modal-top{display:flex;justify-content:space-between;gap:15px;align-items:start}.modal-top h2{font-family:"Barlow Condensed",sans-serif;font-size:34px;text-transform:uppercase;margin:12px 0}.close{background:rgba(255,255,255,.08);border:0;color:white;border-radius:50%;width:35px;height:35px;cursor:pointer;font-size:20px}.modal-body{color:#c5ccd6;font-size:14px}.modal-body h3{color:var(--gold-light);font-size:15px;margin:22px 0 7px}.modal-body ul{padding-left:20px}.modal-body li{margin:6px 0}.notice{font-size:11px;color:#8f9bad;margin-top:20px;padding-top:15px;border-top:1px solid var(--line)}
+    @media(max-width:800px){.navlinks{gap:13px}.navlinks a:nth-child(2){display:none}.content-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head{display:block}.section-head p{margin-top:12px}.callout{align-items:flex-start;flex-direction:column}}
+    @media(max-width:560px){.wrap{width:min(100% - 28px,1160px)}.nav{min-height:66px}.brand img{width:38px;height:38px}.brand{font-size:13px}.navlinks{font-size:11px;gap:10px}.navback{padding:8px 10px;font-size:10px}.hero{padding:70px 0 58px}.hero p{font-size:14px}.quickstats{gap:18px}.section{padding:55px 0}.module-grid,.content-grid,.levels{grid-template-columns:1fr}.module{min-height:235px;padding:23px}.module-number{font-size:60px}.toolbar{align-items:stretch}.filters{width:100%}.filter{flex:1}.content-card{min-height:190px}.callout{padding:23px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#inicio" aria-label="Vôlei Fênix Digital - início">
+        <img src="../assets/logo.jpg.png" alt="Logo Vôlei Fênix" onerror="this.style.display='none'">
+        <span>VÔLEI FÊNIX<small>DIGITAL</small></span>
+      </a>
+      <nav class="navlinks" aria-label="Navegação principal">
+        <a href="#modulos">Áreas de estudo</a>
+        <a href="#biblioteca">Conteúdos</a>
+        <a href="../index.html" class="navback">Site principal ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap hero-inner">
+        <span class="eyebrow">Conhecimento que transforma o jogo</span>
+        <h1>Aprenda. Treine.<br><span>Evolua no vôlei.</span></h1>
+        <p>Um espaço aberto e gratuito para aprender os fundamentos do voleibol e aprofundar seus conhecimentos técnicos. Conteúdo para quem está começando e para quem quer enxergar o jogo além da bola.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#modulos">Explorar plataforma <span>→</span></a>
+          <a class="btn btn-ghost" href="#biblioteca">Buscar conteúdo</a>
+        </div>
+        <div class="quickstats">
+          <div><strong>100% gratuito</strong>Acesso livre</div>
+          <div><strong>2 áreas</strong>De aprendizagem</div>
+          <div><strong>Onde quiser</strong>Celular ou computador</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="modulos">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow">Comece por aqui</span><h2>Escolha sua jornada</h2></div>
+          <p>Do primeiro contato com a bola ao estudo dos detalhes que fazem a diferença dentro de quadra.</p>
+        </div>
+        <div class="module-grid">
+          <a class="module" href="#escola" onclick="setArea('escola')">
+            <div class="module-number">01</div><div class="module-icon">🏐</div>
+            <h3>Escola do Vôlei</h3>
+            <p>Aprenda os fundamentos, entenda os movimentos e construa uma base sólida no voleibol.</p>
+            <span class="module-link">ACESSAR A ESCOLA <span>→</span></span><div class="module-bg">🏐</div>
+          </a>
+          <a class="module" href="#biblioteca" onclick="setArea('biblioteca')">
+            <div class="module-number">02</div><div class="module-icon">📚</div>
+            <h3>Biblioteca Técnica</h3>
+            <p>Estude sistemas, tática, posicionamento e conceitos para compreender melhor o jogo.</p>
+            <span class="module-link">ABRIR BIBLIOTECA <span>→</span></span><div class="module-bg">📖</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section library" id="biblioteca">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow">Explore e descubra</span><h2>Central de conteúdos</h2></div>
+          <p>Use a busca ou os filtros para encontrar um tema. Os materiais iniciais são uma estrutura de partida que será ampliada com aulas completas.</p>
+        </div>
+        <div class="toolbar">
+          <label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="Buscar fundamento, técnica, sistema..." aria-label="Buscar conteúdo"></label>
+          <div class="filters" role="group" aria-label="Filtrar por área">
+            <button class="filter active" data-filter="todos">Tudo</button>
+            <button class="filter" data-filter="escola">Escola do Vôlei</button>
+            <button class="filter" data-filter="biblioteca">Biblioteca Técnica</button>
+          </div>
+        </div>
+        <div class="content-grid" id="contentGrid" aria-live="polite"></div>
+        <div class="levels">
+          <div class="level"><strong>Iniciante</strong><span>Primeiros passos e fundamentos básicos.</span></div>
+          <div class="level"><strong>Intermediário</strong><span>Desenvolvimento técnico e leitura do jogo.</span></div>
+          <div class="level"><strong>Avançado</strong><span>Aplicação tática e aprofundamento.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="escola">
+      <div class="wrap">
+        <div class="callout">
+          <div><h2>O próximo ponto começa aqui.</h2><p>Estude no seu ritmo, revise os conceitos e leve o aprendizado para a quadra.</p></div>
+          <a class="btn btn-primary" href="#biblioteca" onclick="setArea('escola')">Ver conteúdos da escola →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap footer-inner"><span>© <span id="year"></span> Vôlei Fênix Digital</span><span>Itinga — Lauro de Freitas — BA · Formando atletas, construindo histórias.</span><a href="../index.html">Voltar ao site Vôlei Fênix ↗</a></div></footer>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box"><div class="modal-top"><div><span class="eyebrow" id="modalTag">Conteúdo</span><h2 id="modalTitle">Título</h2></div><button class="close" id="closeModal" aria-label="Fechar">×</button></div><div class="modal-body" id="modalBody"></div></div>
+  </div>
+
+  <script>
+    const contents = [
+      {id:1,area:'escola',category:'Fundamentos',level:'Iniciante',title:'Manchete: a base da recepção',desc:'Entenda a posição corporal, a plataforma dos braços e o controle da bola.',body:'<p>A manchete é um dos principais recursos de recepção e defesa. O objetivo é criar uma plataforma firme e direcionar a bola com controle para o levantador.</p><h3>Pontos de atenção</h3><ul><li>Afaste os pés aproximadamente na largura dos ombros e flexione os joelhos.</li><li>Una as mãos e mantenha os braços estendidos, formando uma plataforma estável.</li><li>Faça o ajuste de deslocamento com as pernas; evite golpear a bola apenas com os braços.</li><li>Direcione a plataforma para o alvo e mantenha o equilíbrio após o contato.</li></ul><h3>Para praticar</h3><p>Comece lançando a bola para si mesmo e realizando manchetes controladas. Depois, pratique em dupla, buscando manter uma sequência de passes.</p>'},
+      {id:2,area:'escola',category:'Fundamentos',level:'Iniciante',title:'Toque: precisão no levantamento',desc:'Conheça a posição das mãos, o contato com a bola e a direção do passe.',body:'<p>O toque é utilizado principalmente para preparar o ataque. A qualidade do levantamento depende do posicionamento do corpo, do contato adequado e da intenção de direção.</p><h3>Pontos de atenção</h3><ul><li>Posicione-se atrás e embaixo da bola sempre que possível.</li><li>Mantenha as mãos acima da testa, com dedos afastados e relaxados.</li><li>Use a extensão coordenada de pernas e braços para impulsionar a bola.</li><li>Evite prender ou conduzir a bola; o contato deve ser breve e controlado.</li></ul><h3>Para praticar</h3><p>Faça toques para cima, individualmente, e depois em dupla. Priorize a regularidade antes de aumentar a distância.</p>'},
+      {id:3,area:'escola',category:'Fundamentos',level:'Iniciante',title:'Saque por baixo e saque por cima',desc:'Compare os movimentos e entenda como iniciar o rally com controle.',body:'<p>O saque coloca a bola em jogo e também pode ser uma ação ofensiva. O saque por baixo costuma facilitar o primeiro contato com o fundamento; o saque por cima exige coordenação e controle maiores.</p><h3>Progressão sugerida</h3><ul><li>Treine o lançamento ou posicionamento da bola sem realizar o golpe.</li><li>Pratique o contato parado, buscando acertar uma região ampla da quadra.</li><li>Inclua deslocamento e rotina de preparação.</li><li>Aumente a precisão antes de buscar potência.</li></ul>'},
+      {id:4,area:'escola',category:'Movimentação',level:'Intermediário',title:'Deslocamento e posição de expectativa',desc:'Aprenda a manter o corpo pronto para reagir às ações do adversário.',body:'<p>A posição de expectativa permite reagir com rapidez. Ela não é uma postura rígida: deve ser ajustada conforme a trajetória da bola, a função do atleta e a situação do rally.</p><h3>Princípios</h3><ul><li>Centro de gravidade mais baixo, com joelhos flexionados.</li><li>Peso distribuído na parte anterior dos pés, sem perder equilíbrio.</li><li>Pequenos passos de ajuste para chegar equilibrado ao contato.</li><li>Observe o adversário e a trajetória da bola, não apenas a bola.</li></ul>'},
+      {id:5,area:'biblioteca',category:'Sistemas de jogo',level:'Intermediário',title:'Sistema 5x1: organização básica',desc:'Entenda a função do levantador e a lógica das seis rotações.',body:'<p>No sistema 5x1, a equipe atua com um levantador principal que assume essa função nas seis rotações. A organização precisa considerar as posições de rede e de fundo, além das trocas táticas permitidas pelas regras.</p><h3>O que estudar</h3><ul><li>Função do levantador em cada rotação.</li><li>Composição das linhas de ataque e recepção.</li><li>Infiltração do levantador quando está no fundo.</li><li>Relação entre recepção, distribuição e opções de ataque.</li></ul><p>O sistema exige comunicação e entendimento coletivo das responsabilidades de cada rotação.</p>'},
+      {id:6,area:'biblioteca',category:'Tática',level:'Intermediário',title:'Leitura de jogo e tomada de decisão',desc:'Observe os sinais do adversário para escolher a melhor resposta.',body:'<p>Ler o jogo é coletar informações antes e durante a ação para antecipar possibilidades. A decisão eficiente combina observação, comunicação e execução técnica.</p><h3>Pistas para observar</h3><ul><li>Qualidade e direção da recepção adversária.</li><li>Posição do levantador e atacantes disponíveis.</li><li>Formação e deslocamento do bloqueio.</li><li>Espaços livres e posicionamento da defesa.</li></ul><h3>Aplicação</h3><p>Em treinos, pause situações de jogo e peça aos atletas que expliquem quais informações utilizaram para decidir.</p>'},
+      {id:7,area:'biblioteca',category:'Posicionamento',level:'Intermediário',title:'Noções de posicionamento em quadra',desc:'Conheça as seis posições e a lógica da rotação no voleibol.',body:'<p>A quadra é dividida em seis posições numeradas. A rotação acontece no sentido horário quando a equipe que estava recebendo conquista o direito de sacar.</p><h3>Referência das posições</h3><ul><li>Rede: posições 4 (esquerda), 3 (centro) e 2 (direita).</li><li>Fundo: posições 5 (esquerda), 6 (centro) e 1 (direita).</li><li>Antes do saque, os atletas devem respeitar a ordem de rotação e as relações de posição previstas nas regras.</li></ul><p>O posicionamento tático após o saque pode variar conforme o sistema adotado pela equipe.</p>'},
+      {id:8,area:'biblioteca',category:'Fundamentos',level:'Avançado',title:'Relação entre bloqueio e defesa',desc:'Estude como o bloqueio orienta os espaços de responsabilidade defensiva.',body:'<p>Bloqueio e defesa formam um sistema integrado. A decisão do bloqueio influencia os corredores e espaços que a defesa precisa proteger.</p><h3>Aspectos de análise</h3><ul><li>Definir a estratégia de bloqueio de acordo com o atacante e a situação.</li><li>Comunicar a direção que o bloqueio pretende retirar.</li><li>Ajustar a defesa para cobrir os espaços restantes.</li><li>Reavaliar o posicionamento conforme a qualidade do levantamento adversário.</li></ul>'}
+    ];
+    let activeFilter='todos';
+    const grid=document.getElementById('contentGrid');
+    const search=document.getElementById('search');
+    function render(){
+      const term=search.value.trim().toLocaleLowerCase('pt-BR');
+      const filtered=contents.filter(item=>(activeFilter==='todos'||item.area===activeFilter)&&[item.title,item.desc,item.category,item.level].join(' ').toLocaleLowerCase('pt-BR').includes(term));
+      grid.innerHTML=filtered.length?filtered.map(item=>`<article class="content-card"><span class="tag">${item.category} · ${item.level}</span><h3>${item.title}</h3><p>${item.desc}</p><div class="card-bottom"><span>${item.area==='escola'?'ESCOLA DO VÔLEI':'BIBLIOTECA TÉCNICA'}</span><button type="button" data-open="${item.id}">ESTUDAR →</button></div></article>`).join(''):'<div class="empty">Nenhum conteúdo encontrado. Tente outro termo ou filtro.</div>';
+    }
+    function setArea(area){activeFilter=area;document.querySelectorAll('.filter').forEach(btn=>btn.classList.toggle('active',btn.dataset.filter===area));render();}
+    document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>setArea(btn.dataset.filter)));
+    search.addEventListener('input',render);
+    grid.addEventListener('click',event=>{const button=event.target.closest('[data-open]');if(!button)return;const item=contents.find(entry=>entry.id===Number(button.dataset.open));if(!item)return;document.getElementById('modalTag').textContent=item.category+' · '+item.level;document.getElementById('modalTitle').textContent=item.title;document.getElementById('modalBody').innerHTML=item.body+'<p class="notice">Material introdutório do Vôlei Fênix Digital. O conteúdo será aprofundado e ampliado nas próximas etapas.</p>';document.getElementById('modal').classList.add('open');document.getElementById('closeModal').focus();});
+    function closeModal(){document.getElementById('modal').classList.remove('open');}
+    document.getElementById('closeModal').addEventListener('click',closeModal);
+    document.getElementById('modal').addEventListener('click',event=>{if(event.target.id==='modal')closeModal();});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape')closeModal();});
+    document.getElementById('year').textContent=new Date().getFullYear();
+    render();
+  </script>
+</body>
+</html>
