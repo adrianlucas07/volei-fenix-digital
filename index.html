@@ -1053,51 +1053,7 @@ footer small {
 }
 
 /* Reflexo dourado nas imagens */
-/* Reflexo dourado — aparece somente no hover */
 
-.team-image::before,
-.gallery-tile::before,
-.feature-photo::before,
-.structure-photo::before {
-  content: "";
-  position: absolute;
-  z-index: 3;
-  top: -50%;
-  left: -100%;
-  width: 45%;
-  height: 200%;
-
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(240,211,142,.28),
-    rgba(255,255,255,.12),
-    transparent
-  );
-
-  transform: rotate(25deg);
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* Ativa o reflexo apenas ao passar o mouse */
-
-.team-card:hover .team-image::before,
-.gallery-tile:hover::before,
-.feature-photo:hover::before,
-.structure-photo:hover::before {
-  opacity: 1;
-  left: 150%;
-  transition: left .9s ease, opacity .2s ease;
-}
-
-/* Movimento do reflexo */
-.team-card:hover .team-image::before,
-.gallery-tile:hover::before,
-.feature-photo:hover::before,
-.structure-photo:hover::before {
-  left: 150%;
-}
 
 /* Iluminação dos cards */
 .team-card:hover {
