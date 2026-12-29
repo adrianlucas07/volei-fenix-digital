@@ -1,154 +1,664 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d17">
-  <meta name="description" content="Vôlei Fênix Digital — aprenda, estude e evolua no voleibol.">
-  <title>Vôlei Fênix Digital</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{--black:#080d17;--dark:#101a2a;--panel:#111e30;--blue:#142b49;--gold:#d6ad58;--gold-light:#f0d38e;--white:#f7f7f4;--muted:#aab2bf;--line:rgba(240,211,142,.16);--radius:22px;--shadow:0 20px 55px rgba(0,0,0,.28)}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:var(--white);font-family:Manrope,Arial,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}.topbar{position:sticky;top:0;z-index:20;background:rgba(8,13,23,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em}.brand img{width:45px;height:45px;object-fit:contain}.brand small{display:block;color:var(--gold);font-size:10px;letter-spacing:.22em;text-transform:uppercase}.navlinks{display:flex;align-items:center;gap:24px;color:#d5d9e0;font-size:13px;font-weight:700}.navlinks a:hover{color:var(--gold-light)}.navback{border:1px solid var(--line);border-radius:999px;padding:9px 15px;color:var(--gold-light);font-size:12px;font-weight:800}.hero{position:relative;overflow:hidden;padding:90px 0 76px;background:radial-gradient(ellipse at 82% 15%,rgba(214,173,88,.16),transparent 32%),radial-gradient(ellipse at 5% 90%,rgba(20,43,73,.85),transparent 42%),linear-gradient(135deg,#080d17,#0d1727 60%,#101a2a)}.hero:after{content:"";position:absolute;width:440px;height:440px;border:1px solid rgba(214,173,88,.12);border-radius:50%;right:-120px;top:-190px;box-shadow:0 0 0 35px rgba(214,173,88,.025),0 0 0 75px rgba(214,173,88,.02)}.hero-inner{position:relative;z-index:1;max-width:790px}.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold-light);font-size:11px;font-weight:800;letter-spacing:.23em;text-transform:uppercase}.eyebrow:before{content:"";width:27px;height:2px;background:var(--gold)}h1,h2,h3,p{margin-top:0}.hero h1{font-family:"Barlow Condensed",sans-serif;font-size:clamp(52px,9vw,100px);line-height:.91;text-transform:uppercase;letter-spacing:.015em;margin:22px 0}.hero h1 span{color:var(--gold-light);text-shadow:0 0 30px rgba(214,173,88,.18)}.hero p{max-width:620px;color:#c0c7d1;font-size:16px}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 19px;border-radius:999px;font-size:13px;font-weight:800;transition:.25s;border:1px solid transparent;cursor:pointer}.btn-primary{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#15120b;box-shadow:0 8px 25px rgba(214,173,88,.16)}.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(214,173,88,.25)}.btn-ghost{border-color:rgba(240,211,142,.3);color:var(--gold-light)}.btn-ghost:hover{background:rgba(214,173,88,.08)}.quickstats{display:flex;flex-wrap:wrap;gap:28px;margin-top:44px;color:var(--muted);font-size:12px}.quickstats strong{display:block;color:var(--white);font-size:18px}.section{padding:74px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:28px}.section-head h2{font-family:"Barlow Condensed",sans-serif;font-size:clamp(36px,5vw,52px);line-height:1;margin:10px 0 0;text-transform:uppercase}.section-head p{max-width:490px;color:var(--muted);font-size:13px;margin:0}.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.module{position:relative;min-height:270px;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);padding:28px;background:linear-gradient(145deg,rgba(20,43,73,.88),rgba(16,26,42,.96));box-shadow:var(--shadow);transition:.3s}.module:hover{transform:translateY(-5px);border-color:rgba(240,211,142,.42)}.module-number{font-family:"Barlow Condensed",sans-serif;color:rgba(240,211,142,.2);font-size:76px;font-weight:800;line-height:1}.module-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:rgba(214,173,88,.12);border:1px solid rgba(214,173,88,.24);color:var(--gold-light);font-size:23px;margin:15px 0}.module h3{font-family:"Barlow Condensed",sans-serif;font-size:33px;text-transform:uppercase;margin:0 0 8px}.module p{color:#b8c1ce;font-size:13px;max-width:440px}.module .module-link{display:inline-flex;margin-top:12px;color:var(--gold-light);font-size:12px;font-weight:800;letter-spacing:.04em}.module .module-link span{margin-left:8px;transition:.2s}.module:hover .module-link span{transform:translateX(5px)}.module-bg{position:absolute;right:-25px;bottom:-70px;font-size:190px;opacity:.045;pointer-events:none}.library{background:linear-gradient(180deg,rgba(16,26,42,.35),rgba(16,26,42,.72));border-top:1px solid rgba(255,255,255,.035);border-bottom:1px solid rgba(255,255,255,.035)}.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:24px 0}.searchbox{position:relative;flex:1 1 260px}.searchbox input{width:100%;background:#0c1523;border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 44px;color:var(--white);outline:none}.searchbox input:focus{border-color:var(--gold)}.searchbox span{position:absolute;left:15px;top:11px;color:var(--gold-light);font-size:18px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:transparent;color:#c6cbd3;padding:10px 14px;border-radius:999px;font-size:11px;font-weight:800;cursor:pointer}.filter.active,.filter:hover{background:rgba(214,173,88,.13);border-color:rgba(214,173,88,.48);color:var(--gold-light)}.content-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.content-card{background:linear-gradient(145deg,#122239,#0e1827);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:21px;display:flex;flex-direction:column;min-height:215px;transition:.25s}.content-card:hover{border-color:rgba(214,173,88,.35);transform:translateY(-3px)}.tag{display:inline-flex;align-self:flex-start;border:1px solid rgba(214,173,88,.25);color:var(--gold-light);border-radius:999px;padding:5px 9px;font-size:9px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}.content-card h3{font-size:17px;line-height:1.3;margin:15px 0 8px}.content-card p{font-size:12px;color:var(--muted);margin-bottom:18px}.card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:auto;color:#8e9aab;font-size:10px}.card-bottom button{background:none;border:0;color:var(--gold-light);font-size:11px;font-weight:800;cursor:pointer;padding:5px}.empty{grid-column:1/-1;padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:18px}.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px}.level{border:1px solid var(--line);border-radius:16px;padding:18px;background:rgba(8,13,23,.45)}.level strong{display:block;color:var(--gold-light);font-family:"Barlow Condensed",sans-serif;font-size:22px;text-transform:uppercase}.level span{font-size:11px;color:var(--muted)}.callout{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:30px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(110deg,rgba(214,173,88,.1),rgba(20,43,73,.35))}.callout h2{font-family:"Barlow Condensed",sans-serif;font-size:32px;text-transform:uppercase;margin:0 0 5px}.callout p{color:var(--muted);font-size:12px;margin:0}.footer{padding:30px 0;color:#7f8b9c;font-size:11px;border-top:1px solid var(--line)}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.76);display:none;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal-box{width:min(620px,100%);max-height:85vh;overflow:auto;background:#101c2d;border:1px solid rgba(240,211,142,.3);border-radius:22px;padding:27px;box-shadow:var(--shadow)}.modal-top{display:flex;justify-content:space-between;gap:15px;align-items:start}.modal-top h2{font-family:"Barlow Condensed",sans-serif;font-size:34px;text-transform:uppercase;margin:12px 0}.close{background:rgba(255,255,255,.08);border:0;color:white;border-radius:50%;width:35px;height:35px;cursor:pointer;font-size:20px}.modal-body{color:#c5ccd6;font-size:14px}.modal-body h3{color:var(--gold-light);font-size:15px;margin:22px 0 7px}.modal-body ul{padding-left:20px}.modal-body li{margin:6px 0}.notice{font-size:11px;color:#8f9bad;margin-top:20px;padding-top:15px;border-top:1px solid var(--line)}
-    @media(max-width:800px){.navlinks{gap:13px}.navlinks a:nth-child(2){display:none}.content-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head{display:block}.section-head p{margin-top:12px}.callout{align-items:flex-start;flex-direction:column}}
-    @media(max-width:560px){.wrap{width:min(100% - 28px,1160px)}.nav{min-height:66px}.brand img{width:38px;height:38px}.brand{font-size:13px}.navlinks{font-size:11px;gap:10px}.navback{padding:8px 10px;font-size:10px}.hero{padding:70px 0 58px}.hero p{font-size:14px}.quickstats{gap:18px}.section{padding:55px 0}.module-grid,.content-grid,.levels{grid-template-columns:1fr}.module{min-height:235px;padding:23px}.module-number{font-size:60px}.toolbar{align-items:stretch}.filters{width:100%}.filter{flex:1}.content-card{min-height:190px}.callout{padding:23px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d17">
+<meta name="description" content="Vôlei Fênix Digital — aprenda, pratique e desafie seus conhecimentos sobre vôlei.">
+<title>Desafios Fênix | Vôlei Fênix Digital</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--black:#080d17;--dark:#101a2a;--blue:#142b49;--gold:#d6ad58;--gold2:#f0d38e;--white:#f7f7f4;--muted:#aab2bf;--line:rgba(240,211,142,.18);--green:#7bd6a3;--red:#ff8585}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 80% 0%,#183354 0,transparent 32rem),var(--black);color:var(--white);font-family:Manrope,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1120px,92%);margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--white)}
+.brand-logo{width:52px;height:52px;object-fit:contain;border-radius:12px;flex:0 0 auto}
+.brand strong{font:700 24px 'Barlow Condensed';letter-spacing:.6px}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.top-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top a.back{color:var(--gold2);text-decoration:none;font-size:13px;font-weight:700}
+.hero{padding:48px 0 28px;max-width:860px}
+.eyebrow{color:var(--gold2);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+.hero h1{font:800 clamp(42px,8vw,76px)/.94 'Barlow Condensed';margin:14px 0}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);line-height:1.8;max-width:650px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stat{padding:10px 14px;background:#ffffff08;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px}
+.stat b{color:var(--gold2);font-size:16px;margin-right:5px}
+
+/* Auth & Ranking */
+.auth-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;margin-top:22px;background:linear-gradient(145deg,#112036,#0c1522);border:1px solid var(--line);border-radius:16px}
+.auth-info{font-size:13px;color:var(--muted)}
+.auth-info b{color:var(--gold2)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:32px 0 16px;flex-wrap:wrap}
+.section-head h2{font:700 32px 'Barlow Condensed';margin:0}
+.section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.game{background:linear-gradient(145deg,#14243a,#0d1522);border:1px solid var(--line);border-radius:18px;padding:21px;position:relative;overflow:hidden;transition:.2s}
+.game:hover{transform:translateY(-4px);border-color:#d6ad5880;box-shadow:0 15px 35px #0005}
+.game:before{content:'';position:absolute;width:150px;height:150px;border-radius:50%;background:#d6ad580c;right:-45px;top:-55px}
+.game .ico{font-size:30px}
+.game h3{font:700 25px 'Barlow Condensed';margin:12px 0 6px}
+.game p{color:var(--muted);font-size:12px;line-height:1.65;min-height:40px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}
+.tag{font-size:10px;color:var(--gold2);border:1px solid var(--line);padding:5px 8px;border-radius:20px}
+.btn{border:0;border-radius:10px;padding:11px 16px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17130b;font-weight:800;font-size:12px}
+.btn.secondary{background:#ffffff0b;border:1px solid var(--line);color:var(--gold2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.panel{display:none;margin:22px 0 40px;padding:24px;background:#101a2a;border:1px solid var(--line);border-radius:18px}
+.panel.active{display:block}
+.panel-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.panel h2{font:700 30px 'Barlow Condensed';margin:0}
+.muted{color:var(--muted)}
+.question{font-size:18px;font-weight:800;line-height:1.5;margin:22px 0 16px}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.answer{background:#ffffff08;border:1px solid #ffffff1a;border-radius:12px;padding:14px;color:var(--white);text-align:left;font-size:13px}
+.answer:hover:not(:disabled){border-color:var(--gold)}
+.answer.correct{border-color:var(--green);background:#7bd6a31a}
+.answer.wrong{border-color:var(--red);background:#ff85851a}
+.feedback{min-height:25px;margin:14px 0;color:var(--gold2);font-size:13px;font-weight:700}
+.progress{height:6px;background:#ffffff12;border-radius:8px;overflow:hidden;margin:15px 0}
+.progress span{display:block;height:100%;background:var(--gold);width:0;transition:.3s}
+.scoreline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.result{text-align:center;padding:18px}
+.result .big{font-size:48px}
+.result h3{font:700 32px 'Barlow Condensed';margin:8px}
+.result p{color:var(--muted)}
+
+/* Caça-Palavras Fênix */
+.ws-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0;padding:12px 14px;background:#ffffff08;border:1px solid var(--line);border-radius:12px;font-size:13px}
+.ws-timer{color:var(--gold2);font-weight:800;font-variant-numeric:tabular-nums}
+.ws-layout{display:grid;grid-template-columns:1fr 240px;gap:18px;align-items:start;margin-top:14px}
+.ws-grid-wrap{overflow-x:auto;padding-bottom:6px}
+.ws-grid{display:grid;gap:4px;user-select:none;touch-action:manipulation;width:fit-content;margin:auto}
+.ws-cell{width:34px;height:34px;display:grid;place-items:center;background:#0c1523;border:1px solid rgba(255,255,255,.12);border-radius:6px;color:var(--white);font-weight:800;font-size:14px;padding:0;transition:.12s}
+.ws-cell:hover{border-color:var(--gold)}
+.ws-cell.start{background:var(--gold);color:#111;border-color:#fff}
+.ws-cell.found{background:rgba(123,214,163,.22);border-color:var(--green);color:var(--green)}
+.ws-words{background:#0c1523;border:1px solid var(--line);border-radius:12px;padding:14px}
+.ws-words h4{margin:0 0 10px;font:700 18px 'Barlow Condensed';letter-spacing:.6px;color:var(--gold2)}
+.ws-words ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ws-words li{font-size:13px;font-weight:700;padding:7px 10px;border-radius:8px;background:#ffffff08;color:var(--white)}
+.ws-words li.done{color:var(--green);text-decoration:line-through;background:rgba(123,214,163,.12)}
+
+/* Ranking Table */
+.rank-box{background:linear-gradient(145deg,#14243a,#0d1522);border:1px solid var(--line);border-radius:18px;padding:20px;margin:20px 0 40px;overflow-x:auto}
+.rank-table{width:100%;border-collapse:collapse;font-size:13px}
+.rank-table th,.rank-table td{padding:11px 10px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08)}
+.rank-table th{color:var(--gold2);font-size:11px;text-transform:uppercase;letter-spacing:1.2px}
+.rank-table tr:last-child td{border-bottom:0}
+
+/* Modal Auth */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}
+.modal-box{width:min(420px,100%);background:#101c2d;border:1px solid rgba(240,211,142,.35);border-radius:18px;padding:24px}
+.modal-box h3{font:700 28px 'Barlow Condensed';margin:0 0 14px}
+.field{display:grid;gap:6px;margin-bottom:12px}
+.field label{font-size:12px;color:var(--muted)}
+.field input{padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#080d17;color:var(--white);outline:none}
+.field input:focus{border-color:var(--gold)}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.auth-msg{font-size:12px;color:var(--gold2);min-height:18px;margin-top:10px}
+
+.bottom{padding:25px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;text-align:center}
+.hide{display:none!important}
+@media(max-width:780px){.ws-layout{grid-template-columns:1fr}.ws-cell{width:28px;height:28px;font-size:12px}}
+@media(max-width:650px){.games{grid-template-columns:1fr}.hero{padding-top:34px}.answers{grid-template-columns:1fr}.panel{padding:17px}.section-head h2{font-size:28px}.brand-logo{width:46px;height:46px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap nav">
-      <a class="brand" href="#inicio" aria-label="Vôlei Fênix Digital - início">
-        <img src="../assets/logo.jpg.png" alt="Logo Vôlei Fênix" onerror="this.style.display='none'">
-        <span>VÔLEI FÊNIX<small>DIGITAL</small></span>
-      </a>
-      <nav class="navlinks" aria-label="Navegação principal">
-        <a href="#modulos">Áreas de estudo</a>
-        <a href="#biblioteca">Conteúdos</a>
-        <a href="../index.html" class="navback">Site principal ↗</a>
-      </nav>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#inicio">
+      <img class="brand-logo" src="../assets/logo.jpg.png" alt="Logo Vôlei Fênix">
+      <span><strong>VÔLEI FÊNIX</strong><small>Digital • aprender e jogar</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="back" href="../index.html">← Site principal</a>
     </div>
   </header>
 
-  <main>
-    <section class="hero" id="inicio">
-      <div class="wrap hero-inner">
-        <span class="eyebrow">Conhecimento que transforma o jogo</span>
-        <h1>Aprenda. Treine.<br><span>Evolua no vôlei.</span></h1>
-        <p>Um espaço aberto e gratuito para aprender os fundamentos do voleibol e aprofundar seus conhecimentos técnicos. Conteúdo para quem está começando e para quem quer enxergar o jogo além da bola.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#modulos">Explorar plataforma <span>→</span></a>
-          <a class="btn btn-ghost" href="#biblioteca">Buscar conteúdo</a>
-        </div>
-        <div class="quickstats">
-          <div><strong>100% gratuito</strong>Acesso livre</div>
-          <div><strong>3 áreas</strong>De aprendizagem</div>
-          <div><strong>Onde quiser</strong>Celular ou computador</div>
+  <main id="inicio">
+    <section class="hero">
+      <div class="eyebrow">Conhecimento também ganha jogo</div>
+      <h1>DESAFIOS <span>FÊNIX</span></h1>
+      <p>Aprenda sobre o vôlei colocando seus conhecimentos à prova. Complete os quatro jogos por 4 dias seguidos para ganhar <b>+20 pontos de bônus</b> e subir no ranking global.</p>
+      <div class="stats">
+        <div class="stat"><b id="totalPoints">0</b> pontos globais</div>
+        <div class="stat"><b id="streakDays">0</b> dias de sequência</div>
+        <div class="stat"><b id="dailyStatus">0/4</b> jogos hoje</div>
+      </div>
+
+      <div class="auth-bar">
+        <div class="auth-info" id="authStatus">Você não está conectado. Faça login para salvar pontos no <b>Ranking Global</b>.</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="openAuthBtn" onclick="openAuthModal()">Entrar / Criar conta</button>
+          <button class="btn secondary hide" id="logoutBtn" onclick="logoutUser()">Sair</button>
         </div>
       </div>
     </section>
 
-    <section class="section" id="modulos">
-      <div class="wrap">
-        <div class="section-head">
-          <div><span class="eyebrow">Comece por aqui</span><h2>Escolha sua jornada</h2></div>
-          <p>Do primeiro contato com a bola ao estudo dos detalhes que fazem a diferença dentro de quadra.</p>
-        </div>
-        <div class="module-grid">
-          <a class="module" href="#escola" onclick="setArea('escola')">
-            <div class="module-number">01</div><div class="module-icon">🏐</div>
-            <h3>Escola do Vôlei</h3>
-            <p>Aprenda os fundamentos, entenda os movimentos e construa uma base sólida no voleibol.</p>
-            <span class="module-link">ACESSAR A ESCOLA <span>→</span></span><div class="module-bg">🏐</div>
-          </a>
-          <a class="module" href="#biblioteca" onclick="setArea('biblioteca')">
-            <div class="module-number">02</div><div class="module-icon">📚</div>
-            <h3>Biblioteca Técnica</h3>
-            <p>Estude sistemas, tática, posicionamento e conceitos para compreender melhor o jogo.</p>
-            <span class="module-link">ABRIR BIBLIOTECA <span>→</span></span><div class="module-bg">📖</div>
-          </a>
-          <a class="module" href="desafios.html">
-            <div class="module-number">03</div>
-            <div class="module-icon">🎮</div>
-            <h3>Desafios Fênix</h3>
-            <p>Teste seus conhecimentos, participe de desafios e acumule pontos enquanto aprende sobre voleibol.</p>
-            <span class="module-link">JOGAR AGORA <span>→</span></span>
-            <div class="module-bg">🏆</div>
-          </a>
-        </div>
+    <div class="section-head">
+      <div>
+        <h2>Escolha seu desafio</h2>
+        <p>Quatro jogos oficiais • limite de 10 perguntas/dia por jogo • cada acerto vale 1 ponto.</p>
       </div>
+    </div>
+
+    <section class="games">
+      <article class="game">
+        <div class="ico">🎯</div>
+        <h3>Quiz do Vôlei</h3>
+        <p>Teste seus conhecimentos sobre regras, fundamentos, posições e rodízio.</p>
+        <div class="meta"><span class="tag">Conhecimento</span><span class="tag">Até 10 perguntas/dia</span></div>
+        <button class="btn" onclick="startQuiz()">Jogar agora →</button>
+      </article>
+
+      <article class="game">
+        <div class="ico">🟨</div>
+        <h3>Desafio da Arbitragem</h3>
+        <p>Analise situações de jogo e escolha a decisão correta da arbitragem.</p>
+        <div class="meta"><span class="tag">Regras</span><span class="tag">Até 10 perguntas/dia</span></div>
+        <button class="btn" onclick="startRef()">Jogar agora →</button>
+      </article>
+
+      <article class="game">
+        <div class="ico">⚡</div>
+        <h3>Qual é o Fundamento?</h3>
+        <p>Identifique a técnica mais adequada para resolver cada situação de jogo.</p>
+        <div class="meta"><span class="tag">Técnica</span><span class="tag">Até 10 perguntas/dia</span></div>
+        <button class="btn" onclick="startSkill()">Jogar agora →</button>
+      </article>
+
+      <article class="game">
+        <div class="ico">🔎</div>
+        <h3>Caça-Palavras Fênix</h3>
+        <p>Encontre 20 palavras do voleibol em 4 etapas crescentes antes que os 3 minutos acabem.</p>
+        <div class="meta"><span class="tag">4 etapas</span><span class="tag">3 minutos</span><span class="tag">Máx. 20 pts</span></div>
+        <button class="btn" onclick="startWordSearch()">Jogar agora →</button>
+      </article>
     </section>
 
-    <section class="section library" id="biblioteca">
-      <div class="wrap">
-        <div class="section-head">
-          <div><span class="eyebrow">Explore e descubra</span><h2>Central de conteúdos</h2></div>
-          <p>Use a busca ou os filtros para encontrar um tema. Os materiais iniciais são uma estrutura de partida que será ampliada com aulas completas.</p>
+    <section class="panel" id="panel" aria-live="polite">
+      <div class="panel-top">
+        <div>
+          <div class="eyebrow" id="gameLabel">DESAFIO</div>
+          <h2 id="gameTitle">Jogo</h2>
         </div>
-        <div class="toolbar">
-          <label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="Buscar fundamento, técnica, sistema..." aria-label="Buscar conteúdo"></label>
-          <div class="filters" role="group" aria-label="Filtrar por área">
-            <button class="filter active" data-filter="todos">Tudo</button>
-            <button class="filter" data-filter="escola">Escola do Vôlei</button>
-            <button class="filter" data-filter="biblioteca">Biblioteca Técnica</button>
-          </div>
-        </div>
-        <div class="content-grid" id="contentGrid" aria-live="polite"></div>
-        <div class="levels">
-          <div class="level"><strong>Iniciante</strong><span>Primeiros passos e fundamentos básicos.</span></div>
-          <div class="level"><strong>Intermediário</strong><span>Desenvolvimento técnico e leitura do jogo.</span></div>
-          <div class="level"><strong>Avançado</strong><span>Aplicação tática e aprofundamento.</span></div>
-        </div>
+        <button class="btn secondary" onclick="closeGame()">✕ Sair</button>
       </div>
+      <div id="gameBody"></div>
     </section>
 
-    <section class="section" id="escola">
-      <div class="wrap">
-        <div class="callout">
-          <div><h2>O próximo ponto começa aqui.</h2><p>Estude no seu ritmo, revise os conceitos e leve o aprendizado para a quadra.</p></div>
-          <a class="btn btn-primary" href="#biblioteca" onclick="setArea('escola')">Ver conteúdos da escola →</a>
-        </div>
+    <div class="section-head">
+      <div>
+        <h2>🏆 Ranking Global</h2>
+        <p>Pontuação oficial salva no banco de dados Supabase, compartilhada entre todos os atletas.</p>
       </div>
+      <button class="btn secondary" onclick="loadRanking()">↻ Atualizar ranking</button>
+    </div>
+
+    <section class="rank-box">
+      <table class="rank-table">
+        <thead>
+          <tr><th>#</th><th>Atleta</th><th>Pontos</th><th>Sequência</th></tr>
+        </thead>
+        <tbody id="rankingBody">
+          <tr><td colspan="4" class="muted">Configure a chave publicável (anon) do Supabase para exibir o ranking global.</td></tr>
+        </tbody>
+      </table>
     </section>
   </main>
 
-  <footer class="footer"><div class="wrap footer-inner"><span>© <span id="year"></span> Vôlei Fênix Digital</span><span>Itinga — Lauro de Freitas — BA · Formando atletas, construindo histórias.</span><a href="../index.html">Voltar ao site Vôlei Fênix ↗</a></div></footer>
+  <footer class="bottom">Vôlei Fênix Digital • Conteúdo educativo gratuito • Itinga — Lauro de Freitas — BA</footer>
+</div>
 
-  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-box"><div class="modal-top"><div><span class="eyebrow" id="modalTag">Conteúdo</span><h2 id="modalTitle">Título</h2></div><button class="close" id="closeModal" aria-label="Fechar">×</button></div><div class="modal-body" id="modalBody"></div></div>
+<!-- Modal Login/Cadastro -->
+<div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="modal-box">
+    <h3 id="authTitle">Conta do Atleta</h3>
+    <div class="field" id="nameField">
+      <label for="authName">Nome do atleta (para o ranking)</label>
+      <input id="authName" type="text" placeholder="Ex: Lucas Silva" maxlength="40">
+    </div>
+    <div class="field">
+      <label for="authEmail">E-mail</label>
+      <input id="authEmail" type="email" placeholder="atleta@email.com">
+    </div>
+    <div class="field">
+      <label for="authPass">Senha</label>
+      <input id="authPass" type="password" placeholder="Mínimo 6 caracteres">
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="handleLogin()">Entrar</button>
+      <button class="btn secondary" onclick="handleSignup()">Criar conta</button>
+      <button class="btn secondary" onclick="closeAuthModal()">Fechar</button>
+    </div>
+    <div class="auth-msg" id="authMsg"></div>
   </div>
+</div>
 
-  <script>
-    const contents = [
-      {id:1,area:'escola',category:'Fundamentos',level:'Iniciante',title:'Manchete: a base da recepção',desc:'Entenda a posição corporal, a plataforma dos braços e o controle da bola.',body:'<p>A manchete é um dos principais recursos de recepção e defesa. O objetivo é criar uma plataforma firme e direcionar a bola com controle para o levantador.</p><h3>Pontos de atenção</h3><ul><li>Afaste os pés aproximadamente na largura dos ombros e flexione os joelhos.</li><li>Una as mãos e mantenha os braços estendidos, formando uma plataforma estável.</li><li>Faça o ajuste de deslocamento com as pernas; evite golpear a bola apenas com os braços.</li><li>Direcione a plataforma para o alvo e mantenha o equilíbrio após o contato.</li></ul><h3>Para praticar</h3><p>Comece lançando a bola para si mesmo e realizando manchetes controladas. Depois, pratique em dupla, buscando manter uma sequência de passes.</p>'},
-      {id:2,area:'escola',category:'Fundamentos',level:'Iniciante',title:'Toque: precisão no levantamento',desc:'Conheça a posição das mãos, o contato com a bola e a direção do passe.',body:'<p>O toque é utilizado principalmente para preparar o ataque. A qualidade do levantamento depende do posicionamento do corpo, do contato adequado e da intenção de direção.</p><h3>Pontos de atenção</h3><ul><li>Posicione-se atrás e embaixo da bola sempre que possível.</li><li>Mantenha as mãos acima da testa, com dedos afastados e relaxados.</li><li>Use a extensão coordenada de pernas e braços para impulsionar a bola.</li><li>Evite prender ou conduzir a bola; o contato deve ser breve e controlado.</li></ul><h3>Para praticar</h3><p>Faça toques para cima, individualmente, e depois em dupla. Priorize a regularidade antes de aumentar a distância.</p>'},
-      {id:3,area:'escola',category:'Fundamentos',level:'Iniciante',title:'Saque por baixo e saque por cima',desc:'Compare os movimentos e entenda como iniciar o rally com controle.',body:'<p>O saque coloca a bola em jogo e também pode ser uma ação ofensiva. O saque por baixo costuma facilitar o primeiro contato com o fundamento; o saque por cima exige coordenação e controle maiores.</p><h3>Progressão sugerida</h3><ul><li>Treine o lançamento ou posicionamento da bola sem realizar o golpe.</li><li>Pratique o contato parado, buscando acertar uma região ampla da quadra.</li><li>Inclua deslocamento e rotina de preparação.</li><li>Aumente a precisão antes de buscar potência.</li></ul>'},
-      {id:4,area:'escola',category:'Movimentação',level:'Intermediário',title:'Deslocamento e posição de expectativa',desc:'Aprenda a manter o corpo pronto para reagir às ações do adversário.',body:'<p>A posição de expectativa permite reagir com rapidez. Ela não é uma postura rígida: deve ser ajustada conforme a trajetória da bola, a função do atleta e a situação do rally.</p><h3>Princípios</h3><ul><li>Centro de gravidade mais baixo, com joelhos flexionados.</li><li>Peso distribuído na parte anterior dos pés, sem perder equilíbrio.</li><li>Pequenos passos de ajuste para chegar equilibrado ao contato.</li><li>Observe o adversário e a trajetória da bola, não apenas a bola.</li></ul>'},
-      {id:5,area:'biblioteca',category:'Sistemas de jogo',level:'Intermediário',title:'Sistema 5x1: organização básica',desc:'Entenda a função do levantador e a lógica das seis rotações.',body:'<p>No sistema 5x1, a equipe atua com um levantador principal que assume essa função nas seis rotações. A organização precisa considerar as posições de rede e de fundo, além das trocas táticas permitidas pelas regras.</p><h3>O que estudar</h3><ul><li>Função do levantador em cada rotação.</li><li>Composição das linhas de ataque e recepção.</li><li>Infiltração do levantador quando está no fundo.</li><li>Relação entre recepção, distribuição e opções de ataque.</li></ul><p>O sistema exige comunicação e entendimento coletivo das responsabilidades de cada rotação.</p>'},
-      {id:6,area:'biblioteca',category:'Tática',level:'Intermediário',title:'Leitura de jogo e tomada de decisão',desc:'Observe os sinais do adversário para escolher a melhor resposta.',body:'<p>Ler o jogo é coletar informações antes e durante a ação para antecipar possibilidades. A decisão eficiente combina observação, comunicação e execução técnica.</p><h3>Pistas para observar</h3><ul><li>Qualidade e direção da recepção adversária.</li><li>Posição do levantador e atacantes disponíveis.</li><li>Formação e deslocamento do bloqueio.</li><li>Espaços livres e posicionamento da defesa.</li></ul><h3>Aplicação</h3><p>Em treinos, pause situações de jogo e peça aos atletas que expliquem quais informações utilizaram para decidir.</p>'},
-      {id:7,area:'biblioteca',category:'Posicionamento',level:'Intermediário',title:'Noções de posicionamento em quadra',desc:'Conheça as seis posições e a lógica da rotação no voleibol.',body:'<p>A quadra é dividida em seis posições numeradas. A rotação acontece no sentido horário quando a equipe que estava recebendo conquista o direito de sacar.</p><h3>Referência das posições</h3><ul><li>Rede: posições 4 (esquerda), 3 (centro) e 2 (direita).</li><li>Fundo: posições 5 (esquerda), 6 (centro) e 1 (direita).</li><li>Antes do saque, os atletas devem respeitar a ordem de rotação e as relações de posição previstas nas regras.</li></ul><p>O posicionamento tático após o saque pode variar conforme o sistema adotado pela equipe.</p>'},
-      {id:8,area:'biblioteca',category:'Fundamentos',level:'Avançado',title:'Relação entre bloqueio e defesa',desc:'Estude como o bloqueio orienta os espaços de responsabilidade defensiva.',body:'<p>Bloqueio e defesa formam um sistema integrado. A decisão do bloqueio influencia os corredores e espaços que a defesa precisa proteger.</p><h3>Aspectos de análise</h3><ul><li>Definir a estratégia de bloqueio de acordo com o atacante e a situação.</li><li>Comunicar a direção que o bloqueio pretende retirar.</li><li>Ajustar a defesa para cobrir os espaços restantes.</li><li>Reavaliar o posicionamento conforme a qualidade do levantamento adversário.</li></ul>'}
-    ];
-    let activeFilter='todos';
-    const grid=document.getElementById('contentGrid');
-    const search=document.getElementById('search');
-    function render(){
-      const term=search.value.trim().toLocaleLowerCase('pt-BR');
-      const filtered=contents.filter(item=>(activeFilter==='todos'||item.area===activeFilter)&&[item.title,item.desc,item.category,item.level].join(' ').toLocaleLowerCase('pt-BR').includes(term));
-      grid.innerHTML=filtered.length?filtered.map(item=>`<article class="content-card"><span class="tag">${item.category} · ${item.level}</span><h3>${item.title}</h3><p>${item.desc}</p><div class="card-bottom"><span>${item.area==='escola'?'ESCOLA DO VÔLEI':'BIBLIOTECA TÉCNICA'}</span><button type="button" data-open="${item.id}">ESTUDAR →</button></div></article>`).join(''):'<div class="empty">Nenhum conteúdo encontrado. Tente outro termo ou filtro.</div>';
+<script>
+const $ = s => document.querySelector(s);
+
+/* ============================================================
+   CONFIGURAÇÃO SUPABASE (NUNCA COLOQUE service_role AQUI!)
+   Cole sua chave publicável (anon key) abaixo.
+============================================================ */
+const SUPABASE_URL = 'https://tizhyikuqpugqtbztbcy.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_14X4XYOtnIlTly_6S-xofA_z4Rp4NfX';
+
+let sb = null;
+let currentUser = null;
+const supabaseReady = !!(window.supabase && SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes('COLE_SUA_CHAVE'));
+if (supabaseReady) {
+  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+}
+
+/* Fallback local (apenas visualização quando não logado/sem chave) */
+const storeKey = 'fenixDigitalGamesV2';
+let localStats = { points: 0, streak: 0, gamesToday: 0 };
+try { localStats = { ...localStats, ...JSON.parse(localStorage.getItem(storeKey) || '{}') }; } catch (e) {}
+
+function updateStatsUI(points, streak, gamesToday) {
+  $('#totalPoints').textContent = points ?? 0;
+  $('#streakDays').textContent = streak ?? 0;
+  $('#dailyStatus').textContent = `${gamesToday ?? 0}/4`;
+}
+updateStatsUI(localStats.points, localStats.streak, localStats.gamesToday);
+
+/* ---- Auth Supabase ---- */
+function openAuthModal() { $('#authMsg').textContent = ''; $('#authModal').classList.add('open'); }
+function closeAuthModal() { $('#authModal').classList.remove('open'); }
+
+async function refreshSession() {
+  if (!sb) return;
+  const { data } = await sb.auth.getUser();
+  currentUser = data?.user || null;
+  if (currentUser) {
+    $('#authStatus').innerHTML = `Conectado como <b>${currentUser.user_metadata?.display_name || currentUser.email}</b>`;
+    $('#openAuthBtn').classList.add('hide');
+    $('#logoutBtn').classList.remove('hide');
+    await loadMyProfile();
+  } else {
+    $('#authStatus').innerHTML = `Você não está conectado. Faça login para salvar pontos no <b>Ranking Global</b>.`;
+    $('#openAuthBtn').classList.remove('hide');
+    $('#logoutBtn').classList.add('hide');
+  }
+  await loadRanking();
+}
+
+async function handleLogin() {
+  if (!sb) { $('#authMsg').textContent = 'Cole a chave publicável (anon) do Supabase no código.'; return; }
+  const email = $('#authEmail').value.trim();
+  const password = $('#authPass').value;
+  if (!email || !password) { $('#authMsg').textContent = 'Preencha e-mail e senha.'; return; }
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) { $('#authMsg').textContent = 'Erro: ' + error.message; return; }
+  closeAuthModal();
+  await refreshSession();
+}
+
+async function handleSignup() {
+  if (!sb) { $('#authMsg').textContent = 'Cole a chave publicável (anon) do Supabase no código.'; return; }
+  const displayName = $('#authName').value.trim() || 'Atleta Fênix';
+  const email = $('#authEmail').value.trim();
+  const password = $('#authPass').value;
+  if (!email || password.length < 6) { $('#authMsg').textContent = 'Use um e-mail válido e senha com 6+ caracteres.'; return; }
+  const { error } = await sb.auth.signUp({
+    email,
+    password,
+    options: { data: { display_name: displayName } }
+  });
+  if (error) { $('#authMsg').textContent = 'Erro: ' + error.message; return; }
+  $('#authMsg').textContent = 'Conta criada! Se o Supabase exigir confirmação, verifique seu e-mail.';
+  await refreshSession();
+}
+
+async function logoutUser() {
+  if (!sb) return;
+  await sb.auth.signOut();
+  currentUser = null;
+  await refreshSession();
+}
+
+async function loadMyProfile() {
+  if (!sb || !currentUser) return;
+  const { data } = await sb.rpc('get_my_dashboard');
+  if (data) {
+    updateStatsUI(data.total_points, data.current_streak, data.games_completed_today);
+  }
+}
+
+async function loadRanking() {
+  if (!sb) return;
+  const { data, error } = await sb.rpc('get_global_ranking', { p_limit: 50 });
+  if (error || !data) {
+    $('#rankingBody').innerHTML = '<tr><td colspan="4" class="muted">Não foi possível carregar o ranking agora.</td></tr>';
+    return;
+  }
+  if (!data.length) {
+    $('#rankingBody').innerHTML = '<tr><td colspan="4" class="muted">Nenhum atleta pontuou ainda. Seja o primeiro!</td></tr>';
+    return;
+  }
+  $('#rankingBody').innerHTML = data.map((r, i) => `
+    <tr>
+      <td><b>${i + 1}º</b></td>
+      <td>${escapeHtml(r.display_name || 'Atleta Fênix')}</td>
+      <td><b style="color:var(--gold2)">${r.total_points}</b> pts</td>
+      <td>${r.current_streak || 0} dia(s)</td>
+    </tr>
+  `).join('');
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+/* ---- Registro seguro de tentativa/pontuação via RPC ---- */
+async function submitGameResult(gameKey, score, totalQuestions) {
+  if (sb && currentUser) {
+    const { data, error } = await sb.rpc('record_game_attempt', {
+      p_game_key: gameKey,
+      p_score: score,
+      p_questions_count: totalQuestions
+    });
+    if (error) return { ok: false, message: error.message };
+    await loadMyProfile();
+    await loadRanking();
+    return { ok: true, ...data };
+  }
+  localStats.points += score;
+  localStorage.setItem(storeKey, JSON.stringify(localStats));
+  updateStatsUI(localStats.points, localStats.streak, localStats.gamesToday);
+  return { ok: true, local: true, bonus_awarded: 0 };
+}
+
+async function checkDailyLimit(gameKey) {
+  if (!sb || !currentUser) return { allowed: true, remaining: 10 };
+  const { data, error } = await sb.rpc('get_daily_remaining', { p_game_key: gameKey });
+  if (error || data == null) return { allowed: true, remaining: 10 };
+  return { allowed: data > 0, remaining: data };
+}
+
+/* ============================================================
+   BANCO DOS 3 JOGOS ORIGINAIS
+============================================================ */
+const quiz = [
+  {q:'Quantos jogadores de cada equipe ficam em quadra durante uma partida?',a:['5 jogadores','6 jogadores','7 jogadores','8 jogadores'],c:1,e:'Cada equipe joga com seis atletas em quadra.'},
+  {q:'Qual fundamento é normalmente usado para receber um saque?',a:['Bloqueio','Cortada','Manchete','Levantamento'],c:2,e:'A manchete é muito usada na recepção do saque.'},
+  {q:'Quantos toques uma equipe pode dar, no máximo, antes de enviar a bola ao outro lado (sem contar o toque do bloqueio)?',a:['2','3','4','5'],c:1,e:'A equipe tem até três toques para devolver a bola.'},
+  {q:'Qual jogador tem função defensiva especializada e usa uniforme de cor diferente?',a:['Levantador','Oposto','Central','Líbero'],c:3,e:'O líbero é especialista em defesa e recepção.'},
+  {q:'Quando a equipe que estava recebendo ganha o direito de sacar, o que acontece?',a:['Os jogadores rodam uma posição','O jogo termina','O levantador sai','A equipe perde um ponto'],c:0,e:'A equipe realiza o rodízio no sentido horário.'}
+];
+const refs = [
+  {q:'A bola toca a linha lateral da quadra. Qual é a decisão?',a:['Bola fora','Bola dentro','Repetir o ponto'],c:1,e:'As linhas fazem parte da quadra: bola sobre a linha é dentro.'},
+  {q:'Um jogador toca a rede entre as antenas durante a ação de jogar a bola. O que marcar?',a:['Falta de rede','Ponto válido','Dois toques'],c:0,e:'O contato com a rede na ação de jogar a bola é falta.'},
+  {q:'Uma equipe dá quatro toques antes de enviar a bola ao outro lado, sem bloqueio envolvido. Qual é a decisão?',a:['Segue o jogo','Quatro toques: falta','Pedir repetição'],c:1,e:'A equipe pode dar no máximo três toques, além do contato de bloqueio.'},
+  {q:'No saque, a bola toca a rede, passa por cima e cai na quadra adversária. O que acontece?',a:['É falta automaticamente','O saque é válido se cair dentro','Repete sempre'],c:1,e:'No voleibol atual, o saque que toca a rede e passa continua em jogo.'},
+  {q:'Um atleta da linha de trás completa um ataque acima do bordo superior da rede, saltando da zona de frente. Qual é a infração?',a:['Falta de posição do líbero','Ataque de jogador de trás','Condução'],c:1,e:'O jogador de trás não pode completar ataque acima da rede a partir da zona de frente.'}
+];
+const skills = [
+  {q:'A bola vem baixa e rápida na direção do seu corpo após o saque adversário. Qual fundamento é mais indicado?',a:['Manchete','Bloqueio','Cortada','Saque'],c:0,e:'A manchete oferece uma plataforma estável para controlar bolas baixas.'},
+  {q:'Seu time controla a recepção e precisa preparar um ataque para o companheiro. Qual ação vem normalmente em seguida?',a:['Bloqueio','Levantamento','Defesa baixa','Saque'],c:1,e:'O levantamento prepara a bola para o atacante.'},
+  {q:'Um atacante adversário salta perto da rede para atacar. Qual ação defensiva tenta interceptar a bola junto à rede?',a:['Manchete de saque','Levantamento','Bloqueio','Saque por baixo'],c:2,e:'O bloqueio tenta interceptar ou amortecer o ataque junto à rede.'},
+  {q:'Você está no fundo da quadra e precisa manter viva uma bola forte após o ataque adversário. Qual ação é mais adequada?',a:['Defesa','Cortada','Saque','Bloqueio ofensivo'],c:0,e:'A defesa busca impedir que a bola toque o chão.'},
+  {q:'Você inicia o rally colocando a bola em jogo do fundo da quadra. Qual fundamento está realizando?',a:['Levantamento','Saque','Manchete','Bloqueio'],c:1,e:'O saque inicia cada rally.'}
+];
+
+/* ---- Controle de Painel ---- */
+let current = null, currentKey = '', index = 0, score = 0, answered = false;
+let wsTimerId = null;
+
+function openPanel(label, title) {
+  stopWsTimer();
+  $('#gameLabel').textContent = label;
+  $('#gameTitle').textContent = title;
+  $('#gameBody').innerHTML = '';
+  $('#panel').classList.add('active');
+  $('#panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function closeGame() {
+  stopWsTimer();
+  $('#panel').classList.remove('active');
+  $('#gameBody').innerHTML = '';
+}
+function stopWsTimer() {
+  if (wsTimerId) { clearInterval(wsTimerId); wsTimerId = null; }
+}
+
+async function finish(points, totalQuestions, gameKey) {
+  stopWsTimer();
+  const res = await submitGameResult(gameKey, points, totalQuestions);
+  let extraMsg = res.local
+    ? 'Entre na sua conta para salvar estes pontos no Ranking Global!'
+    : (res.ok ? 'Pontuação salva no Ranking Global do Supabase.' : `Aviso: ${escapeHtml(res.message || 'limite diário atingido')}`);
+  if (res.bonus_awarded > 0) {
+    extraMsg += `<br><b style="color:var(--green)">🔥 BÔNUS DE SEQUÊNCIA: +${res.bonus_awarded} pontos extras por 4 dias consecutivos!</b>`;
+  }
+  $('#gameBody').innerHTML = `
+    <div class="result">
+      <div class="big">${points >= Math.ceil(totalQuestions * 0.8) ? '🏅' : '🏐'}</div>
+      <h3>Desafio concluído!</h3>
+      <p>Você fez <b>${points}</b> de <b>${totalQuestions}</b> ponto(s) neste desafio.</p>
+      <p style="font-size:13px">${extraMsg}</p>
+      <button class="btn" onclick="closeGame()">Voltar aos desafios</button>
+    </div>`;
+}
+
+async function startQuestionGame(gameKey, label, title, data) {
+  const limit = await checkDailyLimit(gameKey);
+  if (!limit.allowed) {
+    openPanel(label, title);
+    $('#gameBody').innerHTML = `<div class="result"><div class="big">⏳</div><h3>Limite diário atingido</h3><p>Você já completou as 10 perguntas permitidas hoje para este jogo. Volte amanhã!</p><button class="btn" onclick="closeGame()">Voltar</button></div>`;
+    return;
+  }
+  currentKey = gameKey;
+  current = data.slice(0, limit.remaining);
+  index = 0;
+  score = 0;
+  openPanel(label, title);
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answered = false;
+  const d = current[index];
+  $('#gameBody').innerHTML = `
+    <div class="scoreline"><span>Pergunta ${index + 1} de ${current.length}</span><span>Acertos: ${score}</span></div>
+    <div class="progress"><span style="width:${(index / current.length) * 100}%"></span></div>
+    <div class="question">${d.q}</div>
+    <div class="answers">${d.a.map((a, i) => `<button class="answer" onclick="chooseAnswer(${i})">${String.fromCharCode(65 + i)}. ${a}</button>`).join('')}</div>
+    <div class="feedback" id="feedback"></div>
+    <button class="btn hide" id="nextBtn" onclick="nextQuestion()">${index === current.length - 1 ? 'Ver resultado' : 'Próxima pergunta →'}</button>`;
+}
+
+function chooseAnswer(n) {
+  if (answered) return;
+  answered = true;
+  const d = current[index];
+  document.querySelectorAll('.answer').forEach((b, i) => {
+    b.disabled = true;
+    if (i === d.c) b.classList.add('correct');
+    else if (i === n) b.classList.add('wrong');
+  });
+  if (n === d.c) { score++; $('#feedback').textContent = '✓ Correto! ' + d.e; }
+  else $('#feedback').textContent = 'Quase! ' + d.e;
+  $('#nextBtn').classList.remove('hide');
+}
+
+function nextQuestion() {
+  if (index < current.length - 1) { index++; renderQuestion(); }
+  else finish(score, current.length, currentKey);
+}
+
+function startQuiz()  { startQuestionGame('quiz', 'CONHECIMENTO', 'Quiz do Vôlei', quiz); }
+function startRef()   { startQuestionGame('arbitragem', 'REGRAS E ARBITRAGEM', 'Desafio da Arbitragem', refs); }
+function startSkill() { startQuestionGame('fundamento', 'FUNDAMENTOS', 'Qual é o Fundamento?', skills); }
+
+/* ============================================================
+   4º JOGO: CAÇA-PALAVRAS FÊNIX (4 etapas, 20 palavras, 3 min)
+============================================================ */
+const WS_STAGES = [
+  { name: 'Etapa 1 — Fácil', size: 10, dirs: [[0,1],[1,0]], words: ['SAQUE','REDE','BOLA','PASSE','PONTO'] },
+  { name: 'Etapa 2 — Intermediária', size: 11, dirs: [[0,1],[1,0],[1,1]], words: ['MANCHETE','BLOQUEIO','RODIZIO','LEVANTAR','ATAQUE'] },
+  { name: 'Etapa 3 — Difícil', size: 12, dirs: [[0,1],[1,0],[1,1],[0,-1],[-1,0]], words: ['LIBERO','CORTADA','DEFESA','QUADRA','CENTRAL'] },
+  { name: 'Etapa 4 — Muito difícil', size: 13, dirs: [[0,1],[1,0],[1,1],[1,-1],[0,-1],[-1,0],[-1,-1],[-1,1]], words: ['INVASAO','ANTENA','FINTA','RECEPCAO','LEVANTADOR'] }
+];
+
+let wsStageIdx = 0, wsTotalFound = 0, wsTimeLeft = 180, wsGrid = [], wsFoundWords = new Set(), wsFirstCell = null, wsFoundCells = new Set();
+
+function buildWordSearchGrid(stage) {
+  const n = stage.size;
+  const g = Array.from({ length: n }, () => Array(n).fill(''));
+  const words = [...stage.words].sort((a, b) => b.length - a.length);
+
+  for (const w of words) {
+    let placed = false;
+    for (let tries = 0; tries < 250 && !placed; tries++) {
+      const [dr, dc] = stage.dirs[Math.floor(Math.random() * stage.dirs.length)];
+      const r0 = Math.floor(Math.random() * n);
+      const c0 = Math.floor(Math.random() * n);
+      const rEnd = r0 + dr * (w.length - 1);
+      const cEnd = c0 + dc * (w.length - 1);
+      if (rEnd < 0 || rEnd >= n || cEnd < 0 || cEnd >= n) continue;
+      let ok = true;
+      for (let i = 0; i < w.length; i++) {
+        const ch = g[r0 + dr * i][c0 + dc * i];
+        if (ch !== '' && ch !== w[i]) { ok = false; break; }
+      }
+      if (!ok) continue;
+      for (let i = 0; i < w.length; i++) g[r0 + dr * i][c0 + dc * i] = w[i];
+      placed = true;
     }
-    function setArea(area){activeFilter=area;document.querySelectorAll('.filter').forEach(btn=>btn.classList.toggle('active',btn.dataset.filter===area));render();}
-    document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>setArea(btn.dataset.filter)));
-    search.addEventListener('input',render);
-    grid.addEventListener('click',event=>{const button=event.target.closest('[data-open]');if(!button)return;const item=contents.find(entry=>entry.id===Number(button.dataset.open));if(!item)return;document.getElementById('modalTag').textContent=item.category+' · '+item.level;document.getElementById('modalTitle').textContent=item.title;document.getElementById('modalBody').innerHTML=item.body+'<p class="notice">Material introdutório do Vôlei Fênix Digital. O conteúdo será aprofundado e ampliado nas próximas etapas.</p>';document.getElementById('modal').classList.add('open');document.getElementById('closeModal').focus();});
-    function closeModal(){document.getElementById('modal').classList.remove('open');}
-    document.getElementById('closeModal').addEventListener('click',closeModal);
-    document.getElementById('modal').addEventListener('click',event=>{if(event.target.id==='modal')closeModal();});
-    document.addEventListener('keydown',event=>{if(event.key==='Escape')closeModal();});
-    document.getElementById('year').textContent=new Date().getFullYear();
-    render();
-  </script>
+  }
+  const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < n; c++) {
+      if (!g[r][c]) g[r][c] = letters[Math.floor(Math.random() * letters.length)];
+    }
+  }
+  return g;
+}
+
+function formatTime(s) {
+  const m = String(Math.floor(s / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  return `${m}:${sec}`;
+}
+
+function startWordSearch() {
+  wsStageIdx = 0;
+  wsTotalFound = 0;
+  wsTimeLeft = 180;
+  openPanel('DESAFIO DE TEMPO', 'Caça-Palavras Fênix');
+  wsTimerId = setInterval(() => {
+    wsTimeLeft--;
+    const tEl = $('#wsTimer');
+    if (tEl) tEl.textContent = formatTime(Math.max(0, wsTimeLeft));
+    if (wsTimeLeft <= 0) {
+      finish(wsTotalFound, 20, 'caca_palavras');
+    }
+  }, 1000);
+  loadWsStage();
+}
+
+function loadWsStage() {
+  const stage = WS_STAGES[wsStageIdx];
+  wsGrid = buildWordSearchGrid(stage);
+  wsFoundWords = new Set();
+  wsFoundCells = new Set();
+  wsFirstCell = null;
+  renderWsStage();
+}
+
+function renderWsStage() {
+  const stage = WS_STAGES[wsStageIdx];
+  const n = stage.size;
+  $('#gameBody').innerHTML = `
+    <div class="ws-header">
+      <span><b>${stage.name}</b></span>
+      <span>Encontradas: <b>${wsTotalFound}/20</b></span>
+      <span class="ws-timer">⏱ <span id="wsTimer">${formatTime(wsTimeLeft)}</span></span>
+    </div>
+    <p class="muted" style="font-size:12px;margin:0">Toque na <b>primeira</b> e depois na <b>última letra</b> de cada palavra.</p>
+    <div class="ws-layout">
+      <div class="ws-grid-wrap">
+        <div class="ws-grid" style="grid-template-columns:repeat(${n},auto)">
+          ${wsGrid.map((row, r) => row.map((ch, c) => {
+            const key = `${r},${c}`;
+            const cls = wsFoundCells.has(key) ? 'found' : (wsFirstCell && wsFirstCell.r === r && wsFirstCell.c === c ? 'start' : '');
+            return `<button type="button" class="ws-cell ${cls}" onclick="clickWsCell(${r},${c})">${ch}</button>`;
+          }).join('')).join('')}
+        </div>
+      </div>
+      <aside class="ws-words">
+        <h4>Palavras (${wsFoundWords.size}/5)</h4>
+        <ul>
+          ${stage.words.map(w => `<li class="${wsFoundWords.has(w) ? 'done' : ''}">${wsFoundWords.has(w) ? '✓ ' : ''}${w}</li>`).join('')}
+        </ul>
+      </aside>
+    </div>
+    <div class="feedback" id="wsFeedback"></div>`;
+}
+
+function clickWsCell(r, c) {
+  if (!wsFirstCell) {
+    wsFirstCell = { r, c };
+    renderWsStage();
+    return;
+  }
+  const { r: r0, c: c0 } = wsFirstCell;
+  wsFirstCell = null;
+  const dr = r - r0, dc = c - c0;
+  const steps = Math.max(Math.abs(dr), Math.abs(dc));
+  if (steps === 0 || (dr !== 0 && dc !== 0 && Math.abs(dr) !== Math.abs(dc))) {
+    renderWsStage();
+    $('#wsFeedback').textContent = 'Selecione uma linha horizontal, vertical ou diagonal reta.';
+    return;
+  }
+  const stepR = dr === 0 ? 0 : dr / Math.abs(dr);
+  const stepC = dc === 0 ? 0 : dc / Math.abs(dc);
+  let str = '', coords = [];
+  for (let i = 0; i <= steps; i++) {
+    const rr = r0 + stepR * i, cc = c0 + stepC * i;
+    str += wsGrid[rr][cc];
+    coords.push(`${rr},${cc}`);
+  }
+  const rev = str.split('').reverse().join('');
+  const stage = WS_STAGES[wsStageIdx];
+  const matched = stage.words.find(w => (w === str || w === rev) && !wsFoundWords.has(w));
+  if (matched) {
+    wsFoundWords.add(matched);
+    wsTotalFound++;
+    coords.forEach(k => wsFoundCells.add(k));
+    if (wsFoundWords.size === stage.words.length) {
+      if (wsStageIdx < WS_STAGES.length - 1) {
+        wsStageIdx++;
+        loadWsStage();
+        $('#wsFeedback').textContent = `✓ Etapa concluída! Avançando para ${WS_STAGES[wsStageIdx].name}.`;
+        return;
+      } else {
+        finish(wsTotalFound, 20, 'caca_palavras');
+        return;
+      }
+    }
+    renderWsStage();
+    $('#wsFeedback').textContent = `✓ Você encontrou: ${matched}! (+1 ponto)`;
+  } else {
+    renderWsStage();
+    $('#wsFeedback').textContent = 'Essa seleção não corresponde a uma palavra restante.';
+  }
+}
+
+refreshSession();
+</script>
 </body>
 </html>
