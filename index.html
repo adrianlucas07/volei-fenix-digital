@@ -831,7 +831,197 @@ footer small {
   border-top: 1px solid var(--line);
   padding-top: 20px;
 }
+/* =================================
+   ANIMAÇÕES PREMIUM — VÔLEI FÊNIX
+================================= */
 
+/* Entrada do cabeçalho */
+.site-header {
+  animation: headerEnter .8s ease both;
+}
+
+@keyframes headerEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Movimento suave da logo */
+.brand img {
+  transition: transform .5s ease, filter .5s ease;
+}
+
+.brand:hover img {
+  transform: rotate(-7deg) scale(1.08);
+  filter: drop-shadow(0 0 9px rgba(214,173,88,.55));
+}
+
+/* Entrada cinematográfica do banner */
+.hero-content > * {
+  animation: heroEnter 1s ease both;
+}
+
+.hero-content .eyebrow {
+  animation-delay: .15s;
+}
+
+.hero-content h1 {
+  animation-delay: .3s;
+}
+
+.hero-content .hero-copy {
+  animation-delay: .45s;
+}
+
+.hero-content .hero-actions {
+  animation-delay: .6s;
+}
+
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Luz dourada animada no banner */
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(214,173,88,.13),
+    transparent 70%
+  );
+  top: 5%;
+  right: 5%;
+  pointer-events: none;
+  animation: goldenLight 8s ease-in-out infinite alternate;
+  z-index: 1;
+}
+
+@keyframes goldenLight {
+  from {
+    transform: translate(-20px, 10px) scale(.9);
+    opacity: .5;
+  }
+  to {
+    transform: translate(20px, -15px) scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* Botões com brilho */
+.button {
+  position: relative;
+  overflow: hidden;
+}
+
+.button::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -100%;
+  width: 50%;
+  height: 200%;
+  background: rgba(255,255,255,.25);
+  transform: rotate(25deg);
+  transition: left .65s ease;
+}
+
+.button:hover::after {
+  left: 150%;
+}
+
+/* Fotografias com zoom suave */
+.team-image,
+.gallery-tile,
+.feature-photo,
+.structure-photo {
+  transition: background-size .7s ease, filter .5s ease;
+}
+
+.team-card:hover .team-image,
+.gallery-tile:hover,
+.feature-photo:hover,
+.structure-photo:hover {
+  filter: brightness(1.12);
+  background-size: 108%;
+}
+
+/* Cards */
+.team-card {
+  transition: transform .4s ease, border-color .4s ease,
+              box-shadow .4s ease;
+}
+
+.team-card:hover {
+  box-shadow: 0 15px 35px rgba(0,0,0,.25);
+}
+
+/* Valores */
+.values article {
+  transition: transform .35s ease;
+}
+
+.values article:hover {
+  transform: translateY(-6px);
+}
+
+/* Declaração */
+.statement-mark {
+  animation: quoteFloat 4s ease-in-out infinite;
+}
+
+@keyframes quoteFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+/* Elementos surgindo durante a rolagem */
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Acessibilidade: respeitar preferência por menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
 /* MOBILE */
 
 @media (max-width: 800px) {
@@ -1245,6 +1435,48 @@ document.querySelectorAll('.main-nav a').forEach(function(link) {
     menuButton.textContent = '☰';
   });
 });
+  /* ANIMAÇÕES AO ROLAR A PÁGINA */
+
+const revealElements = document.querySelectorAll(
+  '.section-kicker, .section-heading, .intro-grid, ' +
+  '.values article, .feature-photo, .feature-info, ' +
+  '.team-card, .statement p, .structure-grid, ' +
+  '.staff-strip, .gallery-heading, .gallery-tile, ' +
+  '.contact-grid'
+);
+
+revealElements.forEach(function(element, index) {
+  element.classList.add('reveal');
+
+  // Pequeno escalonamento para os elementos em sequência
+  if (element.classList.contains('team-card') ||
+      element.classList.contains('gallery-tile') ||
+      element.tagName === 'ARTICLE') {
+    element.style.transitionDelay = (index % 3) * 100 + 'ms';
+  }
+});
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: '0px 0px -35px 0px'
+  });
+
+  revealElements.forEach(function(element) {
+    observer.observe(element);
+  });
+} else {
+  revealElements.forEach(function(element) {
+    element.classList.add('visible');
+  });
+}
 </script>
 
 </body>
