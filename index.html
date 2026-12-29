@@ -895,6 +895,7 @@ footer small {
 
 /* Luz dourada animada no banner */
 /* EFEITO DE BRASAS DOURADAS */
+/* EFEITO DE BRASAS DOURADAS */
 .hero::before {
   content: "";
   position: absolute;
@@ -936,6 +937,26 @@ footer small {
   }
 }
 
+/* BRILHO NO NOME FÊNIX */
+.hero h1 em {
+  background: linear-gradient(
+    110deg,
+    #d6ad58 20%,
+    #fff0bd 45%,
+    #d6ad58 70%
+  );
+  background-size: 200% auto;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: phoenixShine 4s linear infinite;
+}
+
+@keyframes phoenixShine {
+  to {
+    background-position: 200% center;
+  }
+}
 /* BRILHO NO NOME FÊNIX */
 .hero h1 em {
   background: linear-gradient(
