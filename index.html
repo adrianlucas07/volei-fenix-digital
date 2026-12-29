@@ -852,13 +852,32 @@ footer small {
 }
 
 /* Movimento suave da logo */
+/* LOGO FÊNIX — BRILHO DOURADO PREMIUM */
+
 .brand img {
-  transition: transform .5s ease, filter .5s ease;
+  transition:
+    transform .6s cubic-bezier(.2,.8,.2,1),
+    filter .6s ease;
+
+  filter: drop-shadow(0 0 5px rgba(214,173,88,.25));
+  animation: phoenixLogoGlow 3s ease-in-out infinite alternate;
 }
 
 .brand:hover img {
-  transform: rotate(-7deg) scale(1.08);
-  filter: drop-shadow(0 0 9px rgba(214,173,88,.55));
+  transform: scale(1.12) rotate(-5deg);
+  filter:
+    drop-shadow(0 0 8px rgba(214,173,88,.8))
+    drop-shadow(0 0 20px rgba(214,173,88,.45));
+}
+
+@keyframes phoenixLogoGlow {
+  from {
+    filter: drop-shadow(0 0 3px rgba(214,173,88,.2));
+  }
+
+  to {
+    filter: drop-shadow(0 0 11px rgba(214,173,88,.65));
+  }
 }
 
 /* Entrada cinematográfica do banner */
