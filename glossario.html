@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d17">
+<title>Glossário do Vôlei | Vôlei Fênix Digital</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Manrope:wght@400;600;700;800&display=swap');
+
+  :root {
+    --black: #080d17;
+    --dark: #101a2a;
+    --gold: #d6ad58;
+    --gold2: #f0d38e;
+    --white: #f7f7f4;
+    --muted: #aab2bf;
+    --line: rgba(240, 211, 142, 0.2);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at 80% 0%, #183354 0%, var(--black) 60%);
+    color: var(--white);
+    font-family: 'Manrope', sans-serif;
+    padding: 20px 14px 50px;
+  }
+
+  .wrap { width: min(920px, 100%); margin: auto; }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .back { color: var(--gold2); text-decoration: none; font-size: 13px; font-weight: 800; }
+
+  h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(38px, 7vw, 60px);
+    line-height: 0.95;
+    margin: 0 0 8px;
+  }
+  h1 span { color: var(--gold); }
+  .sub { color: var(--muted); font-size: 13px; margin: 0 0 22px; }
+
+  .search {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #0c1524;
+    color: var(--white);
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    margin-bottom: 22px;
+  }
+  .search:focus { border-color: var(--gold); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .term {
+    background: linear-gradient(145deg, #14243a, #0d1522);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px;
+  }
+  .term h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px;
+    color: var(--gold2);
+    margin: 0 0 6px;
+  }
+  .term p {
+    margin: 0;
+    color: #d1d5dc;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--muted);
+    padding: 30px;
+    display: none;
+  }
+
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="/index.html">← Voltar ao site</a>
+    <a class="back" href="/digital/">Fênix Digital</a>
+  </div>
+
+  <h1>GLOSSÁRIO DO <span>VÔLEI</span></h1>
+  <p class="sub">Dicionário rápido dos termos e gírias que você mais escuta dentro da quadra.</p>
+
+  <input class="search" id="search" type="search" placeholder="Buscar termo... (ex: pipe, ace, largada)">
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">Nenhum termo encontrado para essa busca.</div>
+</div>
+
+<script>
+const TERMOS = [
+  { t: 'Ace', d: 'Ponto direto de saque, quando a bola cai na quadra adversária sem ninguém tocar ou o adversário não consegue manter em jogo.' },
+  { t: 'Bola de Segunda', d: 'Ataque inesperado feito pelo levantador logo no segundo toque da equipe, em vez de levantar para um atacante.' },
+  { t: 'China', d: 'Jogada rápida em que a central corre para trás do levantador e salta com apenas um pé para atacar.' },
+  { t: 'Cravada', d: 'Cortada muito forte e inclinada para baixo, que cai rápido dentro da quadra adversária.' },
+  { t: 'Explorando o Bloqueio', d: 'Quando o atacante bate a bola de propósito nas mãos do bloqueio para que ela saia para fora da quadra.' },
+  { t: 'Finta / Largada', d: 'Toque leve com os dedos por cima ou ao lado do bloqueio para surpreender a defesa adversária.' },
+  { t: 'Free Ball (Bola de Graça)', d: 'Bola devolvida facilmente para o outro lado, geralmente sem ataque, permitindo que o time adversário arme a jogada com calma.' },
+  { t: 'Invasão', d: 'Falta cometida quando o jogador ultrapassa a linha central por baixo da rede atrapalhando o adversário, ou invade o espaço aéreo do outro lado antes do ataque.' },
+  { t: 'Manchete', d: 'Fundamento feito com os braços esticados e antebraços unidos, muito usado na recepção de saque e na defesa.' },
+  { t: 'Peixinho', d: 'Movimento de defesa em que o jogador mergulha de peito no chão para salvar uma bola que parecia perdida.' },
+  { t: 'Pipe', d: 'Ataque rápido de fundo feito pelo ponteiro que está na linha de trás (zona 6), saltando antes da linha dos 3 metros.' },
+  { t: 'Rally', d: 'Sequência contínua de trocas de bola entre as duas equipes, do saque até o ponto ser marcado.' },
+  { t: 'Rodízio', d: 'Troca de posição no sentido horário feita pela equipe toda vez que recupera o direito de sacar.' },
+  { t: 'Side-out', d: 'Ação de virar a bola — quando a equipe que estava recebendo o saque consegue fazer o ponto e ganha o direito de sacar.' },
+  { t: 'Tie-break', d: 'Quinto e último set decisivo da partida, disputado até 15 pontos (com diferença mínima de 2).' },
+  { t: 'Xeque', d: 'Quando a recepção adversária vem muito perto da rede e o jogador da rede já ataca ou empurra a bola diretamente para o chão.' }
+];
+
+const grid = document.getElementById('grid');
+const search = document.getElementById('search');
+const empty = document.getElementById('empty');
+
+function render(filter = '') {
+  const q = filter.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const list = TERMOS.filter(item =>
+    item.t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(q) ||
+    item.d.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(q)
+  );
+  grid.innerHTML = list.map(i => `<article class="term"><h3>${i.t}</h3><p>${i.d}</p></article>`).join('');
+  empty.style.display = list.length ? 'none' : 'block';
+}
+
+search.addEventListener('input', e => render(e.target.value));
+render();
+</script>
+</body>
+</html>
