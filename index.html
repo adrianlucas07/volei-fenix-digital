@@ -149,7 +149,7 @@ button { font: inherit; }
   font-size: 15px;
   margin: 30px 0;
 }
-.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 25px; }
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; }
 .hero-bottom {
   position: absolute;
   z-index: 3;
@@ -1388,6 +1388,7 @@ footer small {
     <a href="/digital/">Fênix Digital ↗</a>
     <a href="glossario.html">Glossário</a>
     <a href="card.html">Card do Atleta</a>
+    <a href="loja.html">Loja <small style="color:var(--gold);">(Em breve)</small></a>
     <a href="#equipes">Equipes</a>
     <a href="#estrutura">Estrutura</a>
     <a href="#contato" class="nav-cta">Fale conosco</a>
@@ -1402,6 +1403,7 @@ footer small {
     <p class="hero-copy">Formando atletas, desenvolvendo pessoas e construindo histórias através do voleibol.</p>
     <div class="hero-actions">
       <a class="button button-gold" href="#sobre">Conheça o Fênix ↗</a>
+      <a class="button button-outline" href="loja.html">Loja Fênix · Em breve</a>
       <a class="text-link" href="#contato">Faça parte do projeto →</a>
     </div>
   </div>
@@ -1642,7 +1644,7 @@ footer small {
     <button class="fc-chip" type="button" data-q="horarios">Horários e locais</button>
     <button class="fc-chip" type="button" data-q="aula experimental">Aula experimental</button>
     <button class="fc-chip" type="button" data-q="card">Card do Atleta</button>
-    <button class="fc-chip" type="button" data-q="glossario">Glossário</button>
+    <button class="fc-chip" type="button" data-q="loja">Loja Oficial</button>
   </div>
 
   <form class="fc-foot" id="fcForm">
@@ -1874,6 +1876,9 @@ if ('IntersectionObserver' in window) {
       <b>Ginásio Municipal:</b><br>
       • Segunda: 18h30 (Masculino)`;
     }
+    if (/(loja|produto|camisa|uniforme|short|garrafa|comprar|venda)/.test(t)) {
+      return `A nossa <a href="loja.html">Loja Oficial Fênix</a> está quase saindo do forno! Por lá você já pode ver uma prévia dos uniformes e acessórios e entrar na lista de espera pelo WhatsApp 🔥.`;
+    }
     if (/(card|carteirinha|story|stories|foto|glossario|dicionario|termo|giria)/.test(t)) {
       return `Você pode criar sua carteirinha personalizada no <a href="card.html">Card do Atleta</a> (com 4 modelos e cores!) ou tirar dúvidas de termos da quadra no <a href="glossario.html">Glossário do Vôlei</a> 🔥.`;
     }
@@ -1890,7 +1895,7 @@ if ('IntersectionObserver' in window) {
       return `Entre na área de <b>Desafios</b> e faça login para salvar seus pontos no <b>Ranking Global</b>! Completando os 4 jogos diários por 4 dias seguidos você ganha <b>+20 pontos de bônus</b> 🔥.`;
     }
     if (/(oi|ola|salve|bom dia|boa tarde|boa noite)/.test(t)) {
-      return `Salve! Tudo certo por aí? Me pergunta sobre <b>horários</b>, <b>aula experimental</b>, <b>card</b>, <b>glossário</b> ou <b>WhatsApp</b> que eu te respondo na hora!`;
+      return `Salve! Tudo certo por aí? Me pergunta sobre <b>horários</b>, <b>aula experimental</b>, <b>loja</b>, <b>card</b> ou <b>WhatsApp</b> que eu te respondo na hora!`;
     }
     return `Boa pergunta! Ainda estou aprendendo sobre esse assunto. Se precisar de ajuda direta, chama a gente no <a href="${WPP_URL}" target="_blank" rel="noopener">WhatsApp</a> que o time te responde rapidinho!`;
   }
