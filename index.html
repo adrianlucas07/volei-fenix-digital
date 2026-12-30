@@ -789,6 +789,79 @@ footer small {
   display: none;
 }
 
+/* BANNER INTELIGENTE DE INSTALAÇÃO DO APP */
+.install-banner {
+  display: none;
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  bottom: 18px;
+  z-index: 110;
+  max-width: 440px;
+  margin: auto;
+  padding: 13px 15px;
+  background: rgba(16, 26, 42, 0.97);
+  border: 1px solid rgba(214, 173, 88, 0.45);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0,0,0,.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.install-banner.show {
+  display: flex;
+}
+.install-banner-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.install-banner-info img {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  flex: 0 0 auto;
+}
+.install-banner-text strong {
+  display: block;
+  font-size: 12px;
+  color: var(--white);
+}
+.install-banner-text span {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.install-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+.install-btn {
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: var(--black);
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.install-close {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px;
+}
+
 /* ANIMAÇÕES PREMIUM */
 .site-header { animation: headerEnter .8s ease both; }
 @keyframes headerEnter {
@@ -950,6 +1023,10 @@ footer small {
     min-height: 44px;
     padding: 0 15px;
     font-size: 10px;
+  }
+
+  .install-banner {
+    bottom: calc(74px + env(safe-area-inset-bottom));
   }
 
   /* Barra inferior fixa estilo app */
@@ -1276,6 +1353,20 @@ footer small {
   </a>
 </nav>
 
+<div class="install-banner" id="installBanner" role="dialog" aria-label="Instalar aplicativo Vôlei Fênix">
+  <div class="install-banner-info">
+    <img src="assets/logo.jpg.png" alt="Vôlei Fênix">
+    <div class="install-banner-text">
+      <strong>App Vôlei Fênix</strong>
+      <span id="installMsg">Instale na tela inicial para acesso rápido!</span>
+    </div>
+  </div>
+  <div class="install-banner-actions">
+    <button class="install-btn" id="installBtn">Instalar</button>
+    <button class="install-close" id="installClose" aria-label="Fechar">✕</button>
+  </div>
+</div>
+
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -1332,6 +1423,52 @@ if ('IntersectionObserver' in window) {
 } else {
   revealElements.forEach(function(element) { element.classList.add('visible'); });
 }
+
+/* BOTÃO INTELIGENTE DE INSTALAR APP (PWA) */
+(function() {
+  const banner = document.getElementById('installBanner');
+  const btn = document.getElementById('installBtn');
+  const closeBtn = document.getElementById('installClose');
+  const msg = document.getElementById('installMsg');
+  if (!banner) return;
+
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (isStandalone || sessionStorage.getItem('fenixInstallDismissed') === '1') return;
+
+  let deferredPrompt = null;
+
+  // Android / Chrome
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    banner.classList.add('show');
+  });
+
+  btn.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    banner.classList.remove('show');
+  });
+
+  // iPhone / iPad (Safari)
+  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if (isIos) {
+    btn.style.display = 'none';
+    msg.textContent = 'Toque em Compartilhar (↑) e depois em "Adicionar à Tela de Início".';
+    banner.classList.add('show');
+  }
+
+  closeBtn.addEventListener('click', () => {
+    banner.classList.remove('show');
+    sessionStorage.setItem('fenixInstallDismissed', '1');
+  });
+
+  window.addEventListener('appinstalled', () => {
+    banner.classList.remove('show');
+  });
+})();
 </script>
 <script src="/pwa.js" defer></script>
 </body>
