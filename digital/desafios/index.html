@@ -554,20 +554,27 @@ function formatTime(s) {
   return `${m}:${sec}`;
 }
 
-function startWordSearch() {
-  wsStageIdx = 0;
-  wsTotalFound = 0;
-  wsTimeLeft = 180;
-  openPanel('DESAFIO DE TEMPO', 'Caça-Palavras Fênix');
-  wsTimerId = setInterval(() => {
-    wsTimeLeft--;
-    const tEl = $('#wsTimer');
-    if (tEl) tEl.textContent = formatTime(Math.max(0, wsTimeLeft));
-    if (wsTimeLeft <= 0) {
-      finish(wsTotalFound, 20, 'caca_palavras');
-    }
-  }, 1000);
-  loadWsStage();
+function chooseAnswer(n) {
+  if (answered) return;
+  answered = true;
+  const d = current[index];
+  document.querySelectorAll('.answer').forEach((b, i) => {
+    b.disabled = true;
+    if (i === d.c) b.classList.add('correct');
+    else if (i === n) b.classList.add('wrong');
+  });
+  const fb = $('#feedback');
+  fb.classList.remove('anim-ok', 'anim-err');
+  void fb.offsetWidth; // reinicia animação
+  if (n === d.c) {
+    score++;
+    fb.textContent = '✓ Correto! ' + d.e;
+    fb.classList.add('anim-ok');
+  } else {
+    fb.textContent = '✕ Quase! ' + d.e;
+    fb.classList.add('anim-err');
+  }
+  $('#nextBtn').classList.remove('hide');
 }
 
 function loadWsStage() {
@@ -609,6 +616,15 @@ function renderWsStage() {
     <div class="feedback" id="wsFeedback"></div>`;
 }
 
+function flashWsFeedback(msg, isOk) {
+  const fb = $('#wsFeedback');
+  if (!fb) return;
+  fb.textContent = msg;
+  fb.classList.remove('anim-ok', 'anim-err');
+  void fb.offsetWidth;
+  fb.classList.add(isOk ? 'anim-ok' : 'anim-err');
+}
+
 function clickWsCell(r, c) {
   if (!wsFirstCell) {
     wsFirstCell = { r, c };
@@ -621,7 +637,7 @@ function clickWsCell(r, c) {
   const steps = Math.max(Math.abs(dr), Math.abs(dc));
   if (steps === 0 || (dr !== 0 && dc !== 0 && Math.abs(dr) !== Math.abs(dc))) {
     renderWsStage();
-    $('#wsFeedback').textContent = 'Selecione uma linha horizontal, vertical ou diagonal reta.';
+    flashWsFeedback('✕ Selecione uma linha horizontal, vertical ou diagonal reta.', false);
     return;
   }
   const stepR = dr === 0 ? 0 : dr / Math.abs(dr);
@@ -643,13 +659,30 @@ function clickWsCell(r, c) {
       if (wsStageIdx < WS_STAGES.length - 1) {
         wsStageIdx++;
         loadWsStage();
-        $('#wsFeedback').textContent = `✓ Etapa concluída! Avançando para ${WS_STAGES[wsStageIdx].name}.`;
+        flashWsFeedback(`✓ Etapa concluída! Avançando para ${WS_STAGES[wsStageIdx].name}.`, true);
         return;
       } else {
         finish(wsTotalFound, 20, 'caca_palavras');
         return;
       }
     }
+    renderWsStage();
+    flashWsFeedback(`✓ Você encontrou: ${matched}! (+1 ponto)`, true);
+  } else {
+    renderWsStage();
+    const n = stage.size;
+    const cells = document.querySelectorAll('.ws-cell');
+    coords.forEach(k => {
+      const [rr, cc] = k.split(',').map(Number);
+      const cell = cells[rr * n + cc];
+      if (cell && !cell.classList.contains('found')) {
+        cell.classList.add('flash-error');
+        setTimeout(() => cell.classList.remove('flash-error'), 460);
+      }
+    });
+    flashWsFeedback('✕ Essa seleção não corresponde a uma palavra restante.', false);
+  }
+}
     renderWsStage();
     $('#wsFeedback').textContent = `✓ Você encontrou: ${matched}! (+1 ponto)`;
   } else {
