@@ -101,6 +101,34 @@
     @keyframes introLoad {
       to { width: 100%; }
     }
+
+    /* Aviso automático para girar o celular (portrait) */
+    #rotate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(6px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+    @media (max-width: 900px) and (orientation: portrait) {
+      #rotate-overlay {
+        display: flex;
+      }
+    }
+    .rotate-phone-icon {
+      font-size: 56px;
+      animation: rotateHint 1.6s ease-in-out infinite alternate;
+    }
+    @keyframes rotateHint {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(-90deg); }
+    }
   </style>
 </head>
 <body>
@@ -110,6 +138,21 @@
     <p class="text-2xl sm:text-3xl font-bold text-amber-300 mt-3 tracking-wide">Beach Volley da Fênix</p>
     <p class="text-xs sm:text-sm text-sky-200 mt-1">Preparando a quadra...</p>
     <div class="intro-bar"><span></span></div>
+  </div>
+
+  <!-- Aviso de Rotação para Celulares na Vertical -->
+  <div id="rotate-overlay">
+    <div class="rotate-phone-icon">📱</div>
+    <h2 class="text-2xl font-bold text-amber-300 mt-4">Vire o celular</h2>
+    <p class="text-sm text-sky-100/90 mt-1 max-w-xs">
+      O <strong>Beach Volley da Fênix</strong> fica melhor na horizontal. Toque no botão abaixo para girar e entrar em tela cheia:
+    </p>
+    <button id="btn-rotate-now" class="ctrl-btn mt-5 px-7 py-3 rounded-2xl bg-gradient-to-b from-amber-300 to-orange-500 text-slate-950 font-bold text-base border-2 border-amber-100 cursor-pointer">
+      🔄 Girar para Horizontal
+    </button>
+    <button id="btn-rotate-dismiss" class="mt-4 text-xs text-slate-400 underline cursor-pointer">
+      Continuar na vertical mesmo assim
+    </button>
   </div>
 
   <div class="game-card">
@@ -1156,10 +1199,18 @@
     }
 
     function draw() {
-      const sx = canvas.width / W;
-      const sy = canvas.height / H;
+      // Escala proporcional uniforme para evitar que os personagens fiquem esticados
+      const scale = Math.min(canvas.width / W, canvas.height / H);
+      const offsetX = (canvas.width - W * scale) / 2;
+      const offsetY = (canvas.height - H * scale) / 2;
+
+      // Preenche o fundo da tela para não sobrar faixa vazia
+      ctx.fillStyle = '#0c4a6e';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
       ctx.save();
-      ctx.scale(sx, sy);
+      ctx.translate(offsetX, offsetY);
+      ctx.scale(scale, scale);
 
       drawBackground();
       drawNet();
@@ -1224,6 +1275,25 @@
     });
 
     btnStart.addEventListener('click', startMatch);
+
+    // Botões do aviso de rotação
+    const rotateOverlay = document.getElementById('rotate-overlay');
+    const btnRotateNow = document.getElementById('btn-rotate-now');
+    const btnRotateDismiss = document.getElementById('btn-rotate-dismiss');
+
+    if (btnRotateNow) {
+      btnRotateNow.addEventListener('click', async () => {
+        await lockLandscape();
+        setTimeout(() => {
+          resizeCanvas();
+        }, 250);
+      });
+    }
+    if (btnRotateDismiss) {
+      btnRotateDismiss.addEventListener('click', () => {
+        rotateOverlay.style.display = 'none';
+      });
+    }
 
     window.onload = function () {
       resizeCanvas();
