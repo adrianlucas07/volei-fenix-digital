@@ -971,35 +971,42 @@ footer small {
   padding: 4px;
 }
 
-/* ASSISTENTE FÊNIX FLUTUANTE */
+/* ASSISTENTE IGNIS FLUTUANTE (SEM CÍRCULO, COM BRILHO NO CONTORNO) */
 .fenix-fab {
   position: fixed;
-  right: max(22px, env(safe-area-inset-right));
+  right: max(18px, env(safe-area-inset-right));
   bottom: max(82px, calc(env(safe-area-inset-bottom) + 82px));
   z-index: 95;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  border: 2px solid #f0d38e;
-  background: #0d1829;
+  width: 82px;
+  height: 82px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   padding: 0;
-  overflow: hidden;
+  overflow: visible;
   cursor: pointer;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, .55), 0 0 18px rgba(214, 173, 88, .45);
-  animation: fenixPulse 2.8s ease-in-out infinite alternate;
+  box-shadow: none;
+  animation: fenixPulse 2.6s ease-in-out infinite alternate;
   transition: transform .25s ease;
 }
 .fenix-fab:hover { transform: scale(1.08); }
-.fenix-fab img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fenix-fab img { width: 100%; height: 100%; object-fit: contain; display: block; }
 @keyframes fenixPulse {
-  from { box-shadow: 0 10px 28px rgba(0, 0, 0, .55), 0 0 10px rgba(214, 173, 88, .35); }
-  to   { box-shadow: 0 10px 28px rgba(0, 0, 0, .55), 0 0 26px rgba(240, 211, 142, .85); }
+  from {
+    filter: drop-shadow(0 0 6px rgba(214, 173, 88, .55))
+            drop-shadow(0 6px 14px rgba(0, 0, 0, .45));
+  }
+  to {
+    filter: drop-shadow(0 0 14px rgba(240, 211, 142, .95))
+            drop-shadow(0 0 26px rgba(214, 173, 88, .55))
+            drop-shadow(0 6px 14px rgba(0, 0, 0, .45));
+  }
 }
 
 .fenix-chat {
   position: fixed;
   right: max(22px, env(safe-area-inset-right));
-  bottom: max(154px, calc(env(safe-area-inset-bottom) + 154px));
+  bottom: max(174px, calc(env(safe-area-inset-bottom) + 174px));
   z-index: 130;
   width: min(340px, calc(100vw - 32px));
   max-height: 480px;
@@ -1026,7 +1033,7 @@ footer small {
   border-bottom: 1px solid rgba(240, 211, 142, .22);
 }
 .fc-head-info { display: flex; align-items: center; gap: 10px; }
-.fc-head-info img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1px solid #f0d38e; }
+.fc-head-info img { width: 34px; height: 34px; object-fit: contain; }
 .fc-head-info strong { display: block; color: #f7f7f4; font-size: 13px; }
 .fc-head-info small { display: block; color: #7bd6a3; font-size: 10px; font-weight: 700; }
 .fc-close { background: none; border: 0; color: #aab2bf; font-size: 18px; cursor: pointer; padding: 4px; }
@@ -1264,14 +1271,14 @@ footer small {
     font-size: 10px;
   }
   .fenix-fab {
-    right: 14px;
+    right: 12px;
     bottom: calc(200px + env(safe-area-inset-bottom));
-    width: 54px;
-    height: 54px;
+    width: 72px;
+    height: 72px;
   }
   .fenix-chat {
     right: 14px;
-    bottom: calc(264px + env(safe-area-inset-bottom));
+    bottom: calc(280px + env(safe-area-inset-bottom));
   }
 
   .install-banner {
@@ -1606,17 +1613,17 @@ footer small {
 
 <a class="digital-float" href="/digital/" aria-label="Acessar Vôlei Fênix Digital">🏐 Fênix Digital ↗</a>
 
-<!-- ASSISTENTE FÊNIX FLUTUANTE -->
-<button class="fenix-fab" id="fenixFab" aria-label="Abrir Assistente Fênix" title="Dúvidas? Fale com a Fênix!">
-  <img src="assets/mascote.png" alt="Mascote Vôlei Fênix">
+<!-- ASSISTENTE IGNIS FLUTUANTE -->
+<button class="fenix-fab" id="fenixFab" aria-label="Abrir Ignis" title="Dúvidas? Fale com a Ignis!">
+  <img src="assets/mascote.png" alt="Mascote Ignis do Vôlei Fênix">
 </button>
 
-<div class="fenix-chat" id="fenixChat" role="dialog" aria-label="Chat Assistente Fênix">
+<div class="fenix-chat" id="fenixChat" role="dialog" aria-label="Chat com Ignis">
   <div class="fc-head">
     <div class="fc-head-info">
-      <img src="assets/mascote.png" alt="Fênix">
+      <img src="assets/mascote.png" alt="Ignis">
       <div>
-        <strong>Assistente Fênix</strong>
+        <strong>Ignis</strong>
         <small>● Online agora</small>
       </div>
     </div>
@@ -1624,7 +1631,7 @@ footer small {
   </div>
 
   <div class="fc-body" id="fcBody">
-    <div class="fc-msg bot">Fala, atleta! 🔥 Eu sou o <b>Assistente Fênix</b>. Pode clicar em uma opção abaixo ou digitar sua dúvida sobre treinos, horários, regras ou jogos!</div>
+    <div class="fc-msg bot">Fala, atleta! 🔥 Eu sou a <b>Ignis</b>. Pode clicar em uma opção abaixo ou digitar sua dúvida sobre treinos, horários, regras ou jogos!</div>
   </div>
 
   <div class="fc-chips" id="fcChips">
@@ -1832,7 +1839,7 @@ if ('IntersectionObserver' in window) {
   });
 })();
 
-/* ASSISTENTE FÊNIX FLUTUANTE */
+/* ASSISTENTE IGNIS FLUTUANTE */
 (() => {
   const fab = document.getElementById('fenixFab');
   const chat = document.getElementById('fenixChat');
