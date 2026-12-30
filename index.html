@@ -971,6 +971,142 @@ footer small {
   padding: 4px;
 }
 
+/* ASSISTENTE FÊNIX FLUTUANTE */
+.fenix-fab {
+  position: fixed;
+  right: max(22px, env(safe-area-inset-right));
+  bottom: max(82px, calc(env(safe-area-inset-bottom) + 82px));
+  z-index: 95;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid #f0d38e;
+  background: #0d1829;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .55), 0 0 18px rgba(214, 173, 88, .45);
+  animation: fenixPulse 2.8s ease-in-out infinite alternate;
+  transition: transform .25s ease;
+}
+.fenix-fab:hover { transform: scale(1.08); }
+.fenix-fab img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@keyframes fenixPulse {
+  from { box-shadow: 0 10px 28px rgba(0, 0, 0, .55), 0 0 10px rgba(214, 173, 88, .35); }
+  to   { box-shadow: 0 10px 28px rgba(0, 0, 0, .55), 0 0 26px rgba(240, 211, 142, .85); }
+}
+
+.fenix-chat {
+  position: fixed;
+  right: max(22px, env(safe-area-inset-right));
+  bottom: max(154px, calc(env(safe-area-inset-bottom) + 154px));
+  z-index: 130;
+  width: min(340px, calc(100vw - 32px));
+  max-height: 480px;
+  display: none;
+  flex-direction: column;
+  background: #0d1726;
+  border: 1px solid rgba(240, 211, 142, .45);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .65), 0 0 24px rgba(214, 173, 88, .2);
+  font-family: Manrope, Arial, sans-serif;
+}
+.fenix-chat.open { display: flex; animation: fenixIn .25s ease both; }
+@keyframes fenixIn {
+  from { opacity: 0; transform: translateY(14px) scale(.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.fc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #162a47, #0e1a2c);
+  border-bottom: 1px solid rgba(240, 211, 142, .22);
+}
+.fc-head-info { display: flex; align-items: center; gap: 10px; }
+.fc-head-info img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1px solid #f0d38e; }
+.fc-head-info strong { display: block; color: #f7f7f4; font-size: 13px; }
+.fc-head-info small { display: block; color: #7bd6a3; font-size: 10px; font-weight: 700; }
+.fc-close { background: none; border: 0; color: #aab2bf; font-size: 18px; cursor: pointer; padding: 4px; }
+.fc-close:hover { color: #f0d38e; }
+.fc-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 280px;
+}
+.fc-msg {
+  max-width: 88%;
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #f7f7f4;
+}
+.fc-msg.bot {
+  align-self: flex-start;
+  background: #14243a;
+  border: 1px solid rgba(240, 211, 142, .18);
+}
+.fc-msg.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #f0d38e, #d6ad58);
+  color: #17130b;
+  font-weight: 700;
+}
+.fc-msg a { color: #f0d38e; font-weight: 700; text-decoration: underline; }
+.fc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 12px 10px;
+}
+.fc-chip {
+  background: rgba(214, 173, 88, .12);
+  border: 1px solid rgba(240, 211, 142, .3);
+  color: #f0d38e;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fc-chip:hover { background: rgba(214, 173, 88, .26); }
+.fc-foot {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border-top: 1px solid rgba(240, 211, 142, .18);
+  background: #0a121f;
+}
+.fc-foot input {
+  flex: 1;
+  min-width: 0;
+  background: #111e33;
+  border: 1px solid rgba(240, 211, 142, .22);
+  border-radius: 10px;
+  padding: 9px 11px;
+  color: #f7f7f4;
+  font-size: 12.5px;
+  outline: none;
+}
+.fc-foot input:focus { border-color: #d6ad58; }
+.fc-foot button {
+  border: 0;
+  border-radius: 10px;
+  padding: 0 14px;
+  background: linear-gradient(135deg, #f0d38e, #d6ad58);
+  color: #17130b;
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+}
+
 /* ANIMAÇÕES PREMIUM */
 .site-header { animation: headerEnter .8s ease both; }
 @keyframes headerEnter {
@@ -1126,6 +1262,16 @@ footer small {
     min-height: 44px;
     padding: 0 15px;
     font-size: 10px;
+  }
+  .fenix-fab {
+    right: 14px;
+    bottom: calc(200px + env(safe-area-inset-bottom));
+    width: 54px;
+    height: 54px;
+  }
+  .fenix-chat {
+    right: 14px;
+    bottom: calc(264px + env(safe-area-inset-bottom));
   }
 
   .install-banner {
@@ -1460,6 +1606,40 @@ footer small {
 
 <a class="digital-float" href="/digital/" aria-label="Acessar Vôlei Fênix Digital">🏐 Fênix Digital ↗</a>
 
+<!-- ASSISTENTE FÊNIX FLUTUANTE -->
+<button class="fenix-fab" id="fenixFab" aria-label="Abrir Assistente Fênix" title="Dúvidas? Fale com a Fênix!">
+  <img src="assets/mascote.png" alt="Mascote Vôlei Fênix">
+</button>
+
+<div class="fenix-chat" id="fenixChat" role="dialog" aria-label="Chat Assistente Fênix">
+  <div class="fc-head">
+    <div class="fc-head-info">
+      <img src="assets/mascote.png" alt="Fênix">
+      <div>
+        <strong>Assistente Fênix</strong>
+        <small>● Online agora</small>
+      </div>
+    </div>
+    <button class="fc-close" id="fenixClose" aria-label="Fechar chat">✕</button>
+  </div>
+
+  <div class="fc-body" id="fcBody">
+    <div class="fc-msg bot">Fala, atleta! 🔥 Eu sou o <b>Assistente Fênix</b>. Pode clicar em uma opção abaixo ou digitar sua dúvida sobre treinos, horários, regras ou jogos!</div>
+  </div>
+
+  <div class="fc-chips" id="fcChips">
+    <button class="fc-chip" type="button" data-q="horarios">Horários e locais</button>
+    <button class="fc-chip" type="button" data-q="aula experimental">Aula experimental</button>
+    <button class="fc-chip" type="button" data-q="regras">Regras e rodízio</button>
+    <button class="fc-chip" type="button" data-q="contato">WhatsApp</button>
+  </div>
+
+  <form class="fc-foot" id="fcForm">
+    <input type="text" id="fcInput" placeholder="Digite sua dúvida..." autocomplete="off">
+    <button type="submit">Enviar</button>
+  </form>
+</div>
+
 <nav class="app-bottom-nav" aria-label="Navegação do aplicativo">
   <a href="/index.html#inicio" class="active">
     <span class="nav-ico">🏠</span>
@@ -1649,6 +1829,76 @@ if ('IntersectionObserver' in window) {
 
   window.addEventListener('appinstalled', () => {
     banner.classList.remove('show');
+  });
+})();
+
+/* ASSISTENTE FÊNIX FLUTUANTE */
+(() => {
+  const fab = document.getElementById('fenixFab');
+  const chat = document.getElementById('fenixChat');
+  const closeBtn = document.getElementById('fenixClose');
+  const body = document.getElementById('fcBody');
+  const form = document.getElementById('fcForm');
+  const input = document.getElementById('fcInput');
+
+  const WPP_URL = 'https://wa.me/5571999776533';
+
+  function addMsg(text, who) {
+    const div = document.createElement('div');
+    div.className = 'fc-msg ' + who;
+    div.innerHTML = text;
+    body.appendChild(div);
+    body.scrollTop = body.scrollHeight;
+  }
+
+  function getReply(raw) {
+    const t = raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+    if (/(horario|treino|dia|onde|local|pec|ginasio|endereco)/.test(t)) {
+      return `Nossos treinos acontecem em Lauro de Freitas:<br>
+      <b>PEC 3000:</b><br>
+      • Terça: 18h00–19h30 (Masculino)<br>
+      • Quinta: 18h30–20h00 (Feminino)<br>
+      • Domingo: 07h30 (Masculino) e 09h30 (Feminino)<br>
+      <b>Ginásio Municipal:</b><br>
+      • Segunda: 18h30 (Masculino)`;
+    }
+    if (/(experimental|inscrever|matricula|participar|comecar|valor|preco|mensalidade)/.test(t)) {
+      return `Você pode agendar sua <b>aula experimental</b> ou consultar valores direto com a nossa coordenação pelo WhatsApp:<br>👉 <a href="${WPP_URL}" target="_blank" rel="noopener">Chamar no WhatsApp</a>`;
+    }
+    if (/(contato|whatsapp|zap|instagram|insta|telefone|numero)/.test(t)) {
+      return `Fale com o Vôlei Fênix:<br>📱 <a href="${WPP_URL}" target="_blank" rel="noopener">WhatsApp (71) 99977-6533</a><br>📸 Instagram: <b>@voleifenix</b>`;
+    }
+    if (/(rodizio|posicao|libero|rede|regra|toque|saque|falta)/.test(t)) {
+      return `Dica rápida de vôlei: cada equipe tem até <b>3 toques</b> (sem contar o bloqueio) para devolver a bola. Quando conquista o direito de sacar, o time gira no sentido <b>horário</b>! Quer praticar? Acesse a área de <b>Desafios</b> no site!`;
+    }
+    if (/(ranking|ponto|bonus|sequencia|login|conta)/.test(t)) {
+      return `Entre na área de <b>Desafios</b> e faça login para salvar seus pontos no <b>Ranking Global</b>! Completando os 4 jogos diários por 4 dias seguidos você ganha <b>+20 pontos de bônus</b> 🔥.`;
+    }
+    if (/(oi|ola|salve|bom dia|boa tarde|boa noite)/.test(t)) {
+      return `Salve! Tudo certo por aí? Me pergunta sobre <b>horários</b>, <b>aula experimental</b>, <b>regras</b> ou <b>WhatsApp</b> que eu te respondo na hora!`;
+    }
+    return `Boa pergunta! Ainda estou aprendendo sobre esse assunto. Se precisar de ajuda direta, chama a gente no <a href="${WPP_URL}" target="_blank" rel="noopener">WhatsApp</a> que o time te responde rapidinho!`;
+  }
+
+  function handleSend(text) {
+    const clean = text.trim();
+    if (!clean) return;
+    addMsg(clean.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])), 'user');
+    setTimeout(() => addMsg(getReply(clean), 'bot'), 280);
+  }
+
+  fab.addEventListener('click', () => chat.classList.toggle('open'));
+  closeBtn.addEventListener('click', () => chat.classList.remove('open'));
+
+  document.querySelectorAll('.fc-chip').forEach(btn => {
+    btn.addEventListener('click', () => handleSend(btn.dataset.q));
+  });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    handleSend(input.value);
+    input.value = '';
   });
 })();
 </script>
