@@ -1,39 +1,25 @@
 {
-  "id": "/",
-  "name": "Vôlei Fênix Digital",
-  "short_name": "Fênix Digital",
-  "description": "Biblioteca Técnica, Escola do Vôlei e Desafios Fênix em um só aplicativo.",
-  "lang": "pt-BR",
+  "name": "Vôlei Fênix",
+  "short_name": "Vôlei Fênix",
+  "description": "Formando atletas, construindo histórias.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "orientation": "any",
   "background_color": "#080d17",
   "theme_color": "#080d17",
-  "categories": [
-    "sports",
-    "education",
-    "games"
-  ],
-  "prefer_related_applications": false,
+  "orientation": "portrait",
   "icons": [
     {
       "src": "/assets/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
       "src": "/assets/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/assets/icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ]
 }
