@@ -796,7 +796,7 @@ footer small {
   left: 14px;
   right: 14px;
   bottom: 18px;
-  z-index: 110;
+  z-index: 115;
   max-width: 440px;
   margin: auto;
   padding: 13px 15px;
@@ -1019,7 +1019,7 @@ footer small {
   .digital-actions { align-items: flex-start; flex-direction: column; gap: 18px; }
   .digital-float {
     right: 14px;
-    bottom: calc(82px + env(safe-area-inset-bottom));
+    bottom: calc(146px + env(safe-area-inset-bottom));
     min-height: 44px;
     padding: 0 15px;
     font-size: 10px;
@@ -1424,7 +1424,7 @@ if ('IntersectionObserver' in window) {
   revealElements.forEach(function(element) { element.classList.add('visible'); });
 }
 
-/* BOTÃO INTELIGENTE DE INSTALAR APP (PWA) */
+/* BOTÃO INTELIGENTE DE INSTALAR APP (PWA) — SEMPRE VISÍVEL NO CELULAR */
 (function() {
   const banner = document.getElementById('installBanner');
   const btn = document.getElementById('installBtn');
@@ -1433,36 +1433,41 @@ if ('IntersectionObserver' in window) {
   if (!banner) return;
 
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  if (isStandalone || sessionStorage.getItem('fenixInstallDismissed') === '1') return;
+  if (isStandalone) return;
 
+  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
   let deferredPrompt = null;
 
-  // Android / Chrome
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredPrompt = e;
-    banner.classList.add('show');
-  });
-
-  btn.addEventListener('click', async () => {
-    if (!deferredPrompt) return;
-    deferredPrompt.prompt();
-    await deferredPrompt.userChoice;
-    deferredPrompt = null;
-    banner.classList.remove('show');
-  });
-
-  // iPhone / iPad (Safari)
-  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
   if (isIos) {
     btn.style.display = 'none';
     msg.textContent = 'Toque em Compartilhar (↑) e depois em "Adicionar à Tela de Início".';
     banner.classList.add('show');
+  } else {
+    banner.classList.add('show');
   }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    btn.style.display = 'inline-block';
+    msg.textContent = 'Instale na tela inicial para acesso rápido!';
+    banner.classList.add('show');
+  });
+
+  btn.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      banner.classList.remove('show');
+    } else {
+      msg.textContent = 'No Chrome, toque nos 3 pontinhos (⋮) e em "Instalar aplicativo" ou "Adicionar à tela inicial".';
+      btn.style.display = 'none';
+    }
+  });
 
   closeBtn.addEventListener('click', () => {
     banner.classList.remove('show');
-    sessionStorage.setItem('fenixInstallDismissed', '1');
   });
 
   window.addEventListener('appinstalled', () => {
