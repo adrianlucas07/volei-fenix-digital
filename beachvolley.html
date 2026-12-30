@@ -14,28 +14,34 @@
     body {
       font-family: 'Fredoka', sans-serif;
       margin: 0;
-      min-height: 100vh;
-      background: linear-gradient(180deg, #0ea5e9 0%, #38bdf8 55%, #f59e0b 100%);
+      width: 100vw;
+      height: 100dvh;
+      background: #0f172a;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
+      align-items: stretch;
+      justify-content: stretch;
+      padding: 0;
       overflow: hidden;
     }
     .game-card {
-      width: 100%;
-      max-width: 780px;
+      width: 100vw;
+      height: 100dvh;
+      max-width: none;
       background: #0f172a;
-      border: 4px solid #fbbf24;
-      border-radius: 1.5rem;
+      border: 0;
+      border-radius: 0;
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      box-shadow: none;
     }
     .canvas-wrap {
       position: relative;
+      flex: 1;
       width: 100%;
-      aspect-ratio: 16 / 9;
+      min-height: 0;
+      aspect-ratio: auto;
       background: #38bdf8;
       touch-action: none;
     }
@@ -52,9 +58,60 @@
       transform: translateY(4px);
       box-shadow: 0 1px 0 rgba(15, 23, 42, 0.6);
     }
+
+    /* Animação de abertura antes da partida */
+    #intro-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: radial-gradient(circle at center, #0ea5e9 0%, #0f172a 78%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.45s ease;
+    }
+    #intro-splash.hide-intro {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .intro-ball {
+      font-size: 64px;
+      animation: introBounce 0.65s ease-in-out infinite alternate;
+    }
+    .intro-bar {
+      width: min(240px, 65vw);
+      height: 8px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 16px;
+    }
+    .intro-bar span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #fde047, #f97316);
+      animation: introLoad 1.5s ease-out forwards;
+    }
+    @keyframes introBounce {
+      from { transform: translateY(0) scale(1.05, 0.92); }
+      to { transform: translateY(-28px) scale(0.95, 1.05) rotate(22deg); }
+    }
+    @keyframes introLoad {
+      to { width: 100%; }
+    }
   </style>
 </head>
 <body>
+  <!-- Splash / Animação de abertura -->
+  <div id="intro-splash" aria-hidden="true">
+    <div class="intro-ball">🔥🏐</div>
+    <p class="text-2xl sm:text-3xl font-bold text-amber-300 mt-3 tracking-wide">Beach Volley da Fênix</p>
+    <p class="text-xs sm:text-sm text-sky-200 mt-1">Preparando a quadra...</p>
+    <div class="intro-bar"><span></span></div>
+  </div>
+
   <div class="game-card">
     <!-- Placar Superior -->
     <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-700/80 text-white">
@@ -115,11 +172,11 @@
 
   <script>
     // =========================================================
-    // CONFIGURAÇÃO DO CANVAS, ESTADO E REFERÊNCIAS DO DOM
+    // REFERÊNCIAS DO DOM E CONFIGURAÇÃO DO CANVAS
     // =========================================================
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
-    const wrap = document.getElementById('canvas-wrap');
+    const canvasWrap = document.getElementById('canvas-wrap');
     const overlay = document.getElementById('overlay');
     const overlayBadge = document.getElementById('overlay-badge');
     const overlayTitle = document.getElementById('overlay-title');
@@ -128,91 +185,159 @@
     const scorePlayerEl = document.getElementById('score-player');
     const scoreAiEl = document.getElementById('score-ai');
 
+    // Dimensões virtuais fixas (16:9) para manter física consistente
     const W = 800;
     const H = 450;
     const GROUND_Y = 398;
-    const NET_X = W / 2;
+    const NET_X = 400;
     const NET_W = 14;
-    const NET_TOP_Y = 232;
+    const NET_TOP_Y = 235;
     const WIN_SCORE = 7;
 
-    let soundOn = true;
-    let gameRunning = false;
-    let lastTime = 0;
-    let waveTime = 0;
-    let scorePlayer = 0;
-    let scoreAi = 0;
-    let pointBanner = '';
-    let pointBannerTimer = 0;
-    let pauseTimer = 0;
-    let servingSide = 'player';
-    let particles = [];
-
-    const keys = { left: false, right: false, jump: false };
-
-    const player = {
-      x: 190, y: GROUND_Y, vx: 0, vy: 0,
-      onGround: true, facing: 1, wingAnim: 0, hitFlash: 0
-    };
-    const ai = {
-      x: 610, y: GROUND_Y, vx: 0, vy: 0,
-      onGround: true, facing: -1, wingAnim: 0, hitFlash: 0
-    };
-    const ball = {
-      x: 190, y: 170, vx: 0, vy: 0, r: 21, angle: 0
-    };
-
     function resizeCanvas() {
-      const rect = wrap.getBoundingClientRect();
+      const rect = canvasWrap.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.max(1, Math.floor(rect.width * dpr));
       canvas.height = Math.max(1, Math.floor(rect.height * dpr));
     }
     window.addEventListener('resize', resizeCanvas);
 
+    // =========================================================
+    // ÁUDIO COM TONE.JS (SEM URLs EXTERNAS)
+    // =========================================================
+    let soundOn = true;
+    let synth = null;
+    function getSynth() {
+      if (!soundOn || typeof Tone === 'undefined') return null;
+      if (!synth) {
+        try { synth = new Tone.Synth().toDestination(); } catch (_) { return null; }
+      }
+      return synth;
+    }
     function playSound(type) {
-      if (!soundOn || typeof Tone === 'undefined') return;
+      const s = getSynth();
+      if (!s) return;
       try {
         if (Tone.context.state !== 'running') Tone.start();
-        const synth = new Tone.Synth().toDestination();
-        if (type === 'hit') synth.triggerAttackRelease('E4', '0.07');
-        else if (type === 'jump') synth.triggerAttackRelease('C4', '0.05');
-        else if (type === 'point') synth.triggerAttackRelease('G5', '0.16');
+        if (type === 'hit') s.triggerAttackRelease('E4', '0.07');
+        else if (type === 'jump') s.triggerAttackRelease('A4', '0.08');
+        else if (type === 'point') s.triggerAttackRelease('C5', '0.16');
         else if (type === 'win') {
-          synth.triggerAttackRelease('C5', '0.1');
-          setTimeout(() => synth.triggerAttackRelease('E5', '0.1'), 110);
-          setTimeout(() => synth.triggerAttackRelease('G5', '0.2'), 220);
+          s.triggerAttackRelease('C5', '0.1');
+          setTimeout(() => s.triggerAttackRelease('E5', '0.1'), 110);
+          setTimeout(() => s.triggerAttackRelease('G5', '0.2'), 220);
         }
       } catch (_) {}
     }
 
-    function spawnParticles(x, y, color, count = 10) {
+    // =========================================================
+    // ESTADO DO JOGO, PERSONAGENS E BOLA
+    // =========================================================
+    const keys = { left: false, right: false, jump: false };
+    let gameRunning = false;
+    let scorePlayer = 0;
+    let scoreAi = 0;
+    let servingSide = 'player';
+    let pauseTimer = 0;
+    let pointBanner = '';
+    let pointBannerTimer = 0;
+    let waveTime = 0;
+    let lastTime = 0;
+    let particles = [];
+
+    const player = {
+      x: 190,
+      y: GROUND_Y,
+      vx: 0,
+      vy: 0,
+      onGround: true,
+      facing: 1,
+      wingAnim: 0,
+      hitFlash: 0
+    };
+
+    const ai = {
+      x: 610,
+      y: GROUND_Y,
+      vx: 0,
+      vy: 0,
+      onGround: true,
+      facing: -1,
+      wingAnim: 0,
+      hitFlash: 0
+    };
+
+    const ball = {
+      x: 190,
+      y: 160,
+      vx: 0,
+      vy: 0,
+      r: 22,
+      angle: 0
+    };
+
+    function spawnParticles(x, y, color, count) {
       for (let i = 0; i < count; i++) {
         const ang = Math.random() * Math.PI * 2;
-        const spd = 60 + Math.random() * 140;
+        const spd = 80 + Math.random() * 190;
+        const maxLife = 0.35 + Math.random() * 0.25;
         particles.push({
-          x, y,
+          x,
+          y,
           vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd - 40,
+          vy: Math.sin(ang) * spd - 60,
           r: 2.5 + Math.random() * 3.5,
-          life: 0.35 + Math.random() * 0.25,
-          maxLife: 0.6,
-          color
+          color,
+          life: maxLife,
+          maxLife
         });
       }
     }
 
     function resetPositions(server) {
-      player.x = 190; player.y = GROUND_Y; player.vx = 0; player.vy = 0; player.onGround = true;
-      ai.x = 610; ai.y = GROUND_Y; ai.vx = 0; ai.vy = 0; ai.onGround = true;
+      player.x = 190;
+      player.y = GROUND_Y;
+      player.vx = 0;
+      player.vy = 0;
+      player.onGround = true;
+
+      ai.x = 610;
+      ai.y = GROUND_Y;
+      ai.vx = 0;
+      ai.vy = 0;
+      ai.onGround = true;
+
       ball.x = server === 'player' ? 190 : 610;
-      ball.y = 160;
-      ball.vx = 0;
-      ball.vy = -40;
+      ball.y = 145;
+      ball.vx = server === 'player' ? 60 : -60;
+      ball.vy = -80;
       pauseTimer = 0.65;
     }
 
+    // =========================================================
+    // ORIENTAÇÃO AUTOMÁTICA (HORIZONTAL / LANDSCAPE)
+    // =========================================================
+    async function lockLandscape() {
+      try {
+        const el = document.documentElement;
+        if (el.requestFullscreen && !document.fullscreenElement) {
+          await el.requestFullscreen();
+        } else if (el.webkitRequestFullscreen && !document.webkitFullscreenElement) {
+          await el.webkitRequestFullscreen();
+        }
+      } catch (_) {}
+
+      try {
+        if (screen.orientation && screen.orientation.lock) {
+          await screen.orientation.lock('landscape');
+        }
+      } catch (_) {
+        // Alguns navegadores (ex.: iOS Safari) não permitem travar a rotação via JS
+      }
+    }
+
     function startMatch() {
+      lockLandscape();
       scorePlayer = 0;
       scoreAi = 0;
       scorePlayerEl.textContent = '0';
@@ -438,7 +563,7 @@
     }
 
     // =========================================================
-    // DESENHO DA PRAIA, REDE, BOLA E MASCOTES FÊNIX (VERSÃO REALISTA + SOMBRAS)
+    // DESENHO DA PRAIA, REDE E MASCOTES FÊNIX (REALISTA + SOMBRAS)
     // =========================================================
     function drawPalmTree(tx, ty, lean, scale) {
       const sway = Math.sin(waveTime * 1.4 + tx * 0.02) * 0.04;
@@ -446,15 +571,11 @@
       ctx.translate(tx, ty);
       ctx.scale(scale, scale);
 
-      // Sombra projetada do coqueiro na areia
-      ctx.save();
       ctx.fillStyle = 'rgba(92, 45, 12, 0.22)';
       ctx.beginPath();
       ctx.ellipse(lean * 28 + 18, 6, 48, 9, 0.06, 0, Math.PI * 2);
       ctx.fill();
-      ctx.restore();
 
-      // Tronco curvado com luz e sombra
       const tipX = lean * 46;
       const tipY = -138;
       ctx.strokeStyle = '#451a03';
@@ -479,7 +600,6 @@
       ctx.quadraticCurveTo(lean * 12 - 5, -70, tipX - 3, tipY);
       ctx.stroke();
 
-      // Cocos sombreados
       ctx.save();
       ctx.translate(tipX, tipY);
       ctx.rotate(sway);
@@ -494,7 +614,6 @@
       drawCoco(6, 7, 6.8);
       drawCoco(0, 12, 6.2);
 
-      // Folhas em camadas com volume
       const leafAngles = [-2.6, -2.05, -1.45, -0.85, -0.35, 0.25];
       leafAngles.forEach((ang, i) => {
         ctx.save();
@@ -522,7 +641,6 @@
     }
 
     function drawBackground() {
-      // Céu tropical realista com perspectiva atmosférica
       const sky = ctx.createLinearGradient(0, 0, 0, 290);
       sky.addColorStop(0, '#0c4a6e');
       sky.addColorStop(0.32, '#0284c7');
@@ -532,7 +650,6 @@
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, W, H);
 
-      // Sol com brilho atmosférico realista
       ctx.save();
       ctx.translate(120, 82);
       ctx.save();
@@ -559,7 +676,6 @@
       ctx.beginPath(); ctx.arc(0, 0, 30, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
 
-      // Nuvens em camadas com luz superior e sombra azulada
       const drawCloud = (cx, cy, s) => {
         ctx.save();
         ctx.translate(cx, cy);
@@ -585,7 +701,6 @@
       drawCloud((570 + waveTime * 5) % (W + 160) - 80, 110, 0.76);
       drawCloud((60 + waveTime * 4) % (W + 160) - 80, 132, 0.58);
 
-      // Ilha tropical com névoa de profundidade
       const islandGrad = ctx.createLinearGradient(0, 232, 0, 274);
       islandGrad.addColorStop(0, '#0f766e');
       islandGrad.addColorStop(1, '#115e59');
@@ -602,7 +717,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Mar realista com degradê de profundidade
       const sea = ctx.createLinearGradient(0, 270, 0, 345);
       sea.addColorStop(0, '#0369a1');
       sea.addColorStop(0.35, '#0284c7');
@@ -611,7 +725,6 @@
       ctx.fillStyle = sea;
       ctx.fillRect(0, 272, W, 72);
 
-      // Brilhos cintilantes do sol na água
       ctx.fillStyle = 'rgba(255, 251, 235, 0.42)';
       for (let i = 0; i < 8; i++) {
         const ry = 278 + i * 7.5;
@@ -619,7 +732,6 @@
         ctx.fillRect(120 - rw / 2 + Math.sin(waveTime * 2 + i) * 6, ry, Math.max(8, rw), 2.5);
       }
 
-      // Espuma dupla das ondas
       ctx.strokeStyle = 'rgba(255,255,255,0.45)';
       ctx.lineWidth = 7;
       ctx.beginPath();
@@ -633,7 +745,6 @@
       ctx.lineWidth = 3;
       ctx.stroke();
 
-      // Areia úmida na beira + dunas sombreadas
       ctx.fillStyle = '#d97706';
       ctx.fillRect(0, 330, W, 14);
 
@@ -645,11 +756,9 @@
       ctx.fillStyle = sand;
       ctx.fillRect(0, 334, W, H - 334);
 
-      // Coqueiros animados no fundo
       drawPalmTree(56, 355, 0.35, 0.85);
       drawPalmTree(748, 360, -0.32, 0.92);
 
-      // Marcação da quadra de vôlei de praia
       ctx.strokeStyle = 'rgba(255, 251, 235, 0.88)';
       ctx.lineWidth = 4;
       ctx.beginPath();
@@ -657,7 +766,6 @@
       ctx.lineTo(W - 46, GROUND_Y + 4);
       ctx.stroke();
 
-      // Linha central sob a rede
       ctx.strokeStyle = 'rgba(255, 251, 235, 0.65)';
       ctx.lineWidth = 3;
       ctx.beginPath();
@@ -669,13 +777,11 @@
     function drawNet() {
       const netLeft = NET_X - NET_W / 2;
 
-      // Sombra projetada da rede na areia
       ctx.fillStyle = 'rgba(74, 34, 8, 0.25)';
       ctx.beginPath();
       ctx.ellipse(NET_X + 10, GROUND_Y + 6, 18, 5, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Poste acolchoado
       const postGrad = ctx.createLinearGradient(netLeft, 0, netLeft + NET_W, 0);
       postGrad.addColorStop(0, '#1e3a8a');
       postGrad.addColorStop(0.5, '#3b82f6');
@@ -688,7 +794,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Malha horizontal e diagonal da rede
       ctx.strokeStyle = 'rgba(241, 245, 249, 0.78)';
       ctx.lineWidth = 1.4;
       for (let y = NET_TOP_Y + 10; y < GROUND_Y - 22; y += 14) {
@@ -698,7 +803,6 @@
         ctx.stroke();
       }
 
-      // Faixa superior branca com destaque
       ctx.fillStyle = '#f8fafc';
       ctx.strokeStyle = '#0f172a';
       ctx.lineWidth = 1.5;
@@ -707,12 +811,10 @@
       ctx.fill();
       ctx.stroke();
 
-      // Faixa inferior amarela
       ctx.fillStyle = '#facc15';
       ctx.fillRect(netLeft + 1, GROUND_Y - 26, NET_W - 2, 8);
     }
 
-    // Desenho aprimorado da Mascote Fênix (versão realista com penas individuais e volume 3D)
     function drawPhoenix(ch, isMale) {
       const { x, y, wingAnim, hitFlash, facing } = ch;
       const wingFlap = Math.sin(wingAnim) * 0.24;
@@ -731,7 +833,6 @@
       const shoeLight    = isMale ? '#14b8a6' : '#3b82f6';
       const bodyW        = isMale ? 22 : 19;
 
-      // Helper para desenhar uma pena individual com degradê e nervura
       const drawFeather = (fx, fy, len, wid, ang, c1, c2, c3) => {
         ctx.save();
         ctx.translate(fx, fy);
@@ -750,7 +851,6 @@
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
-        // Nervura central iluminada
         ctx.strokeStyle = 'rgba(255, 251, 235, 0.35)';
         ctx.lineWidth = 0.9;
         ctx.beginPath();
@@ -760,7 +860,6 @@
         ctx.restore();
       };
 
-      // Sombra projetada realista na areia (acompanha altura do pulo + direção do sol)
       const heightOff = Math.max(0, GROUND_Y - y);
       const hRatio = Math.max(0.32, 1 - heightOff / 270);
       const shadowOffsetX = 12 + heightOff * 0.14;
@@ -780,13 +879,11 @@
       if (hitFlash > 0) ctx.scale(1.08, 0.93);
       ctx.scale(scaleX, 1);
 
-      // Cauda exuberante com penas individuais em camadas
       drawFeather(-10, -24, 44, 8.5, -0.32, featherDark, featherMain, featherTip);
       drawFeather(-12, -26, 48, 9, -0.62, featherDark, featherMid, featherGlow);
       drawFeather(-11, -28, 40, 8, -0.92, featherDark, featherMain, featherTip);
       drawFeather(-13, -23, 34, 7, -0.1, featherDark, featherMain, featherTip);
 
-      // Asa de trás (penas individuais sobrepostas)
       ctx.save();
       ctx.translate(-10, -47);
       ctx.rotate(-0.55 - wingFlap);
@@ -796,7 +893,6 @@
       drawFeather(-1, -3, 30, 6.5, -0.45, featherDark, featherMain, featherTip);
       ctx.restore();
 
-      // Pernas com musculatura suave e sombra lateral
       const drawLeg = (lx) => {
         const lg = ctx.createLinearGradient(lx, -24, lx + 11, -24);
         lg.addColorStop(0, '#f59e0b');
@@ -809,7 +905,6 @@
         ctx.roundRect(lx, -25, 11, 18, 4.5);
         ctx.fill();
         ctx.stroke();
-        // Leve brilho no joelho
         ctx.fillStyle = 'rgba(255, 251, 235, 0.4)';
         ctx.beginPath();
         ctx.ellipse(lx + 4.5, -17, 2.2, 3.2, 0, 0, Math.PI * 2);
@@ -818,7 +913,6 @@
       drawLeg(-14);
       drawLeg(3);
 
-      // Tênis esportivos detalhados com degradê, sola branca e cadarços
       const drawShoe = (sx) => {
         const sg = ctx.createLinearGradient(sx - 5, -12, sx + 15, -2);
         sg.addColorStop(0, shoeLight);
@@ -831,7 +925,6 @@
         ctx.roundRect(sx - 5, -11.5, 21, 11.5, 5.5);
         ctx.fill();
         ctx.stroke();
-        // Sola branca com detalhe traseiro
         ctx.fillStyle = '#f8fafc';
         ctx.beginPath();
         ctx.roundRect(sx - 5, -3.8, 21, 4.2, 2.2);
@@ -839,7 +932,6 @@
         ctx.strokeStyle = '#cbd5e1';
         ctx.lineWidth = 0.8;
         ctx.stroke();
-        // Faixa esportiva + cadarços dourados
         ctx.strokeStyle = trimColor;
         ctx.lineWidth = 2.1;
         ctx.beginPath();
@@ -853,7 +945,6 @@
       drawShoe(-14);
       drawShoe(3);
 
-      // Shorts esportivo com volume e listras laterais
       const shortGrad = ctx.createLinearGradient(-bodyW, 0, bodyW, 0);
       shortGrad.addColorStop(0, jerseyLight);
       shortGrad.addColorStop(0.45, jerseyMain);
@@ -868,7 +959,6 @@
       ctx.fillStyle = trimColor;
       ctx.fillRect(-bodyW + 2, -34, 4, 15);
       ctx.fillRect(bodyW - 6, -34, 4, 15);
-      // Costura central do shorts
       ctx.strokeStyle = 'rgba(15, 23, 42, 0.35)';
       ctx.lineWidth = 1.2;
       ctx.beginPath();
@@ -876,7 +966,6 @@
       ctx.lineTo(0, -19);
       ctx.stroke();
 
-      // Regata / Corpo com degradê, brilho solar e gola em V
       const torsoGrad = ctx.createLinearGradient(-bodyW, -58, bodyW, -32);
       torsoGrad.addColorStop(0, jerseyLight);
       torsoGrad.addColorStop(0.5, jerseyMain);
@@ -889,7 +978,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Dobra sutil de tecido e destaque de luz
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
@@ -897,7 +985,6 @@
       ctx.lineTo(-bodyW + 5, -36);
       ctx.stroke();
 
-      // Detalhe V dourado da gola + curva lateral
       ctx.strokeStyle = trimColor;
       ctx.lineWidth = 3.2;
       ctx.beginPath();
@@ -910,7 +997,6 @@
       ctx.quadraticCurveTo(-bodyW + 11, -43, -bodyW + 5, -34);
       ctx.stroke();
 
-      // Asa da frente com penas individuais em movimento
       ctx.save();
       ctx.translate(10, -47);
       ctx.rotate(-0.2 + wingFlap);
@@ -921,7 +1007,6 @@
       drawFeather(-1, -3, 28, 6.5, -0.42, featherDark, featherMain, featherTip);
       ctx.restore();
 
-      // Cabeça arredondada com volume e rim light solar
       const headGrad = ctx.createRadialGradient(-7, -79, 4, 0, -68, 26);
       headGrad.addColorStop(0, '#fdba74');
       headGrad.addColorStop(0.5, featherMain);
@@ -934,7 +1019,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Topete de fogo em 3 camadas detalhadas
       const drawCrest = (cx, cy, qx, qy, ex, ey, c1, c2) => {
         const crg = ctx.createLinearGradient(cx, cy, ex, ey);
         crg.addColorStop(0, c1);
@@ -954,7 +1038,6 @@
       drawCrest(-2, -89, -12, -118, 12, -104, featherMain, featherGlow);
       drawCrest(6, -88, 16, -109, 20, -92, featherMid, featherTip);
 
-      // Rosto amarelo macio em degradê com bochecha fofa
       const faceGrad = ctx.createRadialGradient(4, -71, 3, 5, -66, 17);
       faceGrad.addColorStop(0, '#fef9c3');
       faceGrad.addColorStop(0.7, '#fde047');
@@ -968,7 +1051,6 @@
       ctx.ellipse(0.5, -61, 5, 3, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Olho grande realista com íris em degradê e brilho triplo
       ctx.fillStyle = '#ffffff';
       ctx.strokeStyle = '#451a03';
       ctx.lineWidth = 1.7;
@@ -995,13 +1077,11 @@
       ctx.beginPath();
       ctx.ellipse(10, -71, 3.6, 4.4, 0, 0, Math.PI * 2);
       ctx.fill();
-      // Brilhos especulares do olho
       ctx.fillStyle = '#ffffff';
       ctx.beginPath(); ctx.arc(11.9, -74.6, 2.5, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.arc(8.1, -68.2, 1.4, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.arc(12.2, -67.8, 0.9, 0, Math.PI * 2); ctx.fill();
 
-      // Cílios (feminina) vs Sobrancelha firme (masculino)
       if (!isMale) {
         ctx.strokeStyle = '#0f172a';
         ctx.lineWidth = 2.9;
@@ -1025,7 +1105,6 @@
         ctx.stroke();
       }
 
-      // Bico dourado sorrindo (parte superior e inferior com língua)
       const beakGrad = ctx.createLinearGradient(12, -68, 26, -57);
       beakGrad.addColorStop(0, '#fef08a');
       beakGrad.addColorStop(0.5, '#fbbf24');
@@ -1033,7 +1112,6 @@
       ctx.fillStyle = beakGrad;
       ctx.strokeStyle = '#92400e';
       ctx.lineWidth = 1.6;
-      // Parte superior do bico
       ctx.beginPath();
       ctx.moveTo(12, -67);
       ctx.quadraticCurveTo(22, -66, 27, -61.5);
@@ -1041,7 +1119,7 @@
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
-      // Interior da boca / língua
+
       ctx.fillStyle = '#991b1b';
       ctx.beginPath();
       ctx.moveTo(12, -62);
@@ -1053,7 +1131,7 @@
       ctx.beginPath();
       ctx.ellipse(16, -58.5, 3.2, 1.5, -0.1, 0, Math.PI * 2);
       ctx.fill();
-      // Parte inferior do bico
+
       ctx.fillStyle = '#f59e0b';
       ctx.beginPath();
       ctx.moveTo(12, -57);
@@ -1085,8 +1163,8 @@
 
       drawBackground();
       drawNet();
-      drawPhoenix(player, false); // Fênix Feminina (Você)
-      drawPhoenix(ai, true);      // Fênix Masculina (Adversário)
+      drawPhoenix(player, false);
+      drawPhoenix(ai, true);
       drawBall();
       drawParticles();
 
@@ -1116,7 +1194,6 @@
       requestAnimationFrame(loop);
     }
 
-    // Teclado
     window.addEventListener('keydown', e => {
       if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = true;
       if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = true;
@@ -1128,7 +1205,6 @@
       if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === ' ') keys.jump = false;
     });
 
-    // Botões Touch/Mouse
     function bindHold(id, keyName) {
       const el = document.getElementById(id);
       const on = e => { e.preventDefault(); keys[keyName] = true; };
@@ -1152,6 +1228,15 @@
     window.onload = function () {
       resizeCanvas();
       requestAnimationFrame(loop);
+
+      // Tenta entrar em modo paisagem e finaliza a animação de abertura
+      const splash = document.getElementById('intro-splash');
+      setTimeout(() => {
+        if (splash) {
+          splash.classList.add('hide-intro');
+          setTimeout(() => splash.remove(), 480);
+        }
+      }, 1550);
     };
   </script>
 </body>
