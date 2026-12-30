@@ -1,4 +1,4 @@
-const CACHE_NAME = 'volei-fenix-digital-v19';
+const CACHE_NAME = 'volei-fenix-digital-v20';
 
 const CORE_ASSETS = [
   '/',
