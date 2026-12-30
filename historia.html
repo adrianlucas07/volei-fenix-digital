@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#080d17">
+<meta name="description" content="História do Voleibol — Linha do tempo interativa do Vôlei Fênix. De 1895 até a era moderna.">
+<title>História do Voleibol | Vôlei Fênix</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black: #080d17;
+  --dark: #101a2a;
+  --blue: #142b49;
+  --gold: #d6ad58;
+  --gold-light: #f0d38e;
+  --white: #f7f7f4;
+  --muted: #aab2bf;
+  --line: rgba(255,255,255,.12);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Manrope', sans-serif;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button { font: inherit; }
+.container { width: min(1160px, 88%); margin: auto; }
+
+/* HEADER */
+.site-header {
+  height: 82px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(8,13,23,.96);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(14px);
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { width: 52px; height: 52px; object-fit: contain; }
+.brand-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+.brand-name b { color: var(--gold); }
+.main-nav { display: flex; align-items: center; gap: 26px; }
+.main-nav a {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color .25s ease;
+}
+.main-nav a:hover, .main-nav a.active { color: var(--gold); }
+.main-nav .nav-cta {
+  border: 1px solid var(--gold);
+  padding: 12px 18px;
+  color: var(--gold);
+}
+.menu-toggle {
+  display: none;
+  background: none;
+  color: var(--gold);
+  border: 0;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* HERO */
+.history-hero {
+  position: relative;
+  padding: 100px 6% 85px;
+  background:
+    radial-gradient(ellipse at 80% 25%, rgba(214,173,88,.14), transparent 45%),
+    linear-gradient(135deg, #142b49 0%, #0d1626 55%, #080d17 100%);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+.history-hero::before {
+  content: "1895";
+  position: absolute;
+  right: -15px;
+  bottom: -45px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(160px, 28vw, 340px);
+  font-weight: 900;
+  line-height: .8;
+  color: rgba(255,255,255,.03);
+  pointer-events: none;
+}
+.hero-inner {
+  width: min(1160px, 100%);
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gold-light);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  transition: transform .25s ease;
+}
+.back-link:hover { transform: translateX(-4px); }
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+.history-hero h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(54px, 8vw, 102px);
+  line-height: .9;
+  font-weight: 900;
+  max-width: 820px;
+}
+.history-hero h1 span { color: var(--gold); }
+.history-hero p {
+  max-width: 580px;
+  color: #cbd2dd;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-top: 24px;
+}
+
+/* RESUMO EM NÚMEROS */
+.stats-strip {
+  background: var(--dark);
+  border-bottom: 1px solid var(--line);
+  padding: 28px 6%;
+}
+.stats-grid {
+  width: min(1160px, 100%);
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.stat-item {
+  border-left: 2px solid var(--gold);
+  padding-left: 16px;
+}
+.stat-item strong {
+  display: block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 32px;
+  color: var(--gold-light);
+  line-height: 1;
+}
+.stat-item span {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* FILTROS INTERATIVOS */
+.timeline-section {
+  padding: 85px 6% 110px;
+  background: var(--black);
+}
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 50px;
+}
+.filter-btn {
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.03);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 999px;
+  transition: all .25s ease;
+}
+.filter-btn:hover {
+  border-color: var(--gold);
+  color: var(--white);
+}
+.filter-btn.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--black);
+}
+
+/* LINHA DO TEMPO */
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-left: 38px;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--gold), rgba(214,173,88,.2));
+}
+.timeline-item {
+  position: relative;
+  background: linear-gradient(145deg, #101a2a, #0b1320);
+  border: 1px solid var(--line);
+  padding: 28px 30px;
+  border-radius: 10px;
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.timeline-item:hover {
+  transform: translateY(-4px);
+  border-color: rgba(214,173,88,.55);
+  box-shadow: 0 12px 30px rgba(0,0,0,.35);
+}
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -34px;
+  top: 32px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 3px solid var(--black);
+  box-shadow: 0 0 0 3px rgba(214,173,88,.25);
+}
+.timeline-item.hidden {
+  display: none;
+}
+.timeline-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.timeline-year {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--gold);
+  line-height: 1;
+}
+.timeline-tag {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(214,173,88,.35);
+  color: var(--gold-light);
+  background: rgba(214,173,88,.08);
+}
+.timeline-item h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.05;
+  margin-bottom: 12px;
+}
+.timeline-item p {
+  color: #c8d0db;
+  font-size: 14px;
+  line-height: 1.85;
+}
+.timeline-fact {
+  margin-top: 16px;
+  padding: 13px 16px;
+  border-left: 3px solid var(--gold);
+  background: rgba(255,255,255,.03);
+  font-size: 12px;
+  color: var(--gold-light);
+  line-height: 1.65;
+}
+
+/* EVOLUÇÃO DAS REGRAS */
+.rules-section {
+  background: #f4f2ed;
+  color: var(--black);
+  padding: 90px 6%;
+}
+.rules-section .section-kicker {
+  color: #9d782e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+.rules-section h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(40px, 5vw, 66px);
+  line-height: .96;
+  margin-bottom: 42px;
+}
+.rules-section h2 span { color: #a47d35; }
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.rule-card {
+  background: #ffffff;
+  border: 1px solid #dfdace;
+  padding: 26px;
+  border-radius: 8px;
+}
+.rule-card small {
+  color: #9d782e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.rule-card h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 26px;
+  margin: 10px 0 10px;
+}
+.rule-card p {
+  font-size: 13px;
+  color: #555961;
+  line-height: 1.75;
+}
+
+/* CTA FINAL */
+.cta-footer-box {
+  background: linear-gradient(125deg, #142b49, #080d17);
+  border-top: 1px solid rgba(214,173,88,.25);
+  padding: 80px 6%;
+  text-align: center;
+}
+.cta-footer-box h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(38px, 6vw, 64px);
+  line-height: .96;
+  margin-bottom: 18px;
+}
+.cta-footer-box h2 span { color: var(--gold); }
+.cta-footer-box p {
+  max-width: 520px;
+  margin: 0 auto 30px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.85;
+}
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 24px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: transform .25s ease, background .25s ease;
+}
+.button-gold { background: var(--gold); color: var(--black); }
+.button-gold:hover { background: var(--gold-light); transform: translateY(-3px); }
+.button-outline { border: 1px solid var(--gold); color: var(--gold); }
+.button-outline:hover { background: var(--gold); color: var(--black); transform: translateY(-3px); }
+
+/* FOOTER */
+footer {
+  background: #050910;
+  padding: 35px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 25px;
+  border-top: 1px solid var(--line);
+}
+footer small {
+  width: 100%;
+  color: #77808e;
+  font-size: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+
+.app-bottom-nav { display: none; }
+
+/* REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE */
+@media (max-width: 800px) {
+  body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+  .site-header { height: 72px; }
+  .brand img { width: 44px; height: 44px; }
+  .brand-name { font-size: 22px; }
+  .menu-toggle { display: block; }
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    width: 100%;
+    background: #080d17;
+    padding: 25px 6%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    border-bottom: 1px solid var(--gold);
+  }
+  .main-nav.active { display: flex; }
+  .main-nav .nav-cta { text-align: center; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .rules-grid { grid-template-columns: 1fr; }
+  .timeline { padding-left: 28px; }
+  .timeline::before { left: 7px; }
+  .timeline-item { padding: 22px 20px; }
+  .timeline-item::before { left: -27px; top: 26px; width: 12px; height: 12px; }
+  footer { flex-direction: column; align-items: flex-start; }
+
+  .app-bottom-nav {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 120;
+    height: calc(64px + env(safe-area-inset-bottom));
+    padding: 6px 6px env(safe-area-inset-bottom);
+    background: rgba(8, 13, 23, 0.96);
+    border-top: 1px solid rgba(214, 173, 88, 0.25);
+    backdrop-filter: blur(16px);
+    align-items: center;
+    justify-content: space-around;
+  }
+  .app-bottom-nav a {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  .app-bottom-nav a .nav-ico { font-size: 18px; }
+  .app-bottom-nav a.active { color: var(--gold-light); }
+}
+</style>
+</head>
+
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html#inicio" aria-label="Vôlei Fênix">
+    <img src="assets/logo.jpg.png" alt="Logo Vôlei Fênix">
+    <span class="brand-name">VÔLEI <b>FÊNIX</b></span>
+  </a>
+  <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  <nav class="main-nav">
+    <a href="index.html#sobre">O projeto</a>
+    <a href="index.html#formacao">Formação</a>
+    <a href="historia.html" class="active">História</a>
+    <a href="/digital/">Fênix Digital ↗</a>
+    <a href="index.html#equipes">Equipes</a>
+    <a href="index.html#contato" class="nav-cta">Fale conosco</a>
+  </nav>
+</header>
+
+<main>
+  <section class="history-hero">
+    <div class="hero-inner">
+      <a class="back-link" href="index.html">← Voltar para o início</a>
+      <p class="eyebrow">LINHA DO TEMPO INTERATIVA · VÔLEI FÊN
