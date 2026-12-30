@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d17">
+<title>Card do Atleta | Vôlei Fênix</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Manrope:wght@500;700;800&display=swap');
+
+  :root {
+    --black: #080d17;
+    --dark: #101a2a;
+    --gold: #d6ad58;
+    --gold2: #f0d38e;
+    --white: #f7f7f4;
+    --muted: #aab2bf;
+    --line: rgba(240, 211, 142, 0.22);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at 80% 0%, #183354 0%, var(--black) 60%);
+    color: var(--white);
+    font-family: 'Manrope', sans-serif;
+    padding: 20px 14px 40px;
+  }
+
+  .wrap { width: min(960px, 100%); margin: auto; }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .back {
+    color: var(--gold2);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(34px, 6vw, 52px);
+    line-height: 0.95;
+    margin: 0 0 8px;
+  }
+  h1 span { color: var(--gold); }
+  .subtitle { color: var(--muted); font-size: 13px; margin: 0 0 24px; }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .form-box {
+    background: linear-gradient(145deg, #14243a, #0d1522);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 22px;
+  }
+
+  .field { margin-bottom: 14px; }
+  .field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold2);
+    margin-bottom: 6px;
+  }
+  .field input, .field select {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #080d17;
+    color: var(--white);
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+  }
+  .field input:focus, .field select:focus { border-color: var(--gold); }
+
+  .btn {
+    width: 100%;
+    border: 0;
+    border-radius: 12px;
+    padding: 13px 18px;
+    background: linear-gradient(135deg, var(--gold2), var(--gold));
+    color: #17130b;
+    font-weight: 800;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+  .btn:active { transform: scale(0.98); }
+
+  .preview-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  canvas {
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 9 / 16;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    background: #080d17;
+  }
+  .tip { font-size: 11px; color: var(--muted); text-align: center; }
+
+  @media (max-width: 780px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="/index.html">← Voltar ao site</a>
+    <span style="font-size:11px;color:var(--gold);font-weight:800;letter-spacing:1.5px;">@VOLEIFENIX</span>
+  </div>
+
+  <h1>CARD DO <span>ATLETA</span></h1>
+  <p class="subtitle">Monte sua carteirinha oficial do Vôlei Fênix e baixe pronta para postar nos Stories!</p>
+
+  <div class="layout">
+    <div class="form-box">
+      <div class="field">
+        <label for="atletaNome">Nome ou Apelido</label>
+        <input id="atletaNome" type="text" placeholder="Ex: Lucas Silva" maxlength="20" value="ATLETA FÊNIX">
+      </div>
+      <div class="field">
+        <label for="atletaPos">Posição</label>
+        <select id="atletaPos">
+          <option value="PONTEIRO">Ponteiro</option>
+          <option value="LEVANTADOR">Levantador</option>
+          <option value="OPOSTO">Oposto</option>
+          <option value="CENTRAL">Central</option>
+          <option value="LÍBERO">Líbero</option>
+          <option value="INICIAÇÃO">Iniciação / Base</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="atletaNum">Número da Camisa</label>
+        <input id="atletaNum" type="text" placeholder="Ex: 10" maxlength="2" value="07">
+      </div>
+      <div class="field">
+        <label for="atletaFoto">Sua Foto (opcional)</label>
+        <input id="atletaFoto" type="file" accept="image/*">
+      </div>
+      <button class="btn" id="downloadBtn" type="button">⬇ Baixar Card (Stories)</button>
+    </div>
+
+    <div class="preview-wrap">
+      <canvas id="cardCanvas" width="1080" height="1920"></canvas>
+      <div class="tip">Formato 9:16 • Poste nos Stories e marque <b>@voleifenix</b>!</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('cardCanvas');
+const ctx = canvas.getContext('2d');
+
+const nomeIn = document.getElementById('atletaNome');
+const posIn = document.getElementById('atletaPos');
+const numIn = document.getElementById('atletaNum');
+const fotoIn = document.getElementById('atletaFoto');
+const downloadBtn = document.getElementById('downloadBtn');
+
+let userImg = null;
+const logoImg = new Image();
+logoImg.crossOrigin = 'anonymous';
+logoImg.src = '/assets/logo.jpg.png';
+logoImg.onload = drawCard;
+
+function drawCard() {
+  const W = canvas.width, H = canvas.height;
+
+  // Fundo gradiente azul escuro
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#162b4a');
+  bg.addColorStop(0.5, '#0b1424');
+  bg.addColorStop(1, '#060a12');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Detalhes dourados de fundo
+  ctx.strokeStyle = 'rgba(214, 173, 88, 0.35)';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(50, 50, W - 100, H - 100);
+
+  // Número gigante em marca d'água
+  const num = (numIn.value || '00').toUpperCase();
+  ctx.fillStyle = 'rgba(240, 211, 142, 0.06)';
+  ctx.font = '900 540px "Barlow Condensed", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(num, W / 2, 540);
+
+  // Topo: Logo + Título
+  if (logoImg.complete && logoImg.naturalWidth > 0) {
+    ctx.drawImage(logoImg, W / 2 - 90, 110, 180, 180);
+  }
+  ctx.fillStyle = '#f0d38e';
+  ctx.font = '800 34px "Manrope", sans-serif';
+  ctx.fillText('VÔLEI FÊNIX • LAURO DE FREITAS', W / 2, 345);
+
+  // Moldura da Foto do Atleta
+  const fx = W / 2, fy = 860, fr = 330;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(fx, fy, fr, 0, Math.PI * 2);
+  ctx.closePath();
+  ctx.fillStyle = '#14243a';
+  ctx.fill();
+  ctx.lineWidth = 10;
+  ctx.strokeStyle = '#d6ad58';
+  ctx.stroke();
+  ctx.clip();
+
+  if (userImg) {
+    const scale = Math.max((fr * 2) / userImg.width, (fr * 2) / userImg.height);
+    const sw = userImg.width * scale;
+    const sh = userImg.height * scale;
+    ctx.drawImage(userImg, fx - sw / 2, fy - sh / 2, sw, sh);
+  } else {
+    ctx.fillStyle = 'rgba(240, 211, 142, 0.45)';
+    ctx.font = '700 42px "Manrope", sans-serif';
+    ctx.fillText('SUA FOTO AQUI', fx, fy + 15);
+  }
+  ctx.restore();
+
+  // Faixa dourada com o Número
+  ctx.fillStyle = '#d6ad58';
+  ctx.fillRect(W / 2 - 95, fy + fr - 48, 190, 88);
+  ctx.fillStyle = '#080d17';
+  ctx.font = '900 66px "Barlow Condensed", sans-serif';
+  ctx.fillText('#' + num, W / 2, fy + fr + 20);
+
+  // Nome e Posição
+  const nome = (nomeIn.value || 'ATLETA FÊNIX').toUpperCase();
+  ctx.fillStyle = '#f7f7f4';
+  ctx.font = '900 108px "Barlow Condensed", sans-serif';
+  ctx.fillText(nome, W / 2, 1380);
+
+  ctx.fillStyle = '#f0d38e';
+  ctx.font = '800 48px "Barlow Condensed", sans-serif';
+  ctx.fillText(posIn.value.toUpperCase(), W / 2, 1460);
+
+  // Linha divisória e rodapé
+  ctx.strokeStyle = 'rgba(240, 211, 142, 0.35)';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(220, 1550);
+  ctx.lineTo(W - 220, 1550);
+  ctx.stroke();
+
+  ctx.fillStyle = '#aab2bf';
+  ctx.font = '700 30px "Manrope", sans-serif';
+  ctx.fillText('FORMANDO ATLETAS, CONSTRUINDO HISTÓRIAS', W / 2, 1625);
+
+  ctx.fillStyle = '#f0d38e';
+  ctx.font = '800 40px "Barlow Condensed", sans-serif';
+  ctx.fillText('@VOLEIFENIX', W / 2, 1740);
+}
+
+fotoIn.addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const img = new Image();
+    img.onload = () => { userImg = img; drawCard(); };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+[nomeIn, posIn, numIn].forEach(el => el.addEventListener('input', drawCard));
+
+downloadBtn.addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.download = `card-volei-fenix-${(nomeIn.value || 'atleta').toLowerCase().replace(/\s+/g, '-')}.png`;
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+});
+
+drawCard();
+</script>
+</body>
+</html>
