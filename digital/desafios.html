@@ -12,59 +12,183 @@
 :root{--black:#080d17;--dark:#101a2a;--blue:#142b49;--gold:#d6ad58;--gold2:#f0d38e;--white:#f7f7f4;--muted:#aab2bf;--line:rgba(240,211,142,.18);--green:#7bd6a3;--red:#ff8585}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(circle at 80% 0%,#183354 0,transparent 32rem),var(--black);color:var(--white);font-family:Manrope,Arial,sans-serif;min-height:100vh}
+body{margin:0;background:radial-gradient(circle at 80% 0%,#183354 0,transparent 32rem),var(--black);color:var(--white);font-family:Manrope,Arial,sans-serif;min-height:100vh;position:relative;overflow-x:hidden}
+
+/* Fundo com partículas / brasas douradas */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-image:
+    radial-gradient(circle, rgba(240,211,142,.55) 1px, transparent 2.8px),
+    radial-gradient(circle, rgba(214,173,88,.45) 1.5px, transparent 3.5px),
+    radial-gradient(circle, rgba(255,255,255,.3) 1px, transparent 2.5px);
+  background-size:180px 200px, 240px 270px, 310px 330px;
+  background-position:20px 30px, 110px 140px, 60px 80px;
+  animation:goldEmbers 18s linear infinite;
+  opacity:.7;
+}
+@keyframes goldEmbers{
+  0%{background-position:20px 30px, 110px 140px, 60px 80px}
+  100%{background-position:20px -370px, 110px -400px, 60px -580px}
+}
+
 button,input{font:inherit}
 button{cursor:pointer}
-.wrap{width:min(1120px,92%);margin:auto}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line)}
+.wrap{width:min(1120px,92%);margin:auto;position:relative;z-index:1}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line);animation:fadeDown .6s ease both}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--white)}
-.brand-logo{width:52px;height:52px;object-fit:contain;border-radius:12px;flex:0 0 auto}
+.brand-logo{width:52px;height:52px;object-fit:contain;border-radius:12px;flex:0 0 auto;animation:logoGlow 3.2s ease-in-out infinite alternate;transition:transform .35s ease}
+.brand:hover .brand-logo{transform:scale(1.08) rotate(-4deg)}
+@keyframes logoGlow{
+  from{filter:drop-shadow(0 0 4px rgba(214,173,88,.25))}
+  to{filter:drop-shadow(0 0 14px rgba(240,211,142,.7))}
+}
 .brand strong{font:700 24px 'Barlow Condensed';letter-spacing:.6px}
 .brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;text-transform:uppercase}
 .top-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.top a.back{color:var(--gold2);text-decoration:none;font-size:13px;font-weight:700}
-.hero{padding:48px 0 28px;max-width:860px}
+.top a.back{color:var(--gold2);text-decoration:none;font-size:13px;font-weight:700;transition:.25s ease}
+.top a.back:hover{color:#fff;transform:translateX(-3px)}
+
+.hero{padding:48px 0 28px;max-width:860px;animation:fadeUp .7s ease both}
 .eyebrow{color:var(--gold2);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
 .hero h1{font:800 clamp(42px,8vw,76px)/.94 'Barlow Condensed';margin:14px 0}
-.hero h1 span{color:var(--gold)}
+.hero h1 span{
+  background:linear-gradient(110deg,#d6ad58 20%,#fff3c4 45%,#d6ad58 70%);
+  background-size:220% auto;
+  color:transparent;
+  background-clip:text;
+  -webkit-background-clip:text;
+  animation:goldShine 3.8s linear infinite;
+  filter:drop-shadow(0 0 16px rgba(214,173,88,.25));
+}
+@keyframes goldShine{
+  to{background-position:220% center}
+}
 .hero p{color:var(--muted);line-height:1.8;max-width:650px}
 .stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.stat{padding:10px 14px;background:#ffffff08;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px}
+.stat{padding:10px 14px;background:#ffffff08;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px;transition:.25s ease}
+.stat:hover{border-color:rgba(240,211,142,.5);box-shadow:0 0 18px rgba(214,173,88,.15);transform:translateY(-2px)}
 .stat b{color:var(--gold2);font-size:16px;margin-right:5px}
 
 /* Auth & Ranking */
-.auth-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;margin-top:22px;background:linear-gradient(145deg,#112036,#0c1522);border:1px solid var(--line);border-radius:16px}
+.auth-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;margin-top:22px;background:linear-gradient(145deg,#112036,#0c1522);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:fadeUp .85s ease both}
 .auth-info{font-size:13px;color:var(--muted)}
 .auth-info b{color:var(--gold2)}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:32px 0 16px;flex-wrap:wrap}
 .section-head h2{font:700 32px 'Barlow Condensed';margin:0}
 .section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+
 .games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.game{background:linear-gradient(145deg,#14243a,#0d1522);border:1px solid var(--line);border-radius:18px;padding:21px;position:relative;overflow:hidden;transition:.2s}
-.game:hover{transform:translateY(-4px);border-color:#d6ad5880;box-shadow:0 15px 35px #0005}
-.game:before{content:'';position:absolute;width:150px;height:150px;border-radius:50%;background:#d6ad580c;right:-45px;top:-55px}
-.game .ico{font-size:30px}
-.game h3{font:700 25px 'Barlow Condensed';margin:12px 0 6px}
+.game{
+  background:linear-gradient(145deg,#14243a,#0d1522);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:21px;
+  position:relative;
+  overflow:hidden;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1), border-color .3s ease, box-shadow .3s ease;
+  animation:cardEnter .6s ease both;
+}
+.game:nth-child(1){animation-delay:.05s}
+.game:nth-child(2){animation-delay:.12s}
+.game:nth-child(3){animation-delay:.19s}
+.game:nth-child(4){animation-delay:.26s}
+.game:nth-child(5){animation-delay:.33s}
+.game:nth-child(6){animation-delay:.4s}
+@keyframes cardEnter{
+  from{opacity:0;transform:translateY(22px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeDown{
+  from{opacity:0;transform:translateY(-14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.game::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at top right, rgba(240,211,142,.12), transparent 55%);
+  opacity:0;
+  transition:opacity .35s ease;
+  pointer-events:none;
+}
+.game:hover{
+  transform:translateY(-6px);
+  border-color:rgba(240,211,142,.7);
+  box-shadow:0 16px 38px rgba(0,0,0,.45), 0 0 24px rgba(214,173,88,.2);
+}
+.game:hover::after{opacity:1}
+.game:before{content:'';position:absolute;width:150px;height:150px;border-radius:50%;background:#d6ad580c;right:-45px;top:-55px;transition:transform .4s ease}
+.game:hover:before{transform:scale(1.25)}
+.game .ico{font-size:30px;display:inline-block;transition:transform .3s ease}
+.game:hover .ico{transform:scale(1.18) rotate(-6deg)}
+.game h3{font:700 25px 'Barlow Condensed';margin:12px 0 6px;transition:color .25s ease}
+.game:hover h3{color:var(--gold2)}
 .game p{color:var(--muted);font-size:12px;line-height:1.65;min-height:40px}
 .meta{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}
-.tag{font-size:10px;color:var(--gold2);border:1px solid var(--line);padding:5px 8px;border-radius:20px}
-.btn{display:inline-block;border:0;border-radius:10px;padding:11px 16px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17130b;font-weight:800;font-size:12px;text-decoration:none}
-.btn.secondary{background:#ffffff0b;border:1px solid var(--line);color:var(--gold2)}
+.tag{font-size:10px;color:var(--gold2);border:1px solid var(--line);padding:5px 8px;border-radius:20px;background:rgba(214,173,88,.05)}
+
+/* Botão com brilho dourado (shimmer) */
+.btn{
+  position:relative;
+  overflow:hidden;
+  display:inline-block;
+  border:0;
+  border-radius:10px;
+  padding:11px 16px;
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  color:#17130b;
+  font-weight:800;
+  font-size:12px;
+  text-decoration:none;
+  box-shadow:0 4px 16px rgba(214,173,88,.22);
+  transition:transform .25s ease, box-shadow .25s ease, filter .25s ease;
+}
+.btn::after{
+  content:'';
+  position:absolute;
+  top:-60%;
+  left:-120%;
+  width:55%;
+  height:220%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:rotate(24deg);
+  transition:left .65s cubic-bezier(.2,.8,.2,1);
+  pointer-events:none;
+}
+.btn:hover:not(:disabled){
+  transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(214,173,88,.4), 0 0 14px rgba(240,211,142,.25);
+  filter:brightness(1.05);
+}
+.btn:hover:not(:disabled)::after{left:155%}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn.secondary{background:#ffffff0b;border:1px solid var(--line);color:var(--gold2);box-shadow:none}
+.btn.secondary:hover:not(:disabled){background:rgba(214,173,88,.14);border-color:var(--gold);box-shadow:0 0 16px rgba(214,173,88,.18)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.panel{display:none;margin:22px 0 40px;padding:24px;background:#101a2a;border:1px solid var(--line);border-radius:18px}
-.panel.active{display:block}
+
+.panel{display:none;margin:22px 0 40px;padding:24px;background:#101a2a;border:1px solid rgba(240,211,142,.3);border-radius:18px;box-shadow:0 18px 45px rgba(0,0,0,.4)}
+.panel.active{display:block;animation:fadeUp .35s ease both}
 .panel-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .panel h2{font:700 30px 'Barlow Condensed';margin:0}
 .muted{color:var(--muted)}
 .question{font-size:18px;font-weight:800;line-height:1.5;margin:22px 0 16px}
 .answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.answer{background:#ffffff08;border:1px solid #ffffff1a;border-radius:12px;padding:14px;color:var(--white);text-align:left;font-size:13px}
-.answer:hover:not(:disabled){border-color:var(--gold)}
+.answer{background:#ffffff08;border:1px solid #ffffff1a;border-radius:12px;padding:14px;color:var(--white);text-align:left;font-size:13px;transition:.2s ease}
+.answer:hover:not(:disabled){border-color:var(--gold);background:rgba(214,173,88,.08);transform:translateX(3px)}
 .answer.correct{border-color:var(--green);background:#7bd6a31a}
 .answer.wrong{border-color:var(--red);background:#ff85851a}
 .feedback{min-height:25px;margin:14px 0;color:var(--gold2);font-size:13px;font-weight:700}
 .progress{height:6px;background:#ffffff12;border-radius:8px;overflow:hidden;margin:15px 0}
-.progress span{display:block;height:100%;background:var(--gold);width:0;transition:.3s}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;transition:.3s;box-shadow:0 0 10px rgba(240,211,142,.4)}
 .scoreline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}
 .result{text-align:center;padding:18px}
 .result .big{font-size:48px}
@@ -88,21 +212,23 @@ button{cursor:pointer}
 .ws-words li.done{color:var(--green);text-decoration:line-through;background:rgba(123,214,163,.12)}
 
 /* Ranking Table */
-.rank-box{background:linear-gradient(145deg,#14243a,#0d1522);border:1px solid var(--line);border-radius:18px;padding:20px;margin:20px 0 40px;overflow-x:auto}
+.rank-box{background:linear-gradient(145deg,#14243a,#0d1522);border:1px solid var(--line);border-radius:18px;padding:20px;margin:20px 0 40px;overflow-x:auto;box-shadow:0 12px 35px rgba(0,0,0,.3)}
 .rank-table{width:100%;border-collapse:collapse;font-size:13px}
 .rank-table th,.rank-table td{padding:11px 10px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08)}
 .rank-table th{color:var(--gold2);font-size:11px;text-transform:uppercase;letter-spacing:1.2px}
+.rank-table tbody tr{transition:background .2s ease}
+.rank-table tbody tr:hover{background:rgba(214,173,88,.06)}
 .rank-table tr:last-child td{border-bottom:0}
 
 /* Modal Auth */
-.modal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:18px}
-.modal.open{display:flex}
-.modal-box{width:min(420px,100%);background:#101c2d;border:1px solid rgba(240,211,142,.35);border-radius:18px;padding:24px}
+.modal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(4px)}
+.modal.open{display:flex;animation:fadeUp .25s ease both}
+.modal-box{width:min(420px,100%);background:#101c2d;border:1px solid rgba(240,211,142,.45);border-radius:18px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.6), 0 0 28px rgba(214,173,88,.15)}
 .modal-box h3{font:700 28px 'Barlow Condensed';margin:0 0 14px}
 .field{display:grid;gap:6px;margin-bottom:12px}
 .field label{font-size:12px;color:var(--muted)}
-.field input{padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#080d17;color:var(--white);outline:none}
-.field input:focus{border-color:var(--gold)}
+.field input{padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#080d17;color:var(--white);outline:none;transition:.2s}
+.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(214,173,88,.15)}
 .modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .auth-msg{font-size:12px;color:var(--gold2);min-height:18px;margin-top:10px}
 
@@ -158,7 +284,7 @@ button{cursor:pointer}
     <section class="hero">
       <div class="eyebrow">Conhecimento também ganha jogo</div>
       <h1>DESAFIOS <span>FÊNIX</span></h1>
-      <p>Aprenda sobre o vôlei colocando seus conhecimentos à prova. Complete os quatro jogos diários por 4 dias seguidos para ganhar <b>+20 pontos de bônus</b> e subir no ranking global — ou divirta-se no novo <b>Flappy Fênix</b>!</p>
+      <p>Aprenda sobre o vôlei colocando seus conhecimentos à prova. Complete os quatro jogos diários por 4 dias seguidos para ganhar <b>+20 pontos de bônus</b> e subir no ranking global — ou divirta-se nos jogos livres <b>Flappy Fênix</b> e <b>Saque Fênix</b>!</p>
       <div class="stats">
         <div class="stat"><b id="totalPoints">0</b> pontos globais</div>
         <div class="stat"><b id="streakDays">0</b> dias de sequência</div>
@@ -177,7 +303,7 @@ button{cursor:pointer}
     <div class="section-head">
       <div>
         <h2>Escolha seu desafio</h2>
-        <p>Quatro jogos oficiais do ranking (limite de 10 perguntas/dia) + Flappy Fênix livre.</p>
+        <p>Quatro jogos oficiais do ranking (limite de 10 perguntas/dia) + dois jogos livres.</p>
       </div>
     </div>
 
@@ -220,6 +346,14 @@ button{cursor:pointer}
         <p>Desvie das redes de vôlei voando com a Fênix dourada e bata seu recorde pessoal!</p>
         <div class="meta"><span class="tag">Arcade</span><span class="tag">Jogo livre</span><span class="tag">Novo</span></div>
         <a class="btn" href="/flappyfenix.html">Jogar agora →</a>
+      </article>
+
+      <article class="game">
+        <div class="ico">🏐</div>
+        <h3>Saque Fênix</h3>
+        <p>Mire e deslize para sacar por cima da rede e acertar os alvos dourados na quadra adversária!</p>
+        <div class="meta"><span class="tag">Precisão</span><span class="tag">Jogo livre</span><span class="tag">Novo</span></div>
+        <a class="btn" href="/saquefenix.html">Jogar agora →</a>
       </article>
     </section>
 
