@@ -266,7 +266,7 @@ button { font: inherit; -webkit-tap-highlight-color: transparent; }
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
   padding-left: 22px;
 }
 .timeline::before {
@@ -281,9 +281,12 @@ button { font: inherit; -webkit-tap-highlight-color: transparent; }
 
 .timeline-item {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
   background: linear-gradient(145deg, #101a2a, #0b1320);
   border: 1px solid var(--line);
-  padding: 20px 18px;
+  padding: 18px;
   border-radius: 12px;
   min-width: 0;
   word-wrap: break-word;
@@ -301,6 +304,29 @@ button { font: inherit; -webkit-tap-highlight-color: transparent; }
   box-shadow: 0 0 0 3px rgba(214,173,88,.2);
 }
 .timeline-item.hidden { display: none; }
+
+.timeline-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(214,173,88,.22);
+  background: #0d1626;
+  flex-shrink: 0;
+}
+.timeline-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .45s ease;
+}
+.timeline-item:hover .timeline-media img {
+  transform: scale(1.04);
+}
+.timeline-body {
+  flex: 1;
+  min-width: 0;
+}
 
 .timeline-meta {
   display: flex;
@@ -542,8 +568,17 @@ footer small {
   }
   .timeline { gap: 26px; padding-left: 38px; }
   .timeline::before { left: 10px; }
-  .timeline-item { padding: 28px 30px; }
-  .timeline-item::before { left: -34px; top: 32px; width: 14px; height: 14px; }
+  .timeline-item {
+    flex-direction: row;
+    align-items: center;
+    gap: 28px;
+    padding: 26px 30px;
+  }
+  .timeline-media {
+    width: 280px;
+    aspect-ratio: 4 / 3;
+  }
+  .timeline-item::before { left: -34px; top: 38px; width: 14px; height: 14px; }
   .timeline-item h2 { font-size: 34px; }
   .timeline-item p { font-size: 14px; }
 
@@ -628,94 +663,144 @@ footer small {
 
       <div class="timeline" id="timeline">
         <article class="timeline-item reveal" data-era="origens">
-          <div class="timeline-meta">
-            <span class="timeline-year">1895</span>
-            <span class="timeline-tag">Origens</span>
+          <div class="timeline-media">
+            <img src="assets/hist-1895.jpg" alt="Criação do Mintonette em 1895" loading="lazy" onerror="this.parentElement.style.display='none'">
           </div>
-          <h2>Nasce o Mintonette</h2>
-          <p>Em Holyoke, Massachusetts (EUA), William G. Morgan criou o <strong>Mintonette</strong> como um esporte de menor contato físico que o basquete, unindo a rede de tênis com a dinâmica coletiva de rebater a bola no ar.</p>
-          <div class="timeline-fact">💡 O nome "voleibol" surgiu logo depois, quando um professor observou que a bola era constantemente "voleada" de um lado para o outro.</div>
+          <div class="timeline-body">
+            <div class="timeline-meta">
+              <span class="timeline-year">1895</span>
+              <span class="timeline-tag">Origens</span>
+            </div>
+            <h2>Nasce o Mintonette</h2>
+            <p>Em Holyoke, Massachusetts (EUA), William G. Morgan criou o <strong>Mintonette</strong> como um esporte de menor contato físico que o basquete, unindo a rede de tênis com a dinâmica coletiva de rebater a bola no ar.</p>
+            <div class="timeline-fact">💡 O nome "voleibol" surgiu logo depois, quando um professor observou que a bola era constantemente "voleada" de um lado para o outro.</div>
+          </div>
         </article>
 
         <article class="timeline-item reveal" data-era="origens">
-          <div class="timeline-meta">
-            <span class="timeline-year">1896–1922</span>
-            <span class="timeline-tag">Origens</span>
+          <div class="timeline-media">
+            <img src="assets/hist-1922.jpg" alt="Primeira bola de vôlei e regra dos 3 toques" loading="lazy" onerror="this.parentElement.style.display='none'">
           </div>
-          <h2>A primeira bola e os 3 toques</h2>
-          <p>Em 1896, a Spalding produziu a primeira bola exclusiva de vôlei. Em 1918 foi limitado o número de jogadores em quadra e, em <strong>1922</strong>, passou a valer o máximo de <strong>3 toques por equipe</strong> antes de devolver a bola.</p>
+          <div class="timeline-body">
+            <div class="timeline-meta">
+              <span class="timeline-year">1896–1922</span>
+              <span class="timeline-tag">Origens</span>
+            </div>
+            <h2>A primeira bola e os 3 toques</h2>
+            <p>Em 1896, a Spalding produziu a primeira bola exclusiva de vôlei. Em 1918 foi limitado o número de jogadores em quadra e, em <strong>1922</strong>, passou a valer o máximo de <strong>3 toques por equipe</strong> antes de devolver a bola.</p>
+          </div>
         </article>
 
         <article class="timeline-item reveal" data-era="origens">
-          <div class="timeline-meta">
-            <span class="timeline-year">1947</span>
-            <span class="timeline-tag">Origens</span>
+          <div class="timeline-media">
+            <img src="assets/hist-1947.jpg" alt="Fundação da FIVB em 1947" loading="lazy" onerror="this.parentElement.style.display='none'">
           </div>
-          <h2>Fundação da FIVB</h2>
-          <p>Representantes de 14 países fundaram em Paris a Federação Internacional de Voleibol (FIVB), unificando as regras e abrindo caminho para os Mundiais Masculino (1949) e Feminino (1952).</p>
+          <div class="timeline-body">
+            <div class="timeline-meta">
+              <span class="timeline-year">1947</span>
+              <span class="timeline-tag">Origens</span>
+            </div>
+            <h2>Fundação da FIVB</h2>
+            <p>Representantes de 14 países fundaram em Paris a Federação Internacional de Voleibol (FIVB), unificando as regras e abrindo caminho para os Mundiais Masculino (1949) e Feminino (1952).</p>
+          </div>
         </article>
 
         <article class="timeline-item reveal" data-era="olimpico">
-          <div class="timeline-meta">
-            <span class="timeline-year">1950</span>
-            <span class="timeline-tag">Era Olímpica</span>
+          <div class="timeline-media">
+            <img src="assets/hist-1950.jpg" alt="Invenção da manchete nos anos 1950" loading="lazy" onerror="this.parentElement.style.display='none'">
           </div>
-          <h2>A invenção da manchete</h2>
-          <p>Com os saques e ataques ficando mais potentes, defender apenas com o toque de cima ficou difícil. Na década de 1950, a manchete revolucionou a defesa e a recepção.</p>
+          <div class="timeline-body">
+            <div class="timeline-meta">
+              <span class="timeline-year">1950</span>
+              <span class="timeline-tag">Era Olímpica</span>
+            </div>
+            <h2>A invenção da manchete</h2>
+            <p>Com os saques e ataques ficando mais potentes, defender apenas com o toque de cima ficou difícil. Na década de 1950, a manchete revolucionou a defesa e a recepção.</p>
+          </div>
         </article>
 
         <article class="timeline-item reveal" data-era="olimpico">
-          <div class="timeline-meta">
-            <span class="timeline-year">1964</span>
-            <span class="timeline-tag">Era Olímpica</span>
+          <div class="timeline-media">
+            <img src="assets/hist-1964.jpg" alt="Estreia do vôlei nas Olimpíadas de Tóquio 1964" loading="lazy" onerror="this.parentElement.style.display='none'">
           </div>
-          <h2>Estreia nas Olimpíadas de Tóquio</h2>
-          <p>O vôlei de quadra entrou oficialmente no programa olímpico em Tóquio 1964, no masculino e no feminino, ganhando visibilidade mundial.</p>
+          <div class="timeline-body">
+            <div class="timeline-meta">
+              <span class="timeline-year">1964</span>
+              <span class="timeline-tag">Era Olímpica</span>
+            </div>
+            <h2>Estreia nas Olimpíadas de Tóquio</h2>
+            <p>O vôlei de quadra entrou oficialmente no programa olímpico em Tóquio 1964, no masculino e no feminino, ganhando visibilidade mundial.</p>
+          </div>
         </article>
 
         <article class="timeline-item reveal" data-era="brasil">
-          <div class="timeline-meta">
-            <span class="timeline-year">1984</span>
-            <span class="timeline-tag">Brasil</span>
+          <div class="timeline-media">
+            <img src="assets/hist-1984.jpg" alt="Geração de Prata do Brasil em 1984" loading="lazy" onerror="this.parentElement.style.display='none'">
           </div>
-          <h2>Geração de Prata</h2>
-          <p>Em Los Angeles 1984, a Seleção Brasileira Masculina conquistou a prata — a primeira medalha olímpica do país no esporte, popularizando o vôlei nas escolas e clubes.</p>
+          <div class="timeline-body">
+            <div class="timeline-meta">
+              <span class="timeline-year">1984</span>
+              <span class="timeline-tag">Brasil</span>
+            </div>
+            <h2>Geração de Prata</h2>
+            <p>Em Los Angeles 1984, a Seleção Brasileira Masculina conquistou a prata — a primeira medalha olímpica do país no esporte, popularizando o vôlei nas escolas e clubes.</p>
+          </div>
         </article>
 
         <article class="timeline-item reveal" data-era="moderno">
-          <div class="timeline-meta">
-            <span class="timeline-year">1994</span>
-            <span class="timeline-tag">Era Moderna</span>
+          <div class="timeline-media">
+            <img src="assets/hist-1994.jpg" alt="Regra permitindo usar qualquer parte do corpo em 1994" loading="lazy" onerror="this.parentElement.style.display='none'">
           </div>
-          <h2>Pode usar o pé!</h2>
-          <p>A FIVB liberou o toque com qualquer parte do corpo, inclusive os pés, permitindo defesas espetaculares e ralis mais longos.</p>
+          <div class="timeline-body">
+            <div class="timeline-meta">
+              <span class="timeline-year">1994</span>
+              <span class="timeline-tag">Era Moderna</span>
+            </div>
+            <h2>Pode usar o pé!</h2>
+            <p>A FIVB liberou o toque com qualquer parte do corpo, inclusive os pés, permitindo defesas espetaculares e ralis mais longos.</p>
+          </div>
         </article>
 
         <article class="timeline-item reveal" data-era="olimpico">
-          <div class="timeline-meta">
-            <span class="timeline-year">1996</span>
-            <span class="timeline-tag">Era Olímpica</span>
+          <div class="timeline-media">
+            <img src="assets/hist-1996.jpg" alt="Estreia do vôlei de praia nas Olimpíadas de 1996" loading="lazy" onerror="this.parentElement.style.display='none'">
           </div>
-          <h2>Vôlei de praia nas Olimpíadas</h2>
-          <p>Em Atlanta 1996, o vôlei de praia estreou oficialmente — e o Brasil já começou fazendo história com ouro e prata no feminino.</p>
+          <div class="timeline-body">
+            <div class="timeline-meta">
+              <span class="timeline-year">1996</span>
+              <span class="timeline-tag">Era Olímpica</span>
+            </div>
+            <h2>Vôlei de praia nas Olimpíadas</h2>
+            <p>Em Atlanta 1996, o vôlei de praia estreou oficialmente — e o Brasil já começou fazendo história com ouro e prata no feminino.</p>
+          </div>
         </article>
 
         <article class="timeline-item reveal" data-era="moderno">
-          <div class="timeline-meta">
-            <span class="timeline-year">1998–1999</span>
-            <span class="timeline-tag">Era Moderna</span>
+          <div class="timeline-media">
+            <img src="assets/hist-1998.jpg" alt="Criação do líbero e sistema Rally Point" loading="lazy" onerror="this.parentElement.style.display='none'">
           </div>
-          <h2>Líbero e sistema Rally Point</h2>
-          <p>Em 1998 surgiu o <strong>líbero</strong>, especialista em defesa. Em 1999 chegou o <em>rally point</em> (todo lance vale ponto) com sets de 25 pontos e tie-break de 15.</p>
+          <div class="timeline-body">
+            <div class="timeline-meta">
+              <span class="timeline-year">1998–1999</span>
+              <span class="timeline-tag">Era Moderna</span>
+            </div>
+            <h2>Líbero e sistema Rally Point</h2>
+            <p>Em 1998 surgiu o <strong>líbero</strong>, especialista em defesa. Em 1999 chegou o <em>rally point</em> (todo lance vale ponto) com sets de 25 pontos e tie-break de 15.</p>
+          </div>
         </article>
 
         <article class="timeline-item reveal" data-era="brasil">
-          <div class="timeline-meta">
-            <span class="timeline-year">2000–Hoje</span>
-            <span class="timeline-tag">Brasil</span>
+          <div class="timeline-media">
+            <img src="assets/hist-2000.jpg" alt="Voleibol moderno com tecnologia e Brasil potência mundial" loading="lazy" onerror="this.parentElement.style.display='none'">
           </div>
-          <h2>Tecnologia e potência mundial</h2>
-          <p>Câmeras de alta velocidade, desafio eletrônico e estatística em tempo real marcaram o novo século, período em que o Brasil se firmou entre as maiores potências do mundo.</p>
+          <div class="timeline-body">
+            <div class="timeline-meta">
+              <span class="timeline-year">2000–Hoje</span>
+              <span class="timeline-tag">Brasil</span>
+            </div>
+            <h2>Tecnologia e potência mundial</h2>
+            <p>Câmeras de alta velocidade, desafio eletrônico e estatística em tempo real marcaram o novo século, período em que o Brasil se firmou entre as maiores potências do mundo.</p>
+          </div>
         </article>
       </div>
     </div>
