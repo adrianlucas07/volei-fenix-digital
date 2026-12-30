@@ -609,6 +609,19 @@ function formatTime(s) {
   return `${m}:${sec}`;
 }
 
+async function fetchDailyWordSearch() {
+  if (!sb) return;
+  const { data, error } = await sb.rpc('get_daily_word_search');
+  if (!error && data && data.length > 0) {
+    [1, 2, 3, 4].forEach(st => {
+      const stageWords = data.filter(row => row.stage === st).map(row => row.word);
+      if (stageWords.length === 5) {
+        WS_STAGES[st - 1].words = stageWords;
+      }
+    });
+  }
+}
+
 async function startWordSearch() {
   const limit = await checkDailyLimit('caca_palavras');
   if (!limit.allowed) {
@@ -622,6 +635,7 @@ async function startWordSearch() {
       </div>`;
     return;
   }
+  await fetchDailyWordSearch();
   wsStageIdx = 0;
   wsTotalFound = 0;
   wsTimeLeft = 180;
