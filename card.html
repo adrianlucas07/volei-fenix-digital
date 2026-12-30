@@ -28,7 +28,7 @@
     padding: 20px 14px 40px;
   }
 
-  .wrap { width: min(960px, 100%); margin: auto; }
+  .wrap { width: min(1000px, 100%); margin: auto; }
   .top {
     display: flex;
     align-items: center;
@@ -66,7 +66,7 @@
     padding: 22px;
   }
 
-  .field { margin-bottom: 14px; }
+  .field { margin-bottom: 16px; }
   .field label {
     display: block;
     font-size: 11px;
@@ -74,9 +74,11 @@
     letter-spacing: 1px;
     text-transform: uppercase;
     color: var(--gold2);
-    margin-bottom: 6px;
+    margin-bottom: 7px;
   }
-  .field input, .field select {
+  .field input[type="text"],
+  .field input[type="file"],
+  .field select {
     width: 100%;
     padding: 11px 12px;
     border-radius: 10px;
@@ -88,6 +90,66 @@
     outline: none;
   }
   .field input:focus, .field select:focus { border-color: var(--gold); }
+
+  /* Botões de escolha de modelo */
+  .model-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .model-btn {
+    background: #080d17;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    padding: 10px 8px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+  }
+  .model-btn:hover { border-color: var(--gold); color: var(--white); }
+  .model-btn.active {
+    background: rgba(214, 173, 88, 0.16);
+    border-color: var(--gold2);
+    color: var(--gold2);
+  }
+
+  /* Botões de paleta de cores */
+  .color-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .swatch {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform .15s, border-color .15s;
+  }
+  .swatch:hover { transform: scale(1.1); }
+  .swatch.active { border-color: #fff; transform: scale(1.12); }
+
+  .custom-color-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--muted);
+    margin-left: auto;
+  }
+  .custom-color-wrap input[type="color"] {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+  }
 
   .btn {
     width: 100%;
@@ -135,10 +197,34 @@
   </div>
 
   <h1>CARD DO <span>ATLETA</span></h1>
-  <p class="subtitle">Monte sua carteirinha oficial do Vôlei Fênix e baixe pronta para postar nos Stories!</p>
+  <p class="subtitle">Escolha um dos 4 modelos, personalize as cores e baixe sua carteirinha pronta para os Stories!</p>
 
   <div class="layout">
     <div class="form-box">
+      <div class="field">
+        <label>Escolha o Modelo</label>
+        <div class="model-grid">
+          <button type="button" class="model-btn active" data-model="classic">1. Clássico</button>
+          <button type="button" class="model-btn" data-model="diagonal">2. Diagonal Pro</button>
+          <button type="button" class="model-btn" data-model="elite">3. Elite Card</button>
+          <button type="button" class="model-btn" data-model="minimal">4. Minimalista</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Tema de Cores</label>
+        <div class="color-row">
+          <button type="button" class="swatch active" title="Fênix Gold" data-bg1="#162b4a" data-bg2="#060a12" data-accent="#d6ad58" data-accent2="#f0d38e" style="background:linear-gradient(135deg,#d6ad58,#162b4a)"></button>
+          <button type="button" class="swatch" title="Fogo Rubro" data-bg1="#3b0f17" data-bg2="#0b0608" data-accent="#e04f4f" data-accent2="#ff8a8a" style="background:linear-gradient(135deg,#e04f4f,#3b0f17)"></button>
+          <button type="button" class="swatch" title="Azul Real" data-bg1="#0f2f5c" data-bg2="#060b14" data-accent="#4fa3f7" data-accent2="#9ad0ff" style="background:linear-gradient(135deg,#4fa3f7,#0f2f5c)"></button>
+          <button type="button" class="swatch" title="Noite Prata" data-bg1="#222730" data-bg2="#090b0f" data-accent="#cfd6e0" data-accent2="#ffffff" style="background:linear-gradient(135deg,#cfd6e0,#222730)"></button>
+          <label class="custom-color-wrap">
+            Cor livre:
+            <input type="color" id="customAccent" value="#d6ad58">
+          </label>
+        </div>
+      </div>
+
       <div class="field">
         <label for="atletaNome">Nome ou Apelido</label>
         <input id="atletaNome" type="text" placeholder="Ex: Lucas Silva" maxlength="20" value="ATLETA FÊNIX">
@@ -181,102 +267,302 @@ const posIn = document.getElementById('atletaPos');
 const numIn = document.getElementById('atletaNum');
 const fotoIn = document.getElementById('atletaFoto');
 const downloadBtn = document.getElementById('downloadBtn');
+const customAccent = document.getElementById('customAccent');
 
 let userImg = null;
+let currentModel = 'classic';
+let theme = {
+  bg1: '#162b4a',
+  bg2: '#060a12',
+  accent: '#d6ad58',
+  accent2: '#f0d38e'
+};
+
 const logoImg = new Image();
 logoImg.crossOrigin = 'anonymous';
 logoImg.src = '/assets/logo.jpg.png';
 logoImg.onload = drawCard;
 
+function drawCoverImage(img, x, y, w, h) {
+  const scale = Math.max(w / img.width, h / img.height);
+  const sw = img.width * scale;
+  const sh = img.height * scale;
+  ctx.drawImage(img, x + (w - sw) / 2, y + (h - sh) / 2, sw, sh);
+}
+
+function drawPlaceholder(x, y, size = 40) {
+  ctx.fillStyle = theme.accent2;
+  ctx.globalAlpha = 0.45;
+  ctx.font = `700 ${size}px "Manrope", sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.fillText('SUA FOTO AQUI', x, y);
+  ctx.globalAlpha = 1;
+}
+
+function drawRoundRect(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+  ctx.closePath();
+}
+
 function drawCard() {
   const W = canvas.width, H = canvas.height;
+  const nome = (nomeIn.value || 'ATLETA FÊNIX').toUpperCase();
+  const pos = posIn.value.toUpperCase();
+  const num = (numIn.value || '00').toUpperCase();
 
-  // Fundo gradiente azul escuro
+  // Fundo base
   const bg = ctx.createLinearGradient(0, 0, W, H);
-  bg.addColorStop(0, '#162b4a');
-  bg.addColorStop(0.5, '#0b1424');
-  bg.addColorStop(1, '#060a12');
+  bg.addColorStop(0, theme.bg1);
+  bg.addColorStop(0.55, '#0b1220');
+  bg.addColorStop(1, theme.bg2);
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
-  // Detalhes dourados de fundo
-  ctx.strokeStyle = 'rgba(214, 173, 88, 0.35)';
-  ctx.lineWidth = 4;
-  ctx.strokeRect(50, 50, W - 100, H - 100);
+  if (currentModel === 'classic') {
+    // Borda
+    ctx.strokeStyle = theme.accent;
+    ctx.globalAlpha = 0.4;
+    ctx.lineWidth = 4;
+    ctx.strokeRect(50, 50, W - 100, H - 100);
+    ctx.globalAlpha = 1;
 
-  // Número gigante em marca d'água
-  const num = (numIn.value || '00').toUpperCase();
-  ctx.fillStyle = 'rgba(240, 211, 142, 0.06)';
-  ctx.font = '900 540px "Barlow Condensed", sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText(num, W / 2, 540);
+    // Número em marca d'água
+    ctx.fillStyle = theme.accent2;
+    ctx.globalAlpha = 0.07;
+    ctx.font = '900 540px "Barlow Condensed", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(num, W / 2, 540);
+    ctx.globalAlpha = 1;
 
-  // Topo: Logo + Título
-  if (logoImg.complete && logoImg.naturalWidth > 0) {
-    ctx.drawImage(logoImg, W / 2 - 90, 110, 180, 180);
+    if (logoImg.complete && logoImg.naturalWidth > 0) ctx.drawImage(logoImg, W / 2 - 90, 110, 180, 180);
+    ctx.fillStyle = theme.accent2;
+    ctx.font = '800 34px "Manrope", sans-serif';
+    ctx.fillText('VÔLEI FÊNIX • LAURO DE FREITAS', W / 2, 345);
+
+    const fx = W / 2, fy = 860, fr = 330;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(fx, fy, fr, 0, Math.PI * 2);
+    ctx.fillStyle = '#14243a';
+    ctx.fill();
+    ctx.lineWidth = 10;
+    ctx.strokeStyle = theme.accent;
+    ctx.stroke();
+    ctx.clip();
+    if (userImg) drawCoverImage(userImg, fx - fr, fy - fr, fr * 2, fr * 2);
+    else drawPlaceholder(fx, fy + 15);
+    ctx.restore();
+
+    ctx.fillStyle = theme.accent;
+    ctx.fillRect(W / 2 - 95, fy + fr - 48, 190, 88);
+    ctx.fillStyle = '#080d17';
+    ctx.font = '900 66px "Barlow Condensed", sans-serif';
+    ctx.fillText('#' + num, W / 2, fy + fr + 20);
+
+    ctx.fillStyle = '#f7f7f4';
+    ctx.font = '900 108px "Barlow Condensed", sans-serif';
+    ctx.fillText(nome, W / 2, 1380);
+    ctx.fillStyle = theme.accent2;
+    ctx.font = '800 48px "Barlow Condensed", sans-serif';
+    ctx.fillText(pos, W / 2, 1460);
+
+    ctx.fillStyle = theme.accent2;
+    ctx.font = '800 40px "Barlow Condensed", sans-serif';
+    ctx.fillText('@VOLEIFENIX', W / 2, 1740);
+
+  } else if (currentModel === 'diagonal') {
+    // Faixa diagonal vibrante
+    ctx.fillStyle = theme.accent;
+    ctx.globalAlpha = 0.22;
+    ctx.beginPath();
+    ctx.moveTo(0, 620);
+    ctx.lineTo(W, 380);
+    ctx.lineTo(W, 1260);
+    ctx.lineTo(0, 1500);
+    ctx.closePath();
+    ctx.fill();
+    ctx.globalAlpha = 1;
+
+    // Topo esquerdo
+    if (logoImg.complete && logoImg.naturalWidth > 0) ctx.drawImage(logoImg, 80, 90, 140, 140);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#f7f7f4';
+    ctx.font = '900 54px "Barlow Condensed", sans-serif';
+    ctx.fillText('VÔLEI FÊNIX', 240, 155);
+    ctx.fillStyle = theme.accent2;
+    ctx.font = '700 28px "Manrope", sans-serif';
+    ctx.fillText('ATLETA OFICIAL', 240, 200);
+
+    // Número grande no canto superior direito
+    ctx.textAlign = 'right';
+    ctx.fillStyle = theme.accent;
+    ctx.font = '900 180px "Barlow Condensed", sans-serif';
+    ctx.fillText(num, W - 80, 220);
+
+    // Foto quadrada arredondada
+    const px = 110, py = 360, pw = W - 220, ph = 900;
+    ctx.save();
+    drawRoundRect(px, py, pw, ph, 48);
+    ctx.fillStyle = '#111a2b';
+    ctx.fill();
+    ctx.lineWidth = 10;
+    ctx.strokeStyle = theme.accent;
+    ctx.stroke();
+    ctx.clip();
+    if (userImg) drawCoverImage(userImg, px, py, pw, ph);
+    else drawPlaceholder(W / 2, py + ph / 2);
+    ctx.restore();
+
+    // Nome e posição alinhados à esquerda
+    ctx.textAlign = 'left';
+    ctx.fillStyle = theme.accent;
+    ctx.fillRect(110, 1340, 120, 10);
+    ctx.fillStyle = '#f7f7f4';
+    ctx.font = '900 120px "Barlow Condensed", sans-serif';
+    ctx.fillText(nome, 110, 1465);
+    ctx.fillStyle = theme.accent2;
+    ctx.font = '800 52px "Barlow Condensed", sans-serif';
+    ctx.fillText(pos + '  •  CAMISA ' + num, 110, 1545);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#aab2bf';
+    ctx.font = '700 32px "Manrope", sans-serif';
+    ctx.fillText('@VOLEIFENIX  •  LAURO DE FREITAS - BA', W / 2, 1780);
+
+  } else if (currentModel === 'elite') {
+    // Estilo carta colecionável
+    ctx.save();
+    drawRoundRect(75, 90, W - 150, H - 180, 64);
+    ctx.strokeStyle = theme.accent;
+    ctx.lineWidth = 14;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.save();
+    drawRoundRect(105, 120, W - 210, H - 240, 44);
+    ctx.strokeStyle = theme.accent2;
+    ctx.globalAlpha = 0.45;
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    ctx.restore();
+
+    // Selo superior esquerdo com Número + Posição
+    ctx.fillStyle = theme.accent;
+    ctx.fillRect(145, 165, 220, 210);
+    ctx.fillStyle = '#080d17';
+    ctx.textAlign = 'center';
+    ctx.font = '900 118px "Barlow Condensed", sans-serif';
+    ctx.fillText(num, 255, 285);
+    ctx.font = '800 32px "Barlow Condensed", sans-serif';
+    ctx.fillText(pos.slice(0, 10), 255, 345);
+
+    if (logoImg.complete && logoImg.naturalWidth > 0) ctx.drawImage(logoImg, W - 315, 175, 170, 170);
+
+    // Foto central
+    const px = 145, py = 420, pw = W - 290, ph = 840;
+    ctx.save();
+    drawRoundRect(px, py, pw, ph, 28);
+    ctx.fillStyle = '#121d30';
+    ctx.fill();
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = theme.accent2;
+    ctx.stroke();
+    ctx.clip();
+    if (userImg) drawCoverImage(userImg, px, py, pw, ph);
+    else drawPlaceholder(W / 2, py + ph / 2);
+    ctx.restore();
+
+    // Faixa do nome
+    ctx.fillStyle = theme.accent;
+    ctx.fillRect(105, 1320, W - 210, 135);
+    ctx.fillStyle = '#080d17';
+    ctx.textAlign = 'center';
+    ctx.font = '900 96px "Barlow Condensed", sans-serif';
+    ctx.fillText(nome, W / 2, 1420);
+
+    ctx.fillStyle = '#f7f7f4';
+    ctx.font = '800 44px "Barlow Condensed", sans-serif';
+    ctx.fillText('VÔLEI FÊNIX  •  ELITE CARD', W / 2, 1555);
+    ctx.fillStyle = theme.accent2;
+    ctx.font = '700 32px "Manrope", sans-serif';
+    ctx.fillText('@VOLEIFENIX', W / 2, 1690);
+
+  } else if (currentModel === 'minimal') {
+    // Foto ocupa toda a parte superior
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, W, 1180);
+    ctx.clip();
+    ctx.fillStyle = '#101a2a';
+    ctx.fillRect(0, 0, W, 1180);
+    if (userImg) drawCoverImage(userImg, 0, 0, W, 1180);
+    else drawPlaceholder(W / 2, 580, 48);
+    ctx.restore();
+
+    // Gradiente suave da foto para o fundo
+    const fade = ctx.createLinearGradient(0, 760, 0, 1220);
+    fade.addColorStop(0, 'rgba(8, 13, 23, 0)');
+    fade.addColorStop(1, theme.bg2);
+    ctx.fillStyle = fade;
+    ctx.fillRect(0, 760, W, 460);
+
+    // Restante sólido
+    ctx.fillStyle = theme.bg2;
+    ctx.fillRect(0, 1180, W, H - 1180);
+
+    // Linha de destaque
+    ctx.fillStyle = theme.accent;
+    ctx.fillRect(W / 2 - 70, 1210, 140, 8);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = theme.accent2;
+    ctx.font = '800 44px "Barlow Condensed", sans-serif';
+    ctx.fillText(pos + '  •  #' + num, W / 2, 1310);
+
+    ctx.fillStyle = '#f7f7f4';
+    ctx.font = '900 126px "Barlow Condensed", sans-serif';
+    ctx.fillText(nome, W / 2, 1450);
+
+    if (logoImg.complete && logoImg.naturalWidth > 0) ctx.drawImage(logoImg, W / 2 - 65, 1525, 130, 130);
+    ctx.fillStyle = '#aab2bf';
+    ctx.font = '700 30px "Manrope", sans-serif';
+    ctx.fillText('@VOLEIFENIX  •  LAURO DE FREITAS', W / 2, 1730);
   }
-  ctx.fillStyle = '#f0d38e';
-  ctx.font = '800 34px "Manrope", sans-serif';
-  ctx.fillText('VÔLEI FÊNIX • LAURO DE FREITAS', W / 2, 345);
-
-  // Moldura da Foto do Atleta
-  const fx = W / 2, fy = 860, fr = 330;
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(fx, fy, fr, 0, Math.PI * 2);
-  ctx.closePath();
-  ctx.fillStyle = '#14243a';
-  ctx.fill();
-  ctx.lineWidth = 10;
-  ctx.strokeStyle = '#d6ad58';
-  ctx.stroke();
-  ctx.clip();
-
-  if (userImg) {
-    const scale = Math.max((fr * 2) / userImg.width, (fr * 2) / userImg.height);
-    const sw = userImg.width * scale;
-    const sh = userImg.height * scale;
-    ctx.drawImage(userImg, fx - sw / 2, fy - sh / 2, sw, sh);
-  } else {
-    ctx.fillStyle = 'rgba(240, 211, 142, 0.45)';
-    ctx.font = '700 42px "Manrope", sans-serif';
-    ctx.fillText('SUA FOTO AQUI', fx, fy + 15);
-  }
-  ctx.restore();
-
-  // Faixa dourada com o Número
-  ctx.fillStyle = '#d6ad58';
-  ctx.fillRect(W / 2 - 95, fy + fr - 48, 190, 88);
-  ctx.fillStyle = '#080d17';
-  ctx.font = '900 66px "Barlow Condensed", sans-serif';
-  ctx.fillText('#' + num, W / 2, fy + fr + 20);
-
-  // Nome e Posição
-  const nome = (nomeIn.value || 'ATLETA FÊNIX').toUpperCase();
-  ctx.fillStyle = '#f7f7f4';
-  ctx.font = '900 108px "Barlow Condensed", sans-serif';
-  ctx.fillText(nome, W / 2, 1380);
-
-  ctx.fillStyle = '#f0d38e';
-  ctx.font = '800 48px "Barlow Condensed", sans-serif';
-  ctx.fillText(posIn.value.toUpperCase(), W / 2, 1460);
-
-  // Linha divisória e rodapé
-  ctx.strokeStyle = 'rgba(240, 211, 142, 0.35)';
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.moveTo(220, 1550);
-  ctx.lineTo(W - 220, 1550);
-  ctx.stroke();
-
-  ctx.fillStyle = '#aab2bf';
-  ctx.font = '700 30px "Manrope", sans-serif';
-  ctx.fillText('FORMANDO ATLETAS, CONSTRUINDO HISTÓRIAS', W / 2, 1625);
-
-  ctx.fillStyle = '#f0d38e';
-  ctx.font = '800 40px "Barlow Condensed", sans-serif';
-  ctx.fillText('@VOLEIFENIX', W / 2, 1740);
 }
+
+// Eventos de seleção de modelo
+document.querySelectorAll('.model-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.model-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentModel = btn.dataset.model;
+    drawCard();
+  });
+});
+
+// Eventos de paleta de cores
+document.querySelectorAll('.swatch').forEach(sw => {
+  sw.addEventListener('click', () => {
+    document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+    sw.classList.add('active');
+    theme = {
+      bg1: sw.dataset.bg1,
+      bg2: sw.dataset.bg2,
+      accent: sw.dataset.accent,
+      accent2: sw.dataset.accent2
+    };
+    customAccent.value = theme.accent;
+    drawCard();
+  });
+});
+
+customAccent.addEventListener('input', (e) => {
+  document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+  theme.accent = e.target.value;
+  theme.accent2 = e.target.value;
+  drawCard();
+});
 
 fotoIn.addEventListener('change', (e) => {
   const file = e.target.files[0];
@@ -294,7 +580,7 @@ fotoIn.addEventListener('change', (e) => {
 
 downloadBtn.addEventListener('click', () => {
   const a = document.createElement('a');
-  a.download = `card-volei-fenix-${(nomeIn.value || 'atleta').toLowerCase().replace(/\s+/g, '-')}.png`;
+  a.download = `card-volei-fenix-${currentModel}-${(nomeIn.value || 'atleta').toLowerCase().replace(/\s+/g, '-')}.png`;
   a.href = canvas.toDataURL('image/png');
   a.click();
 });
