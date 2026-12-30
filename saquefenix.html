@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#080d17">
+<title>Saque Fênix | Vôlei Fênix Digital</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Manrope:wght@500;700;800&display=swap');
+
+  :root {
+    --black: #080d17;
+    --dark: #101a2a;
+    --gold: #d6ad58;
+    --gold2: #f0d38e;
+    --white: #f7f7f4;
+    --muted: #aab2bf;
+    --line: rgba(240, 211, 142, 0.22);
+    --green: #7bd6a3;
+    --red: #ff8585;
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at 80% 0%, #183354 0%, var(--black) 60%);
+    color: var(--white);
+    font-family: 'Manrope', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    overflow: hidden;
+    touch-action: none;
+  }
+
+  .top-bar {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .back-btn {
+    color: var(--gold2);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(16, 26, 42, 0.85);
+  }
+
+  .scores {
+    display: flex;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    align-items: center;
+  }
+
+  .scores b {
+    color: var(--gold2);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    margin-left: 3px;
+  }
+
+  .game-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 2 / 3;
+    max-height: 78vh;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 2px solid var(--line);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    background: #0a1424;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+  }
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    background: rgba(8, 13, 23, 0.78);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .overlay.hide {
+    display: none;
+  }
+
+  .overlay h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 52px;
+    line-height: 0.9;
+    margin: 0 0 10px;
+    letter-spacing: 1px;
+  }
+
+  .overlay h1 span {
+    color: var(--gold);
+  }
+
+  .overlay p {
+    font-size: 13px;
+    color: var(--muted);
+    max-width: 260px;
+    line-height: 1.5;
+    margin: 0 0 22px;
+  }
+
+  .play-btn {
+    border: 0;
+    border-radius: 12px;
+    padding: 13px 28px;
+    background: linear-gradient(135deg, var(--gold2), var(--gold));
+    color: #17130b;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(214, 173, 88, 0.35);
+  }
+
+  .play-btn:active {
+    transform: scale(0.96);
+  }
+
+  .final-score {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 40px;
+    color: var(--gold2);
+    margin: 4px 0 14px;
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <a class="back-btn" href="/digital/desafios.html">← Desafios</a>
+  <div class="scores">
+    <span id="hudLives">❤️❤️❤️</span>
+    <span>Pts <b id="hudScore">0</b></span>
+    <span>Recorde <b id="hudBest">0</b></span>
+  </div>
+</div>
+
+<div class="game-wrap">
+  <canvas id="game" width="400" height="600"></canvas>
+
+  <div class="overlay" id="startScreen">
+    <h1>SAQUE <span>FÊNIX</span></h1>
+    <p>Deslize a bola para cima na direção da quadra adversária! Acerte os alvos dourados para ganhar <b>+3 pontos</b>.</p>
+    <button class="play-btn" id="startBtn">Sacar agora</button>
+  </div>
+
+  <div class="overlay hide" id="gameOverScreen">
+    <h1>FIM DE <span>SET</span></h1>
+    <div class="final-score" id="finalScore">0 pts</div>
+    <p id="bestMsg">Recorde pessoal: 0</p>
+    <button class="play-btn" id="restartBtn">Jogar novamente</button>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+
+const startScreen = document.getElementById('startScreen');
+const gameOverScreen = document.getElementById('gameOverScreen');
+const startBtn = document.getElementById('startBtn');
+const restartBtn = document.getElementById('restartBtn');
+const hudScore = document.getElementById('hudScore');
+const hudBest = document.getElementById('hudBest');
+const hudLives = document.getElementById('hudLives');
+const finalScore = document.getElementById('finalScore');
+const bestMsg = document.getElementById('bestMsg');
+
+const BEST_KEY = 'saqueFenixBestV1';
+let best = Number(localStorage.getItem(BEST_KEY) || 0);
+hudBest.textContent = best;
+
+let state = 'menu'; // menu | ready | flying | gameover
+let score = 0;
+let lives = 3;
+let feedbackText = '';
+let feedbackColor = '#f0d38e';
+let feedbackTimer = 0;
+
+// Dimensões da quadra em perspectiva
+const NET_Y = 230;
+const COURT_TOP_Y = 120;
+const COURT_TOP_W = 210;
+const COURT_BOT_Y = 580;
+const COURT_BOT_W = 360;
+
+// Bola
+const ball = {
+  x: canvas.width / 2,
+  y: 510,
+  z: 0, // altura simulada
+  vx: 0,
+  vy: 0,
+  vz: 0,
+  r: 22
+};
+
+// Alvo dourado na quadra adversária
+const target = {
+  x: canvas.width / 2,
+  y: 175,
+  r: 24
+};
+
+// Bloqueio móvel (ativa a partir de 5 pts)
+const blocker = {
+  active: false,
+  x: canvas.width / 2,
+  w: 62,
+  h: 48,
+  speed: 2.2,
+  dir: 1
+};
+
+// Controle de arraste (swipe)
+let isDragging = false;
+let dragStart = null;
+let dragCurrent = null;
+
+function spawnTarget() {
+  const y = COURT_TOP_Y + 28 + Math.random() * (NET_Y - COURT_TOP_Y - 56);
+  const t = (y - COURT_TOP_Y) / (COURT_BOT_Y - COURT_TOP_Y);
+  const halfW = (COURT_TOP_W + (COURT_BOT_W - COURT_TOP_W) * t) / 2 - 28;
+  target.y = y;
+  target.x = canvas.width / 2 + (Math.random() * 2 - 1) * halfW;
+}
+
+function resetBall() {
+  ball.x = canvas.width / 2;
+  ball.y = 510;
+  ball.z = 0;
+  ball.vx = 0;
+  ball.vy = 0;
+  ball.vz = 0;
+  ball.r = 22;
+  state = 'ready';
+}
+
+function updateHUD() {
+  hudScore.textContent = score;
+  hudLives.textContent = '❤️'.repeat(Math.max(0, lives));
+}
+
+function showFeedback(text, color) {
+  feedbackText = text;
+  feedbackColor = color;
+  feedbackTimer = 65;
+}
+
+function startGame() {
+  score = 0;
+  lives = 3;
+  blocker.active = false;
+  blocker.speed = 2.2;
+  feedbackTimer = 0;
+  updateHUD();
+  spawnTarget();
+  resetBall();
+  startScreen.classList.add('hide');
+  gameOverScreen.classList.add('hide');
+}
+
+function loseLife(msg) {
+  lives--;
+  updateHUD();
+  showFeedback(msg, '#ff8585');
+  if (lives <= 0) {
+    state = 'gameover';
+    if (score > best) {
+      best = score;
+      localStorage.setItem(BEST_KEY, String(best));
+      hudBest.textContent = best;
+      bestMsg.textContent = 'Novo recorde pessoal! 🔥';
+    } else {
+      bestMsg.textContent = `Recorde pessoal: ${best}`;
+    }
+    finalScore.textContent = `${score} ${score === 1 ? 'pt' : 'pts'}`;
+    setTimeout(() => gameOverScreen.classList.remove('hide'), 650);
+  } else {
+    setTimeout(() => {
+      if (state !== 'gameover') resetBall();
+    }, 750);
+  }
+}
+
+function isInsideOpponentCourt(x, y) {
+  if (y < COURT_TOP_Y || y > NET_Y) return false;
+  const t = (y - COURT_TOP_Y) / (COURT_BOT_Y - COURT_TOP_Y);
+  const halfW = (COURT_TOP_W + (COURT_BOT_W - COURT_TOP_W) * t) / 2;
+  return x >= canvas.width / 2 - halfW && x <= canvas.width / 2 + halfW;
+}
+
+function update() {
+  // Atualiza bloqueio móvel
+  if (score >= 5) {
+    blocker.active = true;
+    blocker.speed = Math.min(2.2 + (score - 5) * 0.14, 4.8);
+    blocker.x += blocker.speed * blocker.dir;
+    const minX = 110;
+    const maxX = canvas.width - 110;
+    if (blocker.x > maxX || blocker.x < minX) blocker.dir *= -1;
+  }
+
+  if (feedbackTimer > 0) feedbackTimer--;
+
+  if (state === 'flying') {
+    ball.x += ball.vx;
+    ball.y += ball.vy;
+    ball.z += ball.vz;
+    ball.vz -= 0.28; // gravidade na altura
+
+    // Escala visual da bola conforme a distância/altura
+    const depth = (COURT_BOT_Y - ball.y) / (COURT_BOT_Y - COURT_TOP_Y);
+    ball.r = Math.max(9, 22 - depth * 11 + ball.z * 0.08);
+
+    // Checa passagem pela rede
+    if (Math.abs(ball.y - NET_Y) < 6 && ball.vy < 0) {
+      if (ball.z < 18) {
+        state = 'pause';
+        loseLife('NA REDE!');
+        return;
+      }
+      if (blocker.active && Math.abs(ball.x - blocker.x) < blocker.w / 2 + 8 && ball.z < 52) {
+        state = 'pause';
+        loseLife('BLOQUEADO!');
+        return;
+      }
+    }
+
+    // Quando a bola cai no chão (z <= 0)
+    if (ball.z <= 0 && ball.vz < 0) {
+      ball.z = 0;
+      state = 'pause';
+
+      if (isInsideOpponentCourt(ball.x, ball.y)) {
+        const dist = Math.hypot(ball.x - target.x, ball.y - target.y);
+        if (dist <= target.r + 10) {
+          score += 3;
+          showFeedback('ACE PERFEITO! +3', '#f0d38e');
+        } else {
+          score += 1;
+          showFeedback('DENTRO! +1', '#7bd6a3');
+        }
+        updateHUD();
+        spawnTarget();
+        setTimeout(() => {
+          if (state !== 'gameover') resetBall();
+        }, 700);
+      } else {
+        loseLife('FORA!');
+      }
+    }
+  }
+}
+
+function drawCourt() {
+  // Fundo ginásio
+  const bg = ctx.createLinearGradient(0, 0, 0, canvas.height);
+  bg.addColorStop(0, '#091322');
+  bg.addColorStop(0.35, '#10223b');
+  bg.addColorStop(1, '#080d17');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Quadra em trapézio
+  const cx = canvas.width / 2;
+  ctx.fillStyle = '#142b49';
+  ctx.beginPath();
+  ctx.moveTo(cx - COURT_TOP_W / 2, COURT_TOP_Y);
+  ctx.lineTo(cx + COURT_TOP_W / 2, COURT_TOP_Y);
+  ctx.lineTo(cx + COURT_BOT_W / 2, COURT_BOT_Y);
+  ctx.lineTo(cx - COURT_BOT_W / 2, COURT_BOT_Y);
+  ctx.closePath();
+  ctx.fill();
+
+  // Linhas da quadra
+  ctx.strokeStyle = 'rgba(247, 247, 244, 0.75)';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Linha de ataque adversária
+  ctx.strokeStyle = 'rgba(240, 211, 142, 0.45)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(cx - 115, 190);
+  ctx.lineTo(cx + 115, 190);
+  ctx.stroke();
+
+  // Alvo dourado na quadra adversária
+  ctx.save();
+  ctx.strokeStyle = '#f0d38e';
+  ctx.lineWidth = 3;
+  ctx.fillStyle = 'rgba(214, 173, 88, 0.28)';
+  ctx.beginPath();
+  ctx.ellipse(target.x, target.y, target.r, target.r * 0.55, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#fff0bd';
+  ctx.beginPath();
+  ctx.ellipse(target.x, target.y, 7, 4, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawNetAndBlocker() {
+  const cx = canvas.width / 2;
+  const netTop = NET_Y - 56;
+  const netBot = NET_Y;
+  const left = cx - 155;
+  const right = cx + 155;
+
+  // Bloqueio móvel atrás da rede
+  if (blocker.active) {
+    ctx.fillStyle = '#ff6b6b';
+    ctx.fillRect(blocker.x - blocker.w / 2, netTop - 6, blocker.w, blocker.h);
+    ctx.fillStyle = '#f7f7f4';
+    ctx.font = 'bold 11px Manrope, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('BLOCK', blocker.x, netTop + 20);
+  }
+
+  // Malha da rede
+  ctx.strokeStyle = 'rgba(247, 247, 244, 0.25)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let x = left; x <= right; x += 14) {
+    ctx.moveTo(x, netTop);
+    ctx.lineTo(x, netBot);
+  }
+  for (let y = netTop; y <= netBot; y += 10) {
+    ctx.moveTo(left, y);
+    ctx.lineTo(right, y);
+  }
+  ctx.stroke();
+
+  // Fita superior dourada
+  ctx.fillStyle = '#f0d38e';
+  ctx.fillRect(left, netTop, right - left, 6);
+
+  // Postes
+  ctx.fillStyle = '#d6ad58';
+  ctx.fillRect(left - 5, netTop - 4, 6, 62);
+  ctx.fillRect(right - 1, netTop - 4, 6, 62);
+}
+
+function drawAimLine() {
+  if (!isDragging || !dragStart || !dragCurrent || state !== 'ready') return;
+  const dx = dragCurrent.x - dragStart.x;
+  const dy = dragCurrent.y - dragStart.y;
+  if (dy > -15) return;
+
+  ctx.save();
+  ctx.strokeStyle = 'rgba(240, 211, 142, 0.75)';
+  ctx.lineWidth = 3;
+  ctx.setLineDash([7, 7]);
+  ctx.beginPath();
+  ctx.moveTo(ball.x, ball.y);
+  ctx.lineTo(ball.x + dx * 1.4, ball.y + dy * 1.4);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawBall() {
+  // Sombra no chão
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+  ctx.beginPath();
+  ctx.ellipse(ball.x, ball.y + 8, ball.r * 0.85, ball.r * 0.35, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  const drawY = ball.y - ball.z;
+  const g = ctx.createRadialGradient(ball.x - 5, drawY - 6, 2, ball.x, drawY, ball.r);
+  g.addColorStop(0, '#fff0bd');
+  g.addColorStop(0.65, '#d6ad58');
+  g.addColorStop(1, '#9d6f1f');
+
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.arc(ball.x, drawY, ball.r, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Detalhes da bola de vôlei
+  ctx.strokeStyle = '#080d17';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(ball.x, drawY, ball.r - 1, -0.5, 1.3);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(ball.x, drawY, ball.r - 1, 2.2, 4.1);
+  ctx.stroke();
+}
+
+function drawFeedback() {
+  if (feedbackTimer <= 0) return;
+  ctx.save();
+  ctx.globalAlpha = Math.min(1, feedbackTimer / 25);
+  ctx.font = '800 30px "Barlow Condensed", sans-serif';
+  ctx.fillStyle = feedbackColor;
+  ctx.textAlign = 'center';
+  ctx.shadowColor = 'rgba(0,0,0,0.8)';
+  ctx.shadowBlur = 8;
+  ctx.fillText(feedbackText, canvas.width / 2, 330);
+  ctx.restore();
+}
+
+function draw() {
+  drawCourt();
+  drawNetAndBlocker();
+  drawAimLine();
+  drawBall();
+  drawFeedback();
+}
+
+function loop() {
+  update();
+  draw();
+  requestAnimationFrame(loop);
+}
+
+// Eventos de toque/mouse (Swipe para sacar)
+function getPointerPos(e) {
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: (e.clientX - rect.left) * (canvas.width / rect.width),
+    y: (e.clientY - rect.top) * (canvas.height / rect.height)
+  };
+}
+
+canvas.addEventListener('pointerdown', (e) => {
+  if (state !== 'ready') return;
+  isDragging = true;
+  dragStart = getPointerPos(e);
+  dragCurrent = dragStart;
+});
+
+canvas.addEventListener('pointermove', (e) => {
+  if (!isDragging) return;
+  dragCurrent = getPointerPos(e);
+});
+
+window.addEventListener('pointerup', () => {
+  if (!isDragging || state !== 'ready' || !dragStart || !dragCurrent) {
+    isDragging = false;
+    return;
+  }
+  const dx = dragCurrent.x - dragStart.x;
+  const dy = dragCurrent.y - dragStart.y;
+  isDragging = false;
+
+  // Só saca se arrastar para cima
+  if (dy < -25) {
+    const power = Math.min(Math.hypot(dx, dy), 220);
+    ball.vx = Math.max(-5.5, Math.min(5.5, dx * 0.042));
+    ball.vy = -Math.max(4.5, Math.min(8.5, Math.abs(dy) * 0.048));
+    ball.vz = Math.max(6.2, Math.min(9.5, power * 0.045));
+    state = 'flying';
+  }
+});
+
+startBtn.addEventListener('click', startGame);
+restartBtn.addEventListener('click', startGame);
+
+draw();
+loop();
+</script>
+</body>
+</html>
