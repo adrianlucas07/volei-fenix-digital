@@ -784,6 +784,11 @@ footer small {
   outline-offset: 4px;
 }
 
+/* BARRA INFERIOR ESTILO APP (MOBILE) */
+.app-bottom-nav {
+  display: none;
+}
+
 /* ANIMAÇÕES PREMIUM */
 .site-header { animation: headerEnter .8s ease both; }
 @keyframes headerEnter {
@@ -881,6 +886,9 @@ footer small {
 
 /* MOBILE */
 @media (max-width: 800px) {
+  body {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  }
   .site-header { height: 72px; padding: 0 6%; }
   .brand img { width: 44px; height: 44px; }
   .brand-name { font-size: 22px; }
@@ -938,10 +946,54 @@ footer small {
   .digital-actions { align-items: flex-start; flex-direction: column; gap: 18px; }
   .digital-float {
     right: 14px;
-    bottom: max(14px, env(safe-area-inset-bottom));
+    bottom: calc(82px + env(safe-area-inset-bottom));
     min-height: 44px;
     padding: 0 15px;
     font-size: 10px;
+  }
+
+  /* Barra inferior fixa estilo app */
+  .app-bottom-nav {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 120;
+    height: calc(64px + env(safe-area-inset-bottom));
+    padding: 6px 6px env(safe-area-inset-bottom);
+    background: rgba(8, 13, 23, 0.96);
+    border-top: 1px solid rgba(214, 173, 88, 0.25);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    align-items: center;
+    justify-content: space-around;
+  }
+  .app-bottom-nav a {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 6px 2px;
+    border-radius: 10px;
+    transition: color .2s ease, background .2s ease;
+  }
+  .app-bottom-nav a .nav-ico {
+    font-size: 18px;
+    line-height: 1;
+  }
+  .app-bottom-nav a.active,
+  .app-bottom-nav a:active {
+    color: var(--gold-light);
+    background: rgba(214, 173, 88, 0.12);
   }
 
   /* Em telas touch, não deixar efeitos de hover presos */
@@ -1200,6 +1252,29 @@ footer small {
 </footer>
 
 <a class="digital-float" href="/digital/" aria-label="Acessar Vôlei Fênix Digital">🏐 Fênix Digital ↗</a>
+
+<nav class="app-bottom-nav" aria-label="Navegação do aplicativo">
+  <a href="/index.html#inicio" class="active">
+    <span class="nav-ico">🏠</span>
+    <span>Início</span>
+  </a>
+  <a href="/digital/">
+    <span class="nav-ico">📚</span>
+    <span>Digital</span>
+  </a>
+  <a href="/digital/desafios.html">
+    <span class="nav-ico">🎯</span>
+    <span>Desafios</span>
+  </a>
+  <a href="/index.html#galeria">
+    <span class="nav-ico">📸</span>
+    <span>Galeria</span>
+  </a>
+  <a href="/index.html#contato">
+    <span class="nav-ico">💬</span>
+    <span>Contato</span>
+  </a>
+</nav>
 
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
