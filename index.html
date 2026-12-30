@@ -69,7 +69,7 @@ button { font: inherit; }
 }
 .brand-name b { color: var(--gold); }
 
-.main-nav { display: flex; align-items: center; gap: 22px; }
+.main-nav { display: flex; align-items: center; gap: 20px; }
 .main-nav a {
   font-size: 11px;
   font-weight: 800;
@@ -737,17 +737,6 @@ button { font: inherit; }
   letter-spacing: 2px;
   transition: transform .5s ease, color .5s ease;
 }
-.staff-strip {
-  border-top: 1px solid var(--line);
-  margin-top: 65px;
-  padding-top: 35px;
-  display: flex;
-  justify-content: space-between;
-  gap: 30px;
-}
-.staff-strip small { color: var(--gold); font-size: 10px; letter-spacing: 2px; }
-.staff-strip h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 25px; margin-top: 12px; }
-.staff-strip p { max-width: 380px; color: var(--muted); font-size: 12px; line-height: 1.8; }
 
 /* GALLERY */
 .gallery { background: #f4f2ed; color: var(--black); padding-left: 6%; padding-right: 6%; }
@@ -793,6 +782,83 @@ button { font: inherit; }
   font-weight: 800;
   letter-spacing: 2px;
   transition: transform .5s ease, color .5s ease;
+}
+
+/* APOIADORES E PARCEIROS */
+.supporters {
+  background: #101a2a;
+  padding-left: 6%;
+  padding-right: 6%;
+  border-top: 1px solid rgba(214,173,88,.18);
+  border-bottom: 1px solid rgba(214,173,88,.18);
+}
+.supporters-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.supporter-card {
+  background: #0b1320;
+  border: 1px dashed rgba(214,173,88,.35);
+  border-radius: 12px;
+  padding: 30px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 155px;
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.supporter-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+  border-style: solid;
+  box-shadow: 0 12px 30px rgba(0,0,0,.35);
+}
+.supporter-card img {
+  max-height: 60px;
+  max-width: 150px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+.supporter-icon {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+.supporter-card strong {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px;
+  color: var(--white);
+  letter-spacing: .5px;
+}
+.supporter-card span {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 4px;
+}
+.supporters-cta {
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 28px 32px;
+  border: 1px solid rgba(214,173,88,.3);
+  border-radius: 12px;
+  background: linear-gradient(120deg, rgba(20,43,73,.75), rgba(8,13,23,.85));
+}
+.supporters-cta h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 32px;
+  line-height: 1;
+}
+.supporters-cta h3 span { color: var(--gold); }
+.supporters-cta p {
+  color: var(--muted);
+  font-size: 12.5px;
+  margin-top: 6px;
 }
 
 /* CONTACT */
@@ -894,9 +960,7 @@ footer small {
 }
 
 /* BARRA INFERIOR ESTILO APP (MOBILE) */
-.app-bottom-nav {
-  display: none;
-}
+.app-bottom-nav { display: none; }
 
 /* BANNER INTELIGENTE DE INSTALAÇÃO DO APP */
 .install-banner {
@@ -919,9 +983,7 @@ footer small {
   justify-content: space-between;
   gap: 12px;
 }
-.install-banner.show {
-  display: flex;
-}
+.install-banner.show { display: flex; }
 .install-banner-info {
   display: flex;
   align-items: center;
@@ -971,7 +1033,7 @@ footer small {
   padding: 4px;
 }
 
-/* ASSISTENTE IGNIS FLUTUANTE (SEM CÍRCULO, COM BRILHO NO CONTORNO) */
+/* ASSISTENTE IGNIS FLUTUANTE */
 .fenix-fab {
   position: fixed;
   right: max(18px, env(safe-area-inset-right));
@@ -1203,6 +1265,9 @@ footer small {
 .reveal.visible { opacity: 1; transform: translateY(0); }
 
 /* MOBILE */
+@media (max-width: 900px) {
+  .supporters-grid { grid-template-columns: repeat(2, 1fr); }
+}
 @media (max-width: 800px) {
   body {
     padding-bottom: calc(68px + env(safe-area-inset-bottom));
@@ -1239,7 +1304,7 @@ footer small {
   .hero-copy { max-width: 360px; }
   .hero-bottom { font-size: 8px; }
   .section { padding: 75px 0; }
-  .intro, .teams, .structure, .gallery, .contact { padding-left: 6%; padding-right: 6%; }
+  .intro, .teams, .structure, .gallery, .supporters, .contact { padding-left: 6%; padding-right: 6%; }
   .intro-grid, .feature-grid, .history-card, .structure-grid, .contact-grid {
     grid-template-columns: 1fr;
     gap: 35px;
@@ -1252,9 +1317,10 @@ footer small {
   .team-grid { grid-template-columns: 1fr; }
   .team-image { height: 320px; }
   .structure-photo { height: 320px; }
-  .staff-strip { flex-direction: column; }
   .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .gallery-tile { height: auto; aspect-ratio: 1 / 1; }
+  .supporters-grid { grid-template-columns: 1fr; }
+  .supporters-cta { flex-direction: column; align-items: flex-start; padding: 24px; }
   .contact-panel { padding: 24px; }
   footer { flex-direction: column; align-items: flex-start; }
 
@@ -1318,17 +1384,14 @@ footer small {
     border-radius: 10px;
     transition: color .2s ease, background .2s ease;
   }
-  .app-bottom-nav a .nav-ico {
-    font-size: 18px;
-    line-height: 1;
-  }
+  .app-bottom-nav a .nav-ico { font-size: 18px; line-height: 1; }
   .app-bottom-nav a.active,
   .app-bottom-nav a:active {
     color: var(--gold-light);
     background: rgba(214, 173, 88, 0.12);
   }
 
-  .team-card:hover { transform: none; box-shadow: none; }
+  .team-card:hover, .supporter-card:hover { transform: none; box-shadow: none; }
   .team-card:hover .team-image,
   .gallery-tile:hover,
   .feature-photo:hover,
@@ -1362,7 +1425,7 @@ footer small {
 }
 
 @media (hover: none) {
-  .team-card:hover { transform: none; box-shadow: none; }
+  .team-card:hover, .supporter-card:hover { transform: none; box-shadow: none; }
   .team-card:hover .team-image,
   .gallery-tile:hover,
   .feature-photo:hover,
@@ -1387,10 +1450,10 @@ footer small {
     <a href="historia.html">História</a>
     <a href="/digital/">Fênix Digital ↗</a>
     <a href="glossario.html">Glossário</a>
-    <a href="card.html">Card do Atleta</a>
+    <a href="card.html">Card</a>
     <a href="loja.html">Loja <small style="color:var(--gold);">(Em breve)</small></a>
+    <a href="#apoiadores">Apoiadores</a>
     <a href="#equipes">Equipes</a>
-    <a href="#estrutura">Estrutura</a>
     <a href="#contato" class="nav-cta">Fale conosco</a>
   </nav>
 </header>
@@ -1587,9 +1650,52 @@ footer small {
   </div>
 </section>
 
+<!-- APOIADORES E PARCEIROS -->
+<section class="supporters section" id="apoiadores">
+  <div class="container">
+    <div class="section-kicker">08 — APOIADORES & PARCEIROS</div>
+    <div class="section-heading">
+      <h2>QUEM FORTALECE<br>O NOSSO <span>PROJETO.</span></h2>
+      <p>Empresas, marcas e pessoas que acreditam no poder transformador do esporte em Lauro de Freitas.</p>
+    </div>
+
+    <div class="supporters-grid">
+      <div class="supporter-card">
+        <div class="supporter-icon">🤝</div>
+        <strong>Espaço Aberto</strong>
+        <span>Seja um apoiador</span>
+        <!-- Quando tiver a logo, substitua o bloco acima por: <img src="assets/apoiador1.png" alt="Nome"><strong>Nome</strong> -->
+      </div>
+      <div class="supporter-card">
+        <div class="supporter-icon">🏆</div>
+        <strong>Espaço Aberto</strong>
+        <span>Patrocínio Master</span>
+      </div>
+      <div class="supporter-card">
+        <div class="supporter-icon">🔥</div>
+        <strong>Espaço Aberto</strong>
+        <span>Parceiro Oficial</span>
+      </div>
+      <div class="supporter-card">
+        <div class="supporter-icon">🏐</div>
+        <strong>Espaço Aberto</strong>
+        <span>Apoio ao Esporte</span>
+      </div>
+    </div>
+
+    <div class="supporters-cta">
+      <div>
+        <h3>Quer colocar sua marca <span>com o Fênix?</span></h3>
+        <p>Sua marca nos uniformes, redes sociais, eventos e no nosso site oficial.</p>
+      </div>
+      <a class="button button-gold" href="https://wa.me/5571999776533?text=Oi!%20Quero%20saber%20como%20apoiar%20ou%20patrocinar%20o%20V%C3%B4lei%20F%C3%AAnix!" target="_blank" rel="noopener">Quero apoiar ↗</a>
+    </div>
+  </div>
+</section>
+
 <section class="contact section dark-section" id="contato">
   <div class="container">
-    <div class="section-kicker">08 — VEM COM A GENTE</div>
+    <div class="section-kicker">09 — VEM COM A GENTE</div>
     <div class="contact-grid">
       <div>
         <h2>SUA PRÓXIMA<br>HISTÓRIA COMEÇA<br><span>AQUI.</span></h2>
@@ -1643,7 +1749,7 @@ footer small {
   <div class="fc-chips" id="fcChips">
     <button class="fc-chip" type="button" data-q="horarios">Horários e locais</button>
     <button class="fc-chip" type="button" data-q="aula experimental">Aula experimental</button>
-    <button class="fc-chip" type="button" data-q="card">Card do Atleta</button>
+    <button class="fc-chip" type="button" data-q="apoiadores">Quero apoiar</button>
     <button class="fc-chip" type="button" data-q="loja">Loja Oficial</button>
   </div>
 
@@ -1710,7 +1816,7 @@ document.querySelectorAll('.main-nav a').forEach(function(link) {
   });
 });
 
-/* CURIOSIDADES DIÁRIAS DO VOLEIBOL — MUDA AUTOMATICAMENTE TODO DIA */
+/* CURIOSIDADES DIÁRIAS DO VOLEIBOL */
 const curiosidadesVolei = [
   "O voleibol nasceu em 1895 com o nome de Mintonette, criado por William G. Morgan nos Estados Unidos.",
   "A primeira bola oficial de vôlei foi feita pela Spalding em 1896, especialmente porque a bola de basquete era pesada demais.",
@@ -1763,7 +1869,8 @@ const revealElements = document.querySelectorAll(
   '.history-card, ' +
   '.digital-copy, .digital-side, ' +
   '.team-card, .statement p, .structure-grid, ' +
-  '.staff-strip, .gallery-heading, .gallery-tile, ' +
+  '.gallery-heading, .gallery-tile, ' +
+  '.supporter-card, .supporters-cta, ' +
   '.contact-grid'
 );
 
@@ -1771,6 +1878,7 @@ revealElements.forEach(function(element, index) {
   element.classList.add('reveal');
   if (element.classList.contains('team-card') ||
       element.classList.contains('gallery-tile') ||
+      element.classList.contains('supporter-card') ||
       element.tagName === 'ARTICLE') {
     element.style.transitionDelay = (index % 3) * 100 + 'ms';
   }
@@ -1794,7 +1902,7 @@ if ('IntersectionObserver' in window) {
   revealElements.forEach(function(element) { element.classList.add('visible'); });
 }
 
-/* BOTÃO INTELIGENTE DE INSTALAR APP (PWA) — SEMPRE VISÍVEL NO CELULAR */
+/* BOTÃO INTELIGENTE DE INSTALAR APP (PWA) */
 (function() {
   const banner = document.getElementById('installBanner');
   const btn = document.getElementById('installBtn');
@@ -1876,6 +1984,9 @@ if ('IntersectionObserver' in window) {
       <b>Ginásio Municipal:</b><br>
       • Segunda: 18h30 (Masculino)`;
     }
+    if (/(apoiador|patrocin|parceir|marca|apoiar|ajudar)/.test(t)) {
+      return `Que demais! Para apoiar ou patrocinar o Vôlei Fênix e divulgar sua marca nos nossos uniformes, redes e site, chama a gente direto no <a href="${WPP_URL}?text=Oi!%20Quero%20saber%20como%20apoiar%20ou%20patrocinar%20o%20V%C3%B4lei%20F%C3%AAnix!" target="_blank" rel="noopener">WhatsApp</a> 🤝🔥.`;
+    }
     if (/(loja|produto|camisa|uniforme|short|garrafa|comprar|venda)/.test(t)) {
       return `A nossa <a href="loja.html">Loja Oficial Fênix</a> está quase saindo do forno! Por lá você já pode ver uma prévia dos uniformes e acessórios e entrar na lista de espera pelo WhatsApp 🔥.`;
     }
@@ -1895,7 +2006,7 @@ if ('IntersectionObserver' in window) {
       return `Entre na área de <b>Desafios</b> e faça login para salvar seus pontos no <b>Ranking Global</b>! Completando os 4 jogos diários por 4 dias seguidos você ganha <b>+20 pontos de bônus</b> 🔥.`;
     }
     if (/(oi|ola|salve|bom dia|boa tarde|boa noite)/.test(t)) {
-      return `Salve! Tudo certo por aí? Me pergunta sobre <b>horários</b>, <b>aula experimental</b>, <b>loja</b>, <b>card</b> ou <b>WhatsApp</b> que eu te respondo na hora!`;
+      return `Salve! Tudo certo por aí? Me pergunta sobre <b>horários</b>, <b>aula experimental</b>, <b>apoiadores</b>, <b>loja</b> ou <b>WhatsApp</b> que eu te respondo na hora!`;
     }
     return `Boa pergunta! Ainda estou aprendendo sobre esse assunto. Se precisar de ajuda direta, chama a gente no <a href="${WPP_URL}" target="_blank" rel="noopener">WhatsApp</a> que o time te responde rapidinho!`;
   }
