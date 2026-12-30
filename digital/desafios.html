@@ -554,20 +554,27 @@ function formatTime(s) {
   return `${m}:${sec}`;
 }
 
-function startWordSearch() {
-  wsStageIdx = 0;
-  wsTotalFound = 0;
-  wsTimeLeft = 180;
-  openPanel('DESAFIO DE TEMPO', 'Caça-Palavras Fênix');
-  wsTimerId = setInterval(() => {
-    wsTimeLeft--;
-    const tEl = $('#wsTimer');
-    if (tEl) tEl.textContent = formatTime(Math.max(0, wsTimeLeft));
-    if (wsTimeLeft <= 0) {
-      finish(wsTotalFound, 20, 'caca_palavras');
-    }
-  }, 1000);
-  loadWsStage();
+function chooseAnswer(n) {
+  if (answered) return;
+  answered = true;
+  const d = current[index];
+  document.querySelectorAll('.answer').forEach((b, i) => {
+    b.disabled = true;
+    if (i === d.c) b.classList.add('correct');
+    else if (i === n) b.classList.add('wrong');
+  });
+  const fb = $('#feedback');
+  fb.classList.remove('anim-ok', 'anim-err');
+  void fb.offsetWidth; // reinicia animação
+  if (n === d.c) {
+    score++;
+    fb.textContent = '✓ Correto! ' + d.e;
+    fb.classList.add('anim-ok');
+  } else {
+    fb.textContent = '✕ Quase! ' + d.e;
+    fb.classList.add('anim-err');
+  }
+  $('#nextBtn').classList.remove('hide');
 }
 
 function loadWsStage() {
