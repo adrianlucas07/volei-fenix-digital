@@ -48,7 +48,7 @@ button{cursor:pointer}
 .game p{color:var(--muted);font-size:12px;line-height:1.65;min-height:40px}
 .meta{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}
 .tag{font-size:10px;color:var(--gold2);border:1px solid var(--line);padding:5px 8px;border-radius:20px}
-.btn{border:0;border-radius:10px;padding:11px 16px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17130b;font-weight:800;font-size:12px}
+.btn{display:inline-block;border:0;border-radius:10px;padding:11px 16px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17130b;font-weight:800;font-size:12px;text-decoration:none}
 .btn.secondary{background:#ffffff0b;border:1px solid var(--line);color:var(--gold2)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .panel{display:none;margin:22px 0 40px;padding:24px;background:#101a2a;border:1px solid var(--line);border-radius:18px}
@@ -146,11 +146,11 @@ button{cursor:pointer}
 <div class="wrap">
   <header class="top">
     <a class="brand" href="#inicio">
-      <img class="brand-logo" src="../assets/logo.jpg.png" alt="Logo Vôlei Fênix">
+      <img class="brand-logo" src="/assets/logo.jpg.png" alt="Logo Vôlei Fênix">
       <span><strong>VÔLEI FÊNIX</strong><small>Digital • aprender e jogar</small></span>
     </a>
     <div class="top-actions">
-      <a class="back" href="../index.html">← Site principal</a>
+      <a class="back" href="/index.html">← Site principal</a>
     </div>
   </header>
 
@@ -158,7 +158,7 @@ button{cursor:pointer}
     <section class="hero">
       <div class="eyebrow">Conhecimento também ganha jogo</div>
       <h1>DESAFIOS <span>FÊNIX</span></h1>
-      <p>Aprenda sobre o vôlei colocando seus conhecimentos à prova. Complete os quatro jogos por 4 dias seguidos para ganhar <b>+20 pontos de bônus</b> e subir no ranking global.</p>
+      <p>Aprenda sobre o vôlei colocando seus conhecimentos à prova. Complete os quatro jogos diários por 4 dias seguidos para ganhar <b>+20 pontos de bônus</b> e subir no ranking global — ou divirta-se no novo <b>Flappy Fênix</b>!</p>
       <div class="stats">
         <div class="stat"><b id="totalPoints">0</b> pontos globais</div>
         <div class="stat"><b id="streakDays">0</b> dias de sequência</div>
@@ -177,7 +177,7 @@ button{cursor:pointer}
     <div class="section-head">
       <div>
         <h2>Escolha seu desafio</h2>
-        <p>Quatro jogos oficiais • limite de 10 perguntas/dia por jogo • cada acerto vale 1 ponto.</p>
+        <p>Quatro jogos oficiais do ranking (limite de 10 perguntas/dia) + Flappy Fênix livre.</p>
       </div>
     </div>
 
@@ -212,6 +212,14 @@ button{cursor:pointer}
         <p>Encontre 20 palavras do voleibol em 4 etapas crescentes antes que os 3 minutos acabem.</p>
         <div class="meta"><span class="tag">4 etapas</span><span class="tag">3 minutos</span><span class="tag">Máx. 20 pts</span></div>
         <button class="btn" onclick="startWordSearch()">Jogar agora →</button>
+      </article>
+
+      <article class="game">
+        <div class="ico">🔥</div>
+        <h3>Flappy Fênix</h3>
+        <p>Desvie das redes de vôlei voando com a Fênix dourada e bata seu recorde pessoal!</p>
+        <div class="meta"><span class="tag">Arcade</span><span class="tag">Jogo livre</span><span class="tag">Novo</span></div>
+        <a class="btn" href="/flappyfenix.html">Jogar agora →</a>
       </article>
     </section>
 
