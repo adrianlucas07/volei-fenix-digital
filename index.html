@@ -69,7 +69,7 @@ button { font: inherit; }
 }
 .brand-name b { color: var(--gold); }
 
-.main-nav { display: flex; align-items: center; gap: 26px; }
+.main-nav { display: flex; align-items: center; gap: 22px; }
 .main-nav a {
   font-size: 11px;
   font-weight: 800;
@@ -1386,6 +1386,8 @@ footer small {
     <a href="#formacao">Formação</a>
     <a href="historia.html">História</a>
     <a href="/digital/">Fênix Digital ↗</a>
+    <a href="glossario.html">Glossário</a>
+    <a href="card.html">Card do Atleta</a>
     <a href="#equipes">Equipes</a>
     <a href="#estrutura">Estrutura</a>
     <a href="#contato" class="nav-cta">Fale conosco</a>
@@ -1503,6 +1505,8 @@ footer small {
       <div class="digital-actions">
         <a class="button button-gold" href="/digital/">ACESSAR O FÊNIX DIGITAL ↗</a>
         <a class="digital-secondary" href="/digital/desafios.html">Explorar os desafios interativos ↗</a>
+        <a class="digital-secondary" href="card.html">Criar Card do Atleta ↗</a>
+        <a class="digital-secondary" href="glossario.html">Abrir Glossário do Vôlei ↗</a>
       </div>
     </div>
     <aside class="digital-side reveal" aria-label="Sobre a plataforma Fênix Digital">
@@ -1637,8 +1641,8 @@ footer small {
   <div class="fc-chips" id="fcChips">
     <button class="fc-chip" type="button" data-q="horarios">Horários e locais</button>
     <button class="fc-chip" type="button" data-q="aula experimental">Aula experimental</button>
-    <button class="fc-chip" type="button" data-q="regras">Regras e rodízio</button>
-    <button class="fc-chip" type="button" data-q="contato">WhatsApp</button>
+    <button class="fc-chip" type="button" data-q="card">Card do Atleta</button>
+    <button class="fc-chip" type="button" data-q="glossario">Glossário</button>
   </div>
 
   <form class="fc-foot" id="fcForm">
@@ -1870,6 +1874,9 @@ if ('IntersectionObserver' in window) {
       <b>Ginásio Municipal:</b><br>
       • Segunda: 18h30 (Masculino)`;
     }
+    if (/(card|carteirinha|story|stories|foto|glossario|dicionario|termo|giria)/.test(t)) {
+      return `Você pode criar sua carteirinha personalizada no <a href="card.html">Card do Atleta</a> (com 4 modelos e cores!) ou tirar dúvidas de termos da quadra no <a href="glossario.html">Glossário do Vôlei</a> 🔥.`;
+    }
     if (/(experimental|inscrever|matricula|participar|comecar|valor|preco|mensalidade)/.test(t)) {
       return `Você pode agendar sua <b>aula experimental</b> ou consultar valores direto com a nossa coordenação pelo WhatsApp:<br>👉 <a href="${WPP_URL}" target="_blank" rel="noopener">Chamar no WhatsApp</a>`;
     }
@@ -1883,7 +1890,7 @@ if ('IntersectionObserver' in window) {
       return `Entre na área de <b>Desafios</b> e faça login para salvar seus pontos no <b>Ranking Global</b>! Completando os 4 jogos diários por 4 dias seguidos você ganha <b>+20 pontos de bônus</b> 🔥.`;
     }
     if (/(oi|ola|salve|bom dia|boa tarde|boa noite)/.test(t)) {
-      return `Salve! Tudo certo por aí? Me pergunta sobre <b>horários</b>, <b>aula experimental</b>, <b>regras</b> ou <b>WhatsApp</b> que eu te respondo na hora!`;
+      return `Salve! Tudo certo por aí? Me pergunta sobre <b>horários</b>, <b>aula experimental</b>, <b>card</b>, <b>glossário</b> ou <b>WhatsApp</b> que eu te respondo na hora!`;
     }
     return `Boa pergunta! Ainda estou aprendendo sobre esse assunto. Se precisar de ajuda direta, chama a gente no <a href="${WPP_URL}" target="_blank" rel="noopener">WhatsApp</a> que o time te responde rapidinho!`;
   }
