@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Beach Volley da Fênix</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    body {
+      font-family: 'Fredoka', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #0ea5e9 0%, #38bdf8 55%, #f59e0b 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow: hidden;
+    }
+    .game-card {
+      width: 100%;
+      max-width: 780px;
+      background: #0f172a;
+      border: 4px solid #fbbf24;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #38bdf8;
+      touch-action: none;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .ctrl-btn {
+      box-shadow: 0 5px 0 rgba(15, 23, 42, 0.6);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .ctrl-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.6);
+    }
+  </style>
+</head>
+<body>
+  <div class="game-card">
+    <!-- Placar Superior -->
+    <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-700/80 text-white">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">🔥</span>
+        <div>
+          <p class="text-[10px] uppercase tracking-wider text-amber-300 font-bold leading-none">Você</p>
+          <p id="score-player" class="text-2xl font-bold text-amber-400 leading-none">0</p>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <h1 class="text-base sm:text-lg font-bold tracking-wide text-white leading-none">Beach Volley da Fênix</h1>
+        <p class="text-[11px] text-sky-300 mt-0.5">Quem fizer <span class="font-bold text-amber-300">7 pontos</span> vence!</p>
+      </div>
+
+      <div class="flex items-center gap-2 text-right">
+        <div>
+          <p class="text-[10px] uppercase tracking-wider text-sky-300 font-bold leading-none">Rival</p>
+          <p id="score-ai" class="text-2xl font-bold text-sky-400 leading-none">0</p>
+        </div>
+        <span class="text-xl">❄️</span>
+      </div>
+    </div>
+
+    <!-- Canvas do Jogo -->
+    <div class="canvas-wrap" id="canvas-wrap">
+      <canvas id="gameCanvas"></canvas>
+
+      <!-- Overlay de Início / Fim -->
+      <div id="overlay" class="absolute inset-0 bg-slate-950/55 backdrop-blur-[2px] flex flex-col items-center justify-center p-4 text-center">
+        <div id="overlay-badge" class="text-5xl mb-2">🔥🏐</div>
+        <h2 id="overlay-title" class="text-3xl sm:text-4xl font-bold text-amber-300 drop-shadow-md">Beach Volley da Fênix</h2>
+        <p id="overlay-sub" class="text-sm sm:text-base text-white/95 mt-1 max-w-md">
+          Use as setas <strong>← →</strong> e <strong>↑</strong> (ou os botões abaixo) para mover e pular com a Fênix!
+        </p>
+        <button id="btn-start" class="ctrl-btn mt-5 px-8 py-3 rounded-2xl bg-gradient-to-b from-amber-300 to-orange-500 text-slate-950 font-bold text-lg border-2 border-amber-100 cursor-pointer">
+          Jogar Agora!
+        </button>
+      </div>
+    </div>
+
+    <!-- Controles Touch / Clique fora do Canvas -->
+    <div class="flex items-center justify-between gap-2 px-3 py-3 bg-slate-900 border-t border-slate-700/80">
+      <div class="flex gap-2">
+        <button id="btn-left" class="ctrl-btn w-14 h-12 rounded-2xl bg-slate-700 hover:bg-slate-600 text-white text-xl font-bold border border-slate-500">←</button>
+        <button id="btn-right" class="ctrl-btn w-14 h-12 rounded-2xl bg-slate-700 hover:bg-slate-600 text-white text-xl font-bold border border-slate-500">→</button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-sound" class="ctrl-btn px-3 h-12 rounded-2xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-sm font-bold border border-slate-600">🔊</button>
+        <button id="btn-jump" class="ctrl-btn px-6 h-12 rounded-2xl bg-gradient-to-b from-orange-400 to-red-500 text-white text-base font-bold border border-amber-200">
+          PULAR ↑
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // CONFIGURAÇÃO DO CANVAS, ESTADO E REFERÊNCIAS DO DOM
+    // =========================================================
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const wrap = document.getElementById('canvas-wrap');
+    const overlay = document.getElementById('overlay');
+    const overlayBadge = document.getElementById('overlay-badge');
+    const overlayTitle = document.getElementById('overlay-title');
+    const overlaySub = document.getElementById('overlay-sub');
+    const btnStart = document.getElementById('btn-start');
+    const scorePlayerEl = document.getElementById('score-player');
+    const scoreAiEl = document.getElementById('score-ai');
+
+    const W = 800;
+    const H = 450;
+    const GROUND_Y = 398;
+    const NET_X = W / 2;
+    const NET_W = 14;
+    const NET_TOP_Y = 232;
+    const WIN_SCORE = 7;
+
+    let soundOn = true;
+    let gameRunning = false;
+    let lastTime = 0;
+    let waveTime = 0;
+    let scorePlayer = 0;
+    let scoreAi = 0;
+    let pointBanner = '';
+    let pointBannerTimer = 0;
+    let pauseTimer = 0;
+    let servingSide = 'player';
+    let particles = [];
+
+    const keys = { left: false, right: false, jump: false };
+
+    const player = {
+      x: 190, y: GROUND_Y, vx: 0, vy: 0,
+      onGround: true, facing: 1, wingAnim: 0, hitFlash: 0
+    };
+    const ai = {
+      x: 610, y: GROUND_Y, vx: 0, vy: 0,
+      onGround: true, facing: -1, wingAnim: 0, hitFlash: 0
+    };
+    const ball = {
+      x: 190, y: 170, vx: 0, vy: 0, r: 21, angle: 0
+    };
+
+    function resizeCanvas() {
+      const rect = wrap.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    function playSound(type) {
+      if (!soundOn || typeof Tone === 'undefined') return;
+      try {
+        if (Tone.context.state !== 'running') Tone.start();
+        const synth = new Tone.Synth().toDestination();
+        if (type === 'hit') synth.triggerAttackRelease('E4', '0.07');
+        else if (type === 'jump') synth.triggerAttackRelease('C4', '0.05');
+        else if (type === 'point') synth.triggerAttackRelease('G5', '0.16');
+        else if (type === 'win') {
+          synth.triggerAttackRelease('C5', '0.1');
+          setTimeout(() => synth.triggerAttackRelease('E5', '0.1'), 110);
+          setTimeout(() => synth.triggerAttackRelease('G5', '0.2'), 220);
+        }
+      } catch (_) {}
+    }
+
+    function spawnParticles(x, y, color, count = 10) {
+      for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 60 + Math.random() * 140;
+        particles.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 40,
+          r: 2.5 + Math.random() * 3.5,
+          life: 0.35 + Math.random() * 0.25,
+          maxLife: 0.6,
+          color
+        });
+      }
+    }
+
+    function resetPositions(server) {
+      player.x = 190; player.y = GROUND_Y; player.vx = 0; player.vy = 0; player.onGround = true;
+      ai.x = 610; ai.y = GROUND_Y; ai.vx = 0; ai.vy = 0; ai.onGround = true;
+      ball.x = server === 'player' ? 190 : 610;
+      ball.y = 160;
+      ball.vx = 0;
+      ball.vy = -40;
+      pauseTimer = 0.65;
+    }
+
+    function startMatch() {
+      scorePlayer = 0;
+      scoreAi = 0;
+      scorePlayerEl.textContent = '0';
+      scoreAiEl.textContent = '0';
+      servingSide = 'player';
+      pointBanner = '';
+      pointBannerTimer = 0;
+      particles = [];
+      resetPositions('player');
+      gameRunning = true;
+      overlay.classList.add('hidden');
+      playSound('jump');
+    }
+
+    function endMatch(playerWon) {
+      gameRunning = false;
+      overlayBadge.textContent = playerWon ? '🏆🔥' : '❄️🥈';
+      overlayTitle.textContent = playerWon ? 'Vitória da Fênix!' : 'O Rival Venceu!';
+      overlaySub.textContent = playerWon
+        ? `Você venceu por ${scorePlayer} × ${scoreAi}! Quer jogar outra?`
+        : `Placar final: ${scorePlayer} × ${scoreAi}. Tente a revanche!`;
+      btnStart.textContent = 'Jogar Novamente';
+      overlay.classList.remove('hidden');
+      playSound('win');
+    }
+
+    function handleBallCharCollision(ch, isPlayer) {
+      const cx = ch.x;
+      const cy = ch.y - 54;
+      const dx = ball.x - cx;
+      const dy = ball.y - cy;
+      const minDist = ball.r + 34;
+      const dist = Math.hypot(dx, dy);
+
+      if (dist < minDist && dist > 0.001) {
+        const nx = dx / dist;
+        const ny = dy / dist;
+        ball.x = cx + nx * minDist;
+        ball.y = cy + ny * minDist;
+
+        const power = ch.onGround ? 430 : 515;
+        let vx = nx * power + ch.vx * 0.4;
+        if (isPlayer && vx < 120) vx = 210 + Math.random() * 60;
+        if (!isPlayer && vx > -120) vx = -210 - Math.random() * 60;
+
+        ball.vx = Math.max(-540, Math.min(540, vx));
+        ball.vy = Math.min(-320, ny * power - 140);
+        ch.hitFlash = 0.14;
+        playSound('hit');
+        spawnParticles(ball.x, ball.y, '#fde047', 10);
+      }
+    }
+
+    function update(dt) {
+      waveTime += dt;
+
+      if (pointBannerTimer > 0) pointBannerTimer -= dt;
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vy += 320 * dt;
+        p.life -= dt;
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+
+      player.wingAnim += dt * (player.onGround ? 5 : 15);
+      ai.wingAnim += dt * (ai.onGround ? 5 : 15);
+      if (player.hitFlash > 0) player.hitFlash -= dt;
+      if (ai.hitFlash > 0) ai.hitFlash -= dt;
+
+      if (!gameRunning) return;
+
+      // Movimento do Jogador
+      const moveSpeed = 340;
+      if (keys.left) player.vx = -moveSpeed;
+      else if (keys.right) player.vx = moveSpeed;
+      else player.vx *= 0.8;
+
+      if (keys.jump && player.onGround) {
+        player.vy = -590;
+        player.onGround = false;
+        playSound('jump');
+      }
+
+      player.x += player.vx * dt;
+      player.vy += 1450 * dt;
+      player.y += player.vy * dt;
+      if (player.y >= GROUND_Y) {
+        player.y = GROUND_Y;
+        player.vy = 0;
+        player.onGround = true;
+      }
+      player.x = Math.max(46, Math.min(NET_X - 48, player.x));
+
+      // IA da Fênix Masculina (Adversário)
+      const targetX = ball.x > NET_X - 10 ? ball.x + 18 : 610;
+      const diff = targetX - ai.x;
+      ai.vx = Math.abs(diff) > 10 ? Math.sign(diff) * Math.min(285, Math.abs(diff) * 6.5) : 0;
+
+      if (ball.x > NET_X + 10 && Math.abs(ball.x - ai.x) < 72 && ball.y > 165 && ball.y < 305 && ai.onGround) {
+        ai.vy = -560;
+        ai.onGround = false;
+      }
+
+      ai.x += ai.vx * dt;
+      ai.vy += 1450 * dt;
+      ai.y += ai.vy * dt;
+      if (ai.y >= GROUND_Y) {
+        ai.y = GROUND_Y;
+        ai.vy = 0;
+        ai.onGround = true;
+      }
+      ai.x = Math.max(NET_X + 48, Math.min(W - 46, ai.x));
+
+      if (pauseTimer > 0) {
+        pauseTimer -= dt;
+        return;
+      }
+
+      // Física da Bola
+      ball.vy += 760 * dt;
+      ball.x += ball.vx * dt;
+      ball.y += ball.vy * dt;
+      ball.angle += ball.vx * dt * 0.012;
+
+      if (ball.x - ball.r < 0) {
+        ball.x = ball.r;
+        ball.vx = Math.abs(ball.vx) * 0.85;
+      } else if (ball.x + ball.r > W) {
+        ball.x = W - ball.r;
+        ball.vx = -Math.abs(ball.vx) * 0.85;
+      }
+
+      if (ball.y - ball.r < 0) {
+        ball.y = ball.r;
+        ball.vy = Math.abs(ball.vy) * 0.7;
+      }
+
+      // Colisão com a rede central
+      const netLeft = NET_X - NET_W / 2;
+      const netRight = NET_X + NET_W / 2;
+      if (ball.y + ball.r > NET_TOP_Y && ball.x + ball.r > netLeft && ball.x - ball.r < netRight) {
+        if (ball.y < NET_TOP_Y + 18 && ball.vy > 0) {
+          ball.y = NET_TOP_Y - ball.r;
+          ball.vy = -Math.abs(ball.vy) * 0.78;
+        } else if (ball.x < NET_X) {
+          ball.x = netLeft - ball.r;
+          ball.vx = -Math.abs(ball.vx) * 0.82;
+        } else {
+          ball.x = netRight + ball.r;
+          ball.vx = Math.abs(ball.vx) * 0.82;
+        }
+        spawnParticles(ball.x, ball.y, '#ffffff', 6);
+      }
+
+      handleBallCharCollision(player, true);
+      handleBallCharCollision(ai, false);
+
+      // Pontuação ao tocar a areia
+      if (ball.y + ball.r >= GROUND_Y) {
+        spawnParticles(ball.x, GROUND_Y, '#f59e0b', 14);
+        playSound('point');
+        if (ball.x > NET_X) {
+          scorePlayer++;
+          scorePlayerEl.textContent = String(scorePlayer);
+          pointBanner = 'PONTO DA FÊNIX! 🔥';
+          servingSide = 'player';
+        } else {
+          scoreAi++;
+          scoreAiEl.textContent = String(scoreAi);
+          pointBanner = 'PONTO DO RIVAL! ❄️';
+          servingSide = 'ai';
+        }
+        pointBannerTimer = 1.25;
+
+        if (scorePlayer >= WIN_SCORE || scoreAi >= WIN_SCORE) {
+          endMatch(scorePlayer >= WIN_SCORE);
+        } else {
+          resetPositions(servingSide);
+        }
+      }
+    }
+
+    function drawBall() {
+      // Sombra da bola na areia
+      const hRatio = Math.max(0.25, 1 - (GROUND_Y - ball.y) / 380);
+      ctx.fillStyle = `rgba(74, 34, 8, ${0.4 * hRatio})`;
+      ctx.beginPath();
+      ctx.ellipse(ball.x + 8, GROUND_Y + 4, 24 * hRatio, 6.5 * hRatio, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      ctx.translate(ball.x, ball.y);
+      ctx.rotate(ball.angle);
+
+      const bg = ctx.createRadialGradient(-7, -7, 3, 0, 0, ball.r);
+      bg.addColorStop(0, '#fef08a');
+      bg.addColorStop(0.55, '#facc15');
+      bg.addColorStop(1, '#ca8a04');
+      ctx.fillStyle = bg;
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(0, 0, ball.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.strokeStyle = '#1d4ed8';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(0, 0, ball.r - 3, -0.5, 1.5);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(0, 0, ball.r - 4, 2.1, 3.8);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    // =========================================================
+    // DESENHO DA PRAIA, REDE, BOLA E MASCOTES FÊNIX (VERSÃO REALISTA + SOMBRAS)
+    // =========================================================
+    function drawPalmTree(tx, ty, lean, scale) {
+      const sway = Math.sin(waveTime * 1.4 + tx * 0.02) * 0.04;
+      ctx.save();
+      ctx.translate(tx, ty);
+      ctx.scale(scale, scale);
+
+      // Sombra projetada do coqueiro na areia
+      ctx.save();
+      ctx.fillStyle = 'rgba(92, 45, 12, 0.22)';
+      ctx.beginPath();
+      ctx.ellipse(lean * 28 + 18, 6, 48, 9, 0.06, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Tronco curvado com luz e sombra
+      const tipX = lean * 46;
+      const tipY = -138;
+      ctx.strokeStyle = '#451a03';
+      ctx.lineWidth = 20;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(lean * 12, -70, tipX, tipY);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#92400e';
+      ctx.lineWidth = 14;
+      ctx.beginPath();
+      ctx.moveTo(-2, 0);
+      ctx.quadraticCurveTo(lean * 12 - 2, -70, tipX - 1, tipY);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#d97706';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(-4, -2);
+      ctx.quadraticCurveTo(lean * 12 - 5, -70, tipX - 3, tipY);
+      ctx.stroke();
+
+      // Cocos sombreados
+      ctx.save();
+      ctx.translate(tipX, tipY);
+      ctx.rotate(sway);
+      const drawCoco = (cx, cy, r) => {
+        const cg = ctx.createRadialGradient(cx - 2, cy - 2, 1, cx, cy, r);
+        cg.addColorStop(0, '#92400e');
+        cg.addColorStop(1, '#291002');
+        ctx.fillStyle = cg;
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+      };
+      drawCoco(-6, 6, 6.8);
+      drawCoco(6, 7, 6.8);
+      drawCoco(0, 12, 6.2);
+
+      // Folhas em camadas com volume
+      const leafAngles = [-2.6, -2.05, -1.45, -0.85, -0.35, 0.25];
+      leafAngles.forEach((ang, i) => {
+        ctx.save();
+        ctx.rotate(ang);
+        const lg = ctx.createLinearGradient(0, -14, 68, 8);
+        lg.addColorStop(0, '#14532d');
+        lg.addColorStop(0.45, i % 2 === 0 ? '#15803d' : '#16a34a');
+        lg.addColorStop(1, '#4ade80');
+        ctx.fillStyle = lg;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(32, -17, 70, 7);
+        ctx.quadraticCurveTo(30, 5, 0, 0);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(20, 83, 45, 0.8)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(32, -6, 65, 6);
+        ctx.stroke();
+        ctx.restore();
+      });
+      ctx.restore();
+      ctx.restore();
+    }
+
+    function drawBackground() {
+      // Céu tropical realista com perspectiva atmosférica
+      const sky = ctx.createLinearGradient(0, 0, 0, 290);
+      sky.addColorStop(0, '#0c4a6e');
+      sky.addColorStop(0.32, '#0284c7');
+      sky.addColorStop(0.68, '#38bdf8');
+      sky.addColorStop(0.92, '#bae6fd');
+      sky.addColorStop(1, '#fef3c7');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, H);
+
+      // Sol com brilho atmosférico realista
+      ctx.save();
+      ctx.translate(120, 82);
+      ctx.save();
+      ctx.rotate(waveTime * 0.05);
+      ctx.fillStyle = 'rgba(254, 240, 138, 0.09)';
+      for (let i = 0; i < 12; i++) {
+        ctx.rotate((Math.PI * 2) / 12);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(-12, -140);
+        ctx.lineTo(12, -140);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+      const sunHalo = ctx.createRadialGradient(0, 0, 16, 0, 0, 105);
+      sunHalo.addColorStop(0, 'rgba(255, 251, 235, 1)');
+      sunHalo.addColorStop(0.32, 'rgba(254, 240, 138, 0.65)');
+      sunHalo.addColorStop(0.65, 'rgba(253, 224, 71, 0.16)');
+      sunHalo.addColorStop(1, 'rgba(253, 224, 71, 0)');
+      ctx.fillStyle = sunHalo;
+      ctx.beginPath(); ctx.arc(0, 0, 105, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fffbeb';
+      ctx.beginPath(); ctx.arc(0, 0, 30, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Nuvens em camadas com luz superior e sombra azulada
+      const drawCloud = (cx, cy, s) => {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(s, s);
+        ctx.fillStyle = 'rgba(148, 197, 232, 0.55)';
+        ctx.beginPath();
+        ctx.arc(0, 6, 22, 0, Math.PI * 2);
+        ctx.arc(26, 2, 26, 0, Math.PI * 2);
+        ctx.arc(52, 6, 20, 0, Math.PI * 2);
+        ctx.fill();
+        const cg = ctx.createLinearGradient(0, -28, 0, 12);
+        cg.addColorStop(0, 'rgba(255, 255, 255, 0.98)');
+        cg.addColorStop(1, 'rgba(224, 242, 254, 0.85)');
+        ctx.fillStyle = cg;
+        ctx.beginPath();
+        ctx.arc(0, 0, 20, 0, Math.PI * 2);
+        ctx.arc(25, -9, 26, 0, Math.PI * 2);
+        ctx.arc(50, 0, 19, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      };
+      drawCloud((260 + waveTime * 7) % (W + 160) - 80, 74, 0.92);
+      drawCloud((570 + waveTime * 5) % (W + 160) - 80, 110, 0.76);
+      drawCloud((60 + waveTime * 4) % (W + 160) - 80, 132, 0.58);
+
+      // Ilha tropical com névoa de profundidade
+      const islandGrad = ctx.createLinearGradient(0, 232, 0, 274);
+      islandGrad.addColorStop(0, '#0f766e');
+      islandGrad.addColorStop(1, '#115e59');
+      ctx.fillStyle = islandGrad;
+      ctx.beginPath();
+      ctx.moveTo(465, 274);
+      ctx.quadraticCurveTo(548, 228, 642, 274);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = 'rgba(20, 184, 166, 0.55)';
+      ctx.beginPath();
+      ctx.moveTo(568, 274);
+      ctx.quadraticCurveTo(648, 240, 725, 274);
+      ctx.closePath();
+      ctx.fill();
+
+      // Mar realista com degradê de profundidade
+      const sea = ctx.createLinearGradient(0, 270, 0, 345);
+      sea.addColorStop(0, '#0369a1');
+      sea.addColorStop(0.35, '#0284c7');
+      sea.addColorStop(0.75, '#0ea5e9');
+      sea.addColorStop(1, '#7dd3fc');
+      ctx.fillStyle = sea;
+      ctx.fillRect(0, 272, W, 72);
+
+      // Brilhos cintilantes do sol na água
+      ctx.fillStyle = 'rgba(255, 251, 235, 0.42)';
+      for (let i = 0; i < 8; i++) {
+        const ry = 278 + i * 7.5;
+        const rw = 52 - i * 4.5 + Math.sin(waveTime * 3 + i) * 7;
+        ctx.fillRect(120 - rw / 2 + Math.sin(waveTime * 2 + i) * 6, ry, Math.max(8, rw), 2.5);
+      }
+
+      // Espuma dupla das ondas
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      for (let x = 0; x <= W; x += 20) {
+        const wy = 327 + Math.sin(x * 0.035 + waveTime * 3.2) * 4.5;
+        if (x === 0) ctx.moveTo(x, wy);
+        else ctx.lineTo(x, wy);
+      }
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,0.88)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // Areia úmida na beira + dunas sombreadas
+      ctx.fillStyle = '#d97706';
+      ctx.fillRect(0, 330, W, 14);
+
+      const sand = ctx.createLinearGradient(0, 332, 0, H);
+      sand.addColorStop(0, '#f59e0b');
+      sand.addColorStop(0.28, '#fbbf24');
+      sand.addColorStop(0.7, '#fcd34d');
+      sand.addColorStop(1, '#d97706');
+      ctx.fillStyle = sand;
+      ctx.fillRect(0, 334, W, H - 334);
+
+      // Coqueiros animados no fundo
+      drawPalmTree(56, 355, 0.35, 0.85);
+      drawPalmTree(748, 360, -0.32, 0.92);
+
+      // Marcação da quadra de vôlei de praia
+      ctx.strokeStyle = 'rgba(255, 251, 235, 0.88)';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(46, GROUND_Y + 4);
+      ctx.lineTo(W - 46, GROUND_Y + 4);
+      ctx.stroke();
+
+      // Linha central sob a rede
+      ctx.strokeStyle = 'rgba(255, 251, 235, 0.65)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(NET_X - 4, 344);
+      ctx.lineTo(NET_X - 4, GROUND_Y + 12);
+      ctx.stroke();
+    }
+
+    function drawNet() {
+      const netLeft = NET_X - NET_W / 2;
+
+      // Sombra projetada da rede na areia
+      ctx.fillStyle = 'rgba(74, 34, 8, 0.25)';
+      ctx.beginPath();
+      ctx.ellipse(NET_X + 10, GROUND_Y + 6, 18, 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Poste acolchoado
+      const postGrad = ctx.createLinearGradient(netLeft, 0, netLeft + NET_W, 0);
+      postGrad.addColorStop(0, '#1e3a8a');
+      postGrad.addColorStop(0.5, '#3b82f6');
+      postGrad.addColorStop(1, '#0f172a');
+      ctx.fillStyle = postGrad;
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.roundRect(netLeft, NET_TOP_Y - 10, NET_W, GROUND_Y - NET_TOP_Y + 14, 5);
+      ctx.fill();
+      ctx.stroke();
+
+      // Malha horizontal e diagonal da rede
+      ctx.strokeStyle = 'rgba(241, 245, 249, 0.78)';
+      ctx.lineWidth = 1.4;
+      for (let y = NET_TOP_Y + 10; y < GROUND_Y - 22; y += 14) {
+        ctx.beginPath();
+        ctx.moveTo(netLeft + 2, y);
+        ctx.lineTo(netLeft + NET_W - 2, y);
+        ctx.stroke();
+      }
+
+      // Faixa superior branca com destaque
+      ctx.fillStyle = '#f8fafc';
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(netLeft - 2, NET_TOP_Y - 6, NET_W + 4, 14, 3);
+      ctx.fill();
+      ctx.stroke();
+
+      // Faixa inferior amarela
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(netLeft + 1, GROUND_Y - 26, NET_W - 2, 8);
+    }
+
+    // Desenho aprimorado da Mascote Fênix (versão realista com penas individuais e volume 3D)
+    function drawPhoenix(ch, isMale) {
+      const { x, y, wingAnim, hitFlash, facing } = ch;
+      const wingFlap = Math.sin(wingAnim) * 0.24;
+      const scaleX = facing;
+
+      const featherMain  = isMale ? '#ea580c' : '#ef4444';
+      const featherMid   = isMale ? '#f97316' : '#f43f5e';
+      const featherDark  = isMale ? '#7c2d12' : '#7f1d1d';
+      const featherTip   = isMale ? '#fde047' : '#fbbf24';
+      const featherGlow  = isMale ? '#fef08a' : '#fde68a';
+      const jerseyMain   = isMale ? '#0d9488' : '#2563eb';
+      const jerseyLight  = isMale ? '#5eead4' : '#60a5fa';
+      const jerseyDark   = isMale ? '#115e59' : '#1e3a8a';
+      const trimColor    = '#facc15';
+      const shoeColor    = isMale ? '#0f766e' : '#1d4ed8';
+      const shoeLight    = isMale ? '#14b8a6' : '#3b82f6';
+      const bodyW        = isMale ? 22 : 19;
+
+      // Helper para desenhar uma pena individual com degradê e nervura
+      const drawFeather = (fx, fy, len, wid, ang, c1, c2, c3) => {
+        ctx.save();
+        ctx.translate(fx, fy);
+        ctx.rotate(ang);
+        const fg = ctx.createLinearGradient(0, 0, -len, 0);
+        fg.addColorStop(0, c1);
+        fg.addColorStop(0.55, c2);
+        fg.addColorStop(1, c3);
+        ctx.fillStyle = fg;
+        ctx.strokeStyle = featherDark;
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(-len * 0.45, -wid, -len, 0);
+        ctx.quadraticCurveTo(-len * 0.45, wid, 0, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        // Nervura central iluminada
+        ctx.strokeStyle = 'rgba(255, 251, 235, 0.35)';
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.moveTo(-2, 0);
+        ctx.lineTo(-len * 0.85, 0);
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      // Sombra projetada realista na areia (acompanha altura do pulo + direção do sol)
+      const heightOff = Math.max(0, GROUND_Y - y);
+      const hRatio = Math.max(0.32, 1 - heightOff / 270);
+      const shadowOffsetX = 12 + heightOff * 0.14;
+      ctx.save();
+      const shGrad = ctx.createRadialGradient(x + shadowOffsetX, GROUND_Y + 5, 4, x + shadowOffsetX, GROUND_Y + 5, 46 * hRatio);
+      shGrad.addColorStop(0, `rgba(74, 34, 8, ${0.48 * hRatio})`);
+      shGrad.addColorStop(0.65, `rgba(74, 34, 8, ${0.2 * hRatio})`);
+      shGrad.addColorStop(1, 'rgba(74, 34, 8, 0)');
+      ctx.fillStyle = shGrad;
+      ctx.beginPath();
+      ctx.ellipse(x + shadowOffsetX, GROUND_Y + 5, 46 * hRatio, 10.5 * hRatio, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(x, y);
+      if (hitFlash > 0) ctx.scale(1.08, 0.93);
+      ctx.scale(scaleX, 1);
+
+      // Cauda exuberante com penas individuais em camadas
+      drawFeather(-10, -24, 44, 8.5, -0.32, featherDark, featherMain, featherTip);
+      drawFeather(-12, -26, 48, 9, -0.62, featherDark, featherMid, featherGlow);
+      drawFeather(-11, -28, 40, 8, -0.92, featherDark, featherMain, featherTip);
+      drawFeather(-13, -23, 34, 7, -0.1, featherDark, featherMain, featherTip);
+
+      // Asa de trás (penas individuais sobrepostas)
+      ctx.save();
+      ctx.translate(-10, -47);
+      ctx.rotate(-0.55 - wingFlap);
+      drawFeather(0, 0, 44, 8.5, 0.28, featherDark, featherMain, featherTip);
+      drawFeather(-2, -1, 46, 8.5, 0.05, featherDark, featherMid, featherGlow);
+      drawFeather(-2, -2, 38, 7.5, -0.2, featherDark, featherMain, featherTip);
+      drawFeather(-1, -3, 30, 6.5, -0.45, featherDark, featherMain, featherTip);
+      ctx.restore();
+
+      // Pernas com musculatura suave e sombra lateral
+      const drawLeg = (lx) => {
+        const lg = ctx.createLinearGradient(lx, -24, lx + 11, -24);
+        lg.addColorStop(0, '#f59e0b');
+        lg.addColorStop(0.45, '#fde047');
+        lg.addColorStop(1, '#d97706');
+        ctx.fillStyle = lg;
+        ctx.strokeStyle = '#92400e';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(lx, -25, 11, 18, 4.5);
+        ctx.fill();
+        ctx.stroke();
+        // Leve brilho no joelho
+        ctx.fillStyle = 'rgba(255, 251, 235, 0.4)';
+        ctx.beginPath();
+        ctx.ellipse(lx + 4.5, -17, 2.2, 3.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+      };
+      drawLeg(-14);
+      drawLeg(3);
+
+      // Tênis esportivos detalhados com degradê, sola branca e cadarços
+      const drawShoe = (sx) => {
+        const sg = ctx.createLinearGradient(sx - 5, -12, sx + 15, -2);
+        sg.addColorStop(0, shoeLight);
+        sg.addColorStop(0.55, shoeColor);
+        sg.addColorStop(1, '#0f172a');
+        ctx.fillStyle = sg;
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 1.7;
+        ctx.beginPath();
+        ctx.roundRect(sx - 5, -11.5, 21, 11.5, 5.5);
+        ctx.fill();
+        ctx.stroke();
+        // Sola branca com detalhe traseiro
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath();
+        ctx.roundRect(sx - 5, -3.8, 21, 4.2, 2.2);
+        ctx.fill();
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+        // Faixa esportiva + cadarços dourados
+        ctx.strokeStyle = trimColor;
+        ctx.lineWidth = 2.1;
+        ctx.beginPath();
+        ctx.moveTo(sx - 1, -5.5);
+        ctx.quadraticCurveTo(sx + 5, -8.5, sx + 12, -5.5);
+        ctx.stroke();
+        ctx.fillStyle = trimColor;
+        ctx.fillRect(sx + 2, -10.5, 6.5, 1.8);
+        ctx.fillRect(sx + 4, -8, 5.5, 1.8);
+      };
+      drawShoe(-14);
+      drawShoe(3);
+
+      // Shorts esportivo com volume e listras laterais
+      const shortGrad = ctx.createLinearGradient(-bodyW, 0, bodyW, 0);
+      shortGrad.addColorStop(0, jerseyLight);
+      shortGrad.addColorStop(0.45, jerseyMain);
+      shortGrad.addColorStop(1, jerseyDark);
+      ctx.fillStyle = shortGrad;
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.roundRect(-bodyW + 1, -35, (bodyW - 1) * 2, 17, 5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = trimColor;
+      ctx.fillRect(-bodyW + 2, -34, 4, 15);
+      ctx.fillRect(bodyW - 6, -34, 4, 15);
+      // Costura central do shorts
+      ctx.strokeStyle = 'rgba(15, 23, 42, 0.35)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(0, -34);
+      ctx.lineTo(0, -19);
+      ctx.stroke();
+
+      // Regata / Corpo com degradê, brilho solar e gola em V
+      const torsoGrad = ctx.createLinearGradient(-bodyW, -58, bodyW, -32);
+      torsoGrad.addColorStop(0, jerseyLight);
+      torsoGrad.addColorStop(0.5, jerseyMain);
+      torsoGrad.addColorStop(1, jerseyDark);
+      ctx.fillStyle = torsoGrad;
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(-bodyW, -58, bodyW * 2, 27, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      // Dobra sutil de tecido e destaque de luz
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(-bodyW + 5, -54);
+      ctx.lineTo(-bodyW + 5, -36);
+      ctx.stroke();
+
+      // Detalhe V dourado da gola + curva lateral
+      ctx.strokeStyle = trimColor;
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.moveTo(-9, -57);
+      ctx.lineTo(0, -45);
+      ctx.lineTo(9, -57);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(-bodyW + 4, -52);
+      ctx.quadraticCurveTo(-bodyW + 11, -43, -bodyW + 5, -34);
+      ctx.stroke();
+
+      // Asa da frente com penas individuais em movimento
+      ctx.save();
+      ctx.translate(10, -47);
+      ctx.rotate(-0.2 + wingFlap);
+      ctx.scale(-1, 1);
+      drawFeather(0, 0, 42, 8.5, 0.34, featherDark, featherMain, featherTip);
+      drawFeather(-2, -1, 45, 8.5, 0.08, featherDark, featherMid, featherGlow);
+      drawFeather(-2, -2, 36, 7.5, -0.18, featherDark, featherMain, featherTip);
+      drawFeather(-1, -3, 28, 6.5, -0.42, featherDark, featherMain, featherTip);
+      ctx.restore();
+
+      // Cabeça arredondada com volume e rim light solar
+      const headGrad = ctx.createRadialGradient(-7, -79, 4, 0, -68, 26);
+      headGrad.addColorStop(0, '#fdba74');
+      headGrad.addColorStop(0.5, featherMain);
+      headGrad.addColorStop(1, featherDark);
+      ctx.fillStyle = headGrad;
+      ctx.strokeStyle = featherDark;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, -70, isMale ? 23 : 22, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Topete de fogo em 3 camadas detalhadas
+      const drawCrest = (cx, cy, qx, qy, ex, ey, c1, c2) => {
+        const crg = ctx.createLinearGradient(cx, cy, ex, ey);
+        crg.addColorStop(0, c1);
+        crg.addColorStop(1, c2);
+        ctx.fillStyle = crg;
+        ctx.strokeStyle = featherDark;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.quadraticCurveTo(qx, qy, ex, ey);
+        ctx.quadraticCurveTo(cx + 12, qy + 14, cx + 10, cy + 2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      };
+      drawCrest(-11, -86, -28, -110, -4, -106, featherMain, featherTip);
+      drawCrest(-2, -89, -12, -118, 12, -104, featherMain, featherGlow);
+      drawCrest(6, -88, 16, -109, 20, -92, featherMid, featherTip);
+
+      // Rosto amarelo macio em degradê com bochecha fofa
+      const faceGrad = ctx.createRadialGradient(4, -71, 3, 5, -66, 17);
+      faceGrad.addColorStop(0, '#fef9c3');
+      faceGrad.addColorStop(0.7, '#fde047');
+      faceGrad.addColorStop(1, '#f59e0b');
+      ctx.fillStyle = faceGrad;
+      ctx.beginPath();
+      ctx.ellipse(5, -66, 16, 12.8, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(249, 115, 22, 0.28)';
+      ctx.beginPath();
+      ctx.ellipse(0.5, -61, 5, 3, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Olho grande realista com íris em degradê e brilho triplo
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#451a03';
+      ctx.lineWidth = 1.7;
+      ctx.beginPath();
+      ctx.ellipse(7.5, -72, 9.2, 10.2, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      const irisGrad = ctx.createRadialGradient(9.5, -72, 1.5, 9.5, -71, 7.2);
+      if (isMale) {
+        irisGrad.addColorStop(0, '#60a5fa');
+        irisGrad.addColorStop(0.65, '#1d4ed8');
+        irisGrad.addColorStop(1, '#0f172a');
+      } else {
+        irisGrad.addColorStop(0, '#d97706');
+        irisGrad.addColorStop(0.6, '#78350f');
+        irisGrad.addColorStop(1, '#291002');
+      }
+      ctx.fillStyle = irisGrad;
+      ctx.beginPath();
+      ctx.ellipse(9.5, -71, 6.2, 7.2, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.ellipse(10, -71, 3.6, 4.4, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // Brilhos especulares do olho
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(11.9, -74.6, 2.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(8.1, -68.2, 1.4, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(12.2, -67.8, 0.9, 0, Math.PI * 2); ctx.fill();
+
+      // Cílios (feminina) vs Sobrancelha firme (masculino)
+      if (!isMale) {
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2.9;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(7.5, -72, 9.6, Math.PI * 1.12, Math.PI * 1.88);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, -79);
+        ctx.lineTo(-4.5, -83.5);
+        ctx.moveTo(2, -81);
+        ctx.lineTo(-1, -85.5);
+        ctx.stroke();
+      } else {
+        ctx.strokeStyle = '#451a03';
+        ctx.lineWidth = 4.2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-1, -83);
+        ctx.lineTo(16.5, -76.5);
+        ctx.stroke();
+      }
+
+      // Bico dourado sorrindo (parte superior e inferior com língua)
+      const beakGrad = ctx.createLinearGradient(12, -68, 26, -57);
+      beakGrad.addColorStop(0, '#fef08a');
+      beakGrad.addColorStop(0.5, '#fbbf24');
+      beakGrad.addColorStop(1, '#d97706');
+      ctx.fillStyle = beakGrad;
+      ctx.strokeStyle = '#92400e';
+      ctx.lineWidth = 1.6;
+      // Parte superior do bico
+      ctx.beginPath();
+      ctx.moveTo(12, -67);
+      ctx.quadraticCurveTo(22, -66, 27, -61.5);
+      ctx.quadraticCurveTo(20, -60, 12, -62);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Interior da boca / língua
+      ctx.fillStyle = '#991b1b';
+      ctx.beginPath();
+      ctx.moveTo(12, -62);
+      ctx.quadraticCurveTo(20, -60, 23, -59.5);
+      ctx.quadraticCurveTo(18, -55.5, 12, -57);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#fb7185';
+      ctx.beginPath();
+      ctx.ellipse(16, -58.5, 3.2, 1.5, -0.1, 0, Math.PI * 2);
+      ctx.fill();
+      // Parte inferior do bico
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath();
+      ctx.moveTo(12, -57);
+      ctx.quadraticCurveTo(19, -56, 23, -59.5);
+      ctx.quadraticCurveTo(17, -54, 12, -55.5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawParticles() {
+      for (const p of particles) {
+        ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function draw() {
+      const sx = canvas.width / W;
+      const sy = canvas.height / H;
+      ctx.save();
+      ctx.scale(sx, sy);
+
+      drawBackground();
+      drawNet();
+      drawPhoenix(player, false); // Fênix Feminina (Você)
+      drawPhoenix(ai, true);      // Fênix Masculina (Adversário)
+      drawBall();
+      drawParticles();
+
+      if (pointBannerTimer > 0 && pointBanner) {
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+        ctx.beginPath();
+        ctx.roundRect(W / 2 - 150, 118, 300, 44, 14);
+        ctx.fill();
+        ctx.fillStyle = '#fde047';
+        ctx.font = 'bold 20px Fredoka, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(pointBanner, W / 2, 147);
+      }
+
+      ctx.restore();
+    }
+
+    // =========================================================
+    // LOOP PRINCIPAL E CONTROLES
+    // =========================================================
+    function loop(ts) {
+      if (!lastTime) lastTime = ts;
+      const dt = Math.min(0.033, (ts - lastTime) / 1000);
+      lastTime = ts;
+      update(dt);
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    // Teclado
+    window.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = true;
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = true;
+      if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === ' ') keys.jump = true;
+    });
+    window.addEventListener('keyup', e => {
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = false;
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = false;
+      if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === ' ') keys.jump = false;
+    });
+
+    // Botões Touch/Mouse
+    function bindHold(id, keyName) {
+      const el = document.getElementById(id);
+      const on = e => { e.preventDefault(); keys[keyName] = true; };
+      const off = e => { e.preventDefault(); keys[keyName] = false; };
+      el.addEventListener('pointerdown', on);
+      el.addEventListener('pointerup', off);
+      el.addEventListener('pointerleave', off);
+      el.addEventListener('pointercancel', off);
+    }
+    bindHold('btn-left', 'left');
+    bindHold('btn-right', 'right');
+    bindHold('btn-jump', 'jump');
+
+    document.getElementById('btn-sound').addEventListener('click', e => {
+      soundOn = !soundOn;
+      e.currentTarget.textContent = soundOn ? '🔊' : '🔇';
+    });
+
+    btnStart.addEventListener('click', startMatch);
+
+    window.onload = function () {
+      resizeCanvas();
+      requestAnimationFrame(loop);
+    };
+  </script>
+</body>
+</html>
