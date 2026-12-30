@@ -69,7 +69,7 @@ button { font: inherit; }
 }
 .brand-name b { color: var(--gold); }
 
-.main-nav { display: flex; align-items: center; gap: 30px; }
+.main-nav { display: flex; align-items: center; gap: 26px; }
 .main-nav a {
   font-size: 11px;
   font-weight: 800;
@@ -244,6 +244,71 @@ button { font: inherit; }
 }
 .text-link:hover { color: var(--gold); transform: translateX(4px); }
 
+/* CURIOSIDADE DIÁRIA */
+.daily-fact-strip {
+  background: linear-gradient(90deg, #101a2a, #172c48, #101a2a);
+  border-top: 1px solid rgba(214,173,88,.3);
+  border-bottom: 1px solid rgba(214,173,88,.3);
+  padding: 28px 6%;
+}
+.daily-fact-box {
+  width: min(1160px, 100%);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.daily-fact-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 210px;
+}
+.fact-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(214,173,88,.15);
+  border: 1px solid rgba(214,173,88,.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex: 0 0 auto;
+}
+.daily-fact-meta small {
+  display: block;
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+.daily-fact-meta strong {
+  display: block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.5px;
+}
+.daily-fact-text {
+  flex: 1;
+  min-width: 250px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #e6ebf2;
+}
+.daily-fact-day {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--gold-light);
+  border: 1px solid rgba(214,173,88,.35);
+  padding: 7px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
 /* GENERAL SECTIONS */
 .section { padding: 110px 0; }
 .section-kicker {
@@ -372,6 +437,50 @@ button { font: inherit; }
   font-size: 12px;
 }
 .feature-info li::before { content: "✦"; color: var(--gold); margin-right: 12px; }
+
+/* HISTÓRIA DO VOLEIBOL */
+.history-banner {
+  background: #f4f2ed;
+  color: var(--black);
+  padding: 90px 6%;
+}
+.history-card {
+  width: min(1160px, 100%);
+  margin: auto;
+  background: #0b1320;
+  color: var(--white);
+  border: 1px solid rgba(214,173,88,.4);
+  padding: 55px 50px;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 40px;
+  align-items: center;
+}
+.history-card h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(40px, 5vw, 66px);
+  line-height: .95;
+  margin-bottom: 18px;
+}
+.history-card h2 span { color: var(--gold); }
+.history-card p { color: #c7ced8; font-size: 14px; line-height: 1.85; margin-bottom: 26px; }
+.history-years {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.history-year-pill {
+  padding: 18px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.03);
+}
+.history-year-pill strong {
+  display: block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 30px;
+  color: var(--gold);
+}
+.history-year-pill span { font-size: 11px; color: var(--muted); line-height: 1.5; }
 
 /* FÊNIX DIGITAL */
 .digital-section {
@@ -869,7 +978,6 @@ footer small {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Logo: brilho discreto e reação ao passar o mouse */
 .brand img {
   transition: transform .6s cubic-bezier(.2,.8,.2,1), filter .6s ease;
   filter: drop-shadow(0 0 5px rgba(214,173,88,.25));
@@ -885,7 +993,6 @@ footer small {
   to { filter: drop-shadow(0 0 11px rgba(214,173,88,.65)); }
 }
 
-/* Entrada cinematográfica do banner */
 .hero-content > * { animation: heroEnter 1s ease both; }
 .hero-content .eyebrow { animation-delay: .15s; }
 .hero-content h1 { animation-delay: .3s; }
@@ -896,7 +1003,6 @@ footer small {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Brasas douradas no banner */
 .hero::before {
   content: "";
   position: absolute;
@@ -917,7 +1023,6 @@ footer small {
   100% { background-position: 20px -350px, 100px -250px, 50px -450px, center; }
 }
 
-/* Brilho animado no título */
 .hero h1 em {
   background: linear-gradient(110deg, #d6ad58 20%, #fff0bd 45%, #d6ad58 70%);
   background-size: 200% auto;
@@ -928,7 +1033,6 @@ footer small {
 }
 @keyframes phoenixShine { to { background-position: 200% center; } }
 
-/* Zoom e iluminação das fotos — sem reflexo dourado */
 .team-card:hover .team-image,
 .gallery-tile:hover,
 .feature-photo:hover,
@@ -943,13 +1047,11 @@ footer small {
   color: var(--gold-light);
 }
 
-/* Movimento da frase */
 @keyframes quoteFloat {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-9px); }
 }
 
-/* Elementos surgindo durante a rolagem */
 .reveal {
   opacity: 0;
   transform: translateY(35px);
@@ -995,10 +1097,11 @@ footer small {
   .hero-bottom { font-size: 8px; }
   .section { padding: 75px 0; }
   .intro, .teams, .structure, .gallery, .contact { padding-left: 6%; padding-right: 6%; }
-  .intro-grid, .feature-grid, .structure-grid, .contact-grid {
+  .intro-grid, .feature-grid, .history-card, .structure-grid, .contact-grid {
     grid-template-columns: 1fr;
     gap: 35px;
   }
+  .history-card { padding: 35px 25px; }
   .values { grid-template-columns: 1fr; gap: 25px; margin-top: 50px; }
   .section-heading, .gallery-heading { display: block; }
   .section-heading p, .gallery-heading p { margin-top: 20px; }
@@ -1029,7 +1132,6 @@ footer small {
     bottom: calc(74px + env(safe-area-inset-bottom));
   }
 
-  /* Barra inferior fixa estilo app */
   .app-bottom-nav {
     display: flex;
     position: fixed;
@@ -1073,11 +1175,7 @@ footer small {
     background: rgba(214, 173, 88, 0.12);
   }
 
-  /* Em telas touch, não deixar efeitos de hover presos */
-  .team-card:hover {
-    transform: none;
-    box-shadow: none;
-  }
+  .team-card:hover { transform: none; box-shadow: none; }
   .team-card:hover .team-image,
   .gallery-tile:hover,
   .feature-photo:hover,
@@ -1100,7 +1198,6 @@ footer small {
   }
 }
 
-/* Acessibilidade */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .01ms !important;
@@ -1111,7 +1208,6 @@ footer small {
   .reveal { opacity: 1; transform: none; }
 }
 
-/* Evitar hover em dispositivos sem mouse */
 @media (hover: none) {
   .team-card:hover { transform: none; box-shadow: none; }
   .team-card:hover .team-image,
@@ -1135,6 +1231,7 @@ footer small {
   <nav class="main-nav">
     <a href="#sobre">O projeto</a>
     <a href="#formacao">Formação</a>
+    <a href="historia.html">História</a>
     <a href="/digital/">Fênix Digital ↗</a>
     <a href="#equipes">Equipes</a>
     <a href="#estrutura">Estrutura</a>
@@ -1156,6 +1253,21 @@ footer small {
   <div class="hero-bottom">
     <span>VÔLEI FÊNIX</span>
     <span>DESDE A BASE, COM PROPÓSITO.</span>
+  </div>
+</section>
+
+<!-- CURIOSIDADE DIÁRIA DO VOLEIBOL -->
+<section class="daily-fact-strip" aria-label="Curiosidade do dia sobre voleibol">
+  <div class="daily-fact-box">
+    <div class="daily-fact-meta">
+      <div class="fact-badge">💡</div>
+      <div>
+        <small>CURIOSIDADE DIÁRIA</small>
+        <strong>Você sabia?</strong>
+      </div>
+    </div>
+    <p class="daily-fact-text" id="dailyFactText">Carregando a curiosidade de hoje...</p>
+    <span class="daily-fact-day" id="dailyFactDate">HOJE</span>
   </div>
 </section>
 
@@ -1203,10 +1315,28 @@ footer small {
   </div>
 </section>
 
+<!-- HISTÓRIA DO VOLEIBOL -->
+<section class="history-banner" id="historia">
+  <div class="history-card reveal">
+    <div>
+      <div class="section-kicker" style="margin-bottom:18px;">03 — LINHA DO TEMPO INTERATIVA</div>
+      <h2>A HISTÓRIA DO <span>VOLEIBOL.</span></h2>
+      <p>De 1895 em uma quadra americana até o maior espetáculo das quadras e areias do mundo. Viaje pelas épocas, regras antigas, curiosidades e grandes marcos do esporte em uma página interativa.</p>
+      <a class="button button-gold" href="historia.html">Abrir Linha do Tempo ↗</a>
+    </div>
+    <div class="history-years">
+      <div class="history-year-pill"><strong>1895</strong><span>Nascimento do Mintonette</span></div>
+      <div class="history-year-pill"><strong>1964</strong><span>Estreia nas Olimpíadas</span></div>
+      <div class="history-year-pill"><strong>1998</strong><span>Criação do Líbero</span></div>
+      <div class="history-year-pill"><strong>HOJE</strong><span>Era moderna e tecnológica</span></div>
+    </div>
+  </div>
+</section>
+
 <section class="digital-section section" id="fenix-digital">
   <div class="container digital-inner">
     <div class="digital-copy reveal">
-      <div class="section-kicker">03 — CONHECIMENTO ALÉM DA QUADRA</div>
+      <div class="section-kicker">04 — CONHECIMENTO ALÉM DA QUADRA</div>
       <h2>O FÊNIX TAMBÉM SE APRENDE <span>FORA DA QUADRA.</span></h2>
       <p>O Vôlei Fênix Digital é uma plataforma gratuita e aberta ao público, criada para ampliar o acesso ao conhecimento e à aprendizagem do voleibol. Um espaço para atletas, treinadores, estudantes, professores e apaixonados pelo esporte aprenderem no próprio ritmo.</p>
       <ul class="digital-features">
@@ -1234,7 +1364,7 @@ footer small {
 
 <section class="teams section" id="equipes">
   <div class="container">
-    <div class="section-kicker">04 — DENTRO DE QUADRA</div>
+    <div class="section-kicker">05 — DENTRO DE QUADRA</div>
     <div class="section-heading">
       <h2>UM SÓ PROPÓSITO.<br><span>DIFERENTES DESAFIOS.</span></h2>
       <p>O Fênix reúne atletas e equipes em diferentes momentos da trajetória esportiva.</p>
@@ -1264,7 +1394,7 @@ footer small {
 
 <section class="structure section dark-section" id="estrutura">
   <div class="container">
-    <div class="section-kicker">05 — NOSSA ESTRUTURA</div>
+    <div class="section-kicker">06 — NOSSA ESTRUTURA</div>
     <div class="structure-grid">
       <div>
         <h2>UM PROJETO<br>QUE <span>SE MOVE.</span></h2>
@@ -1278,13 +1408,12 @@ footer small {
 
 <section class="gallery section" id="galeria">
   <div class="container">
-    <div class="section-kicker">06 — GALERIA FÊNIX</div>
+    <div class="section-kicker">07 — GALERIA FÊNIX</div>
     <div class="gallery-heading">
       <h2>GALERIA <span>FÊNIX.</span></h2>
       <p>Treinos, jogos, conquistas e momentos que merecem ser lembrados.</p>
     </div>
     <div class="gallery-grid">
-      <!-- 👇 TROQUE OS NOMES DOS ARQUIVOS DENTRO DE assets/... -->
       <div class="gallery-tile" style="background-image:url('assets/jogo5.jpeg')"><span>FOTO 01</span></div>
       <div class="gallery-tile" style="background-image:url('assets/jogo3.jpeg')"><span>FOTO 02</span></div>
       <div class="gallery-tile" style="background-image:url('assets/jogo6.jpeg')"><span>FOTO 03</span></div>
@@ -1301,7 +1430,7 @@ footer small {
 
 <section class="contact section dark-section" id="contato">
   <div class="container">
-    <div class="section-kicker">07 — VEM COM A GENTE</div>
+    <div class="section-kicker">08 — VEM COM A GENTE</div>
     <div class="contact-grid">
       <div>
         <h2>SUA PRÓXIMA<br>HISTÓRIA COMEÇA<br><span>AQUI.</span></h2>
@@ -1335,6 +1464,10 @@ footer small {
     <span class="nav-ico">🏠</span>
     <span>Início</span>
   </a>
+  <a href="historia.html">
+    <span class="nav-ico">📜</span>
+    <span>História</span>
+  </a>
   <a href="/digital/">
     <span class="nav-ico">📚</span>
     <span>Digital</span>
@@ -1342,10 +1475,6 @@ footer small {
   <a href="/digital/desafios.html">
     <span class="nav-ico">🎯</span>
     <span>Desafios</span>
-  </a>
-  <a href="/index.html#galeria">
-    <span class="nav-ico">📸</span>
-    <span>Galeria</span>
   </a>
   <a href="/index.html#contato">
     <span class="nav-ico">💬</span>
@@ -1387,10 +1516,57 @@ document.querySelectorAll('.main-nav a').forEach(function(link) {
   });
 });
 
+/* CURIOSIDADES DIÁRIAS DO VOLEIBOL — MUDA AUTOMATICAMENTE TODO DIA */
+const curiosidadesVolei = [
+  "O voleibol nasceu em 1895 com o nome de Mintonette, criado por William G. Morgan nos Estados Unidos.",
+  "A primeira bola oficial de vôlei foi feita pela Spalding em 1896, especialmente porque a bola de basquete era pesada demais.",
+  "Um jogador profissional de voleibol pode saltar mais de 300 vezes durante uma única partida de 5 sets.",
+  "O líbero foi criado pela FIVB apenas em 1998 para deixar os ralis mais longos e espetaculares.",
+  "A regra de que a bola pode tocar o pé (qualquer parte do corpo) só passou a valer oficialmente em 1994.",
+  "O sistema de pontuação atual (rally point, em que todo lance vale ponto) foi adotado em 1999.",
+  "No vôlei indoor, a quadra tem 18 metros de comprimento por 9 metros de largura.",
+  "A altura oficial da rede masculina é 2,43m e a feminina é 2,24m.",
+  "Um saque viagem profissional pode ultrapassar facilmente os 120 km/h.",
+  "A maioria dos atletas profissionais percorre entre 1,5 km e 3 km de deslocamento rápido em um jogo.",
+  "O vôlei estreou como esporte olímpico oficial em Tóquio 1964, tanto no masculino quanto no feminino.",
+  "Antes de 1918, não existia limite para o número de toques por equipe em uma jogada.",
+  "Em 1922, ficou estabelecido oficialmente o máximo de 3 toques por equipe antes de passar a bola.",
+  "A manchete só foi inventada na década de 1950 como resposta aos saques e ataques mais potentes.",
+  "O bloqueio como fundamento defensivo começou a ser utilizado de forma sistemática nos anos 1930.",
+  "O vôlei de praia estreou nas Olimpíadas apenas em Atlanta 1996.",
+  "Nos primórdios do esporte, não havia número fixo de jogadores em quadra — podiam jogar até 9 ou mais de cada lado.",
+  "O Brasil conquistou sua primeira medalha olímpica no vôlei masculino em Los Angeles 1984 (prata).",
+  "A palavra 'voleibol' vem do inglês 'volley' (rebater a bola no ar antes de cair no chão).",
+  "As antenas vermelhas e brancas nas laterais da rede medem 1,80m e delimitam o espaço aéreo válido da bola.",
+  "O toque de saque na rede (bola que raspa na fita e cai do outro lado) passou a ser válido apenas no final dos anos 1990.",
+  "O primeiro Campeonato Mundial Masculino aconteceu em 1949, em Praga, e o Feminino em 1952, em Moscou.",
+  "A linha de ataque fica exatamente a 3 metros da linha central da quadra.",
+  "Um atleta de voleibol pode dar o saque de qualquer ponto atrás da linha de fundo (os 9 metros de largura).",
+  "No set desempate (tie-break), vence quem fizer 15 pontos com diferença mínima de 2.",
+  "O líbero não pode sacar (no padrão internacional FIVB), não pode bloquear e nem atacar bolas acima da borda superior da rede.",
+  "A posição de levantador é chamada no vôlei de 'cérebro da equipe' por decidir todas as jogadas ofensivas.",
+  "Os uniformes passaram a exigir números na frente e nas costas para facilitar a arbitragem e a transmissão na TV.",
+  "Uma bola de vôlei oficial pesa entre 260 e 280 gramas.",
+  "O vôlei é o segundo esporte mais praticado no Brasil, ficando atrás apenas do futebol."
+];
+
+(function() {
+  const now = new Date();
+  const startOfYear = new Date(now.getFullYear(), 0, 0);
+  const diff = now - startOfYear;
+  const oneDay = 1000 * 60 * 60 * 24;
+  const dayOfYear = Math.floor(diff / oneDay);
+
+  const index = dayOfYear % curiosidadesVolei.length;
+  document.getElementById('dailyFactText').textContent = curiosidadesVolei[index];
+  document.getElementById('dailyFactDate').textContent = now.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }).toUpperCase();
+})();
+
 /* ANIMAÇÕES AO ROLAR A PÁGINA */
 const revealElements = document.querySelectorAll(
   '.section-kicker, .section-heading, .intro-grid, ' +
   '.values article, .feature-photo, .feature-info, ' +
+  '.history-card, ' +
   '.digital-copy, .digital-side, ' +
   '.team-card, .statement p, .structure-grid, ' +
   '.staff-strip, .gallery-heading, .gallery-tile, ' +
