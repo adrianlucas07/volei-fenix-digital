@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#080d17">
+<title>Flappy Fênix | Vôlei Fênix Digital</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Manrope:wght@500;700;800&display=swap');
+
+  :root {
+    --black: #080d17;
+    --dark: #101a2a;
+    --gold: #d6ad58;
+    --gold2: #f0d38e;
+    --white: #f7f7f4;
+    --muted: #aab2bf;
+    --line: rgba(240, 211, 142, 0.22);
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at 80% 0%, #183354 0%, var(--black) 60%);
+    color: var(--white);
+    font-family: 'Manrope', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    overflow: hidden;
+    touch-action: manipulation;
+  }
+
+  .top-bar {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .back-btn {
+    color: var(--gold2);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(16, 26, 42, 0.85);
+  }
+
+  .scores {
+    display: flex;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .scores b {
+    color: var(--gold2);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    margin-left: 3px;
+  }
+
+  .game-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 2 / 3;
+    max-height: 78vh;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 2px solid var(--line);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    background: #0a1424;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    background: rgba(8, 13, 23, 0.72);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .overlay.hide {
+    display: none;
+  }
+
+  .overlay h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 52px;
+    line-height: 0.9;
+    margin: 0 0 10px;
+    letter-spacing: 1px;
+  }
+
+  .overlay h1 span {
+    color: var(--gold);
+  }
+
+  .overlay p {
+    font-size: 13px;
+    color: var(--muted);
+    max-width: 260px;
+    line-height: 1.5;
+    margin: 0 0 22px;
+  }
+
+  .play-btn {
+    border: 0;
+    border-radius: 12px;
+    padding: 13px 28px;
+    background: linear-gradient(135deg, var(--gold2), var(--gold));
+    color: #17130b;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(214, 173, 88, 0.35);
+  }
+
+  .play-btn:active {
+    transform: scale(0.96);
+  }
+
+  .final-score {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 40px;
+    color: var(--gold2);
+    margin: 4px 0 14px;
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <a class="back-btn" href="/digital/desafios.html">← Desafios</a>
+  <div class="scores">
+    <span>Pts <b id="hudScore">0</b></span>
+    <span>Recorde <b id="hudBest">0</b></span>
+  </div>
+</div>
+
+<div class="game-wrap" id="gameWrap">
+  <canvas id="game" width="400" height="600"></canvas>
+
+  <div class="overlay" id="startScreen">
+    <h1>FLAPPY <span>FÊNIX</span></h1>
+    <p>Toque na tela ou pressione espaço para voar e desviar das redes de vôlei!</p>
+    <button class="play-btn" id="startBtn">Jogar agora</button>
+  </div>
+
+  <div class="overlay hide" id="gameOverScreen">
+    <h1>FIM DE <span>JOGO</span></h1>
+    <div class="final-score" id="finalScore">0 pts</div>
+    <p id="bestMsg">Recorde pessoal: 0</p>
+    <button class="play-btn" id="restartBtn">Jogar novamente</button>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+
+const startScreen = document.getElementById('startScreen');
+const gameOverScreen = document.getElementById('gameOverScreen');
+const startBtn = document.getElementById('startBtn');
+const restartBtn = document.getElementById('restartBtn');
+const hudScore = document.getElementById('hudScore');
+const hudBest = document.getElementById('hudBest');
+const finalScore = document.getElementById('finalScore');
+const bestMsg = document.getElementById('bestMsg');
+
+const BEST_KEY = 'flappyFenixBestV1';
+let best = Number(localStorage.getItem(BEST_KEY) || 0);
+hudBest.textContent = best;
+
+let state = 'menu'; // menu | playing | gameover
+let score = 0;
+let frame = 0;
+
+// Física do jogo
+const GRAVITY = 0.42;
+const JUMP = -7.6;
+const PIPE_SPEED = 2.6;
+const PIPE_WIDTH = 56;
+const PIPE_GAP = 152;
+const SPAWN_RATE = 108;
+
+const bird = {
+  x: 92,
+  y: canvas.height / 2,
+  vy: 0,
+  r: 17,
+  angle: 0
+};
+
+let pipes = [];
+let particles = [];
+
+function resetGame() {
+  score = 0;
+  frame = 0;
+  bird.y = canvas.height / 2;
+  bird.vy = 0;
+  bird.angle = 0;
+  pipes = [];
+  particles = [];
+  hudScore.textContent = '0';
+}
+
+function startGame() {
+  resetGame();
+  state = 'playing';
+  startScreen.classList.add('hide');
+  gameOverScreen.classList.add('hide');
+  flap();
+}
+
+function flap() {
+  if (state !== 'playing') return;
+  bird.vy = JUMP;
+  // Faíscas douradas ao bater asa
+  for (let i = 0; i < 6; i++) {
+    particles.push({
+      x: bird.x - 10,
+      y: bird.y + (Math.random() - 0.5) * 10,
+      vx: -1.5 - Math.random() * 2,
+      vy: (Math.random() - 0.5) * 2.5,
+      life: 20 + Math.random() * 10,
+      size: 2 + Math.random() * 3
+    });
+  }
+}
+
+function spawnPipe() {
+  const minTop = 75;
+  const maxTop = canvas.height - PIPE_GAP - 110;
+  const topHeight = minTop + Math.random() * (maxTop - minTop);
+  pipes.push({
+    x: canvas.width + 10,
+    top: topHeight,
+    passed: false
+  });
+}
+
+function endGame() {
+  state = 'gameover';
+  if (score > best) {
+    best = score;
+    localStorage.setItem(BEST_KEY, String(best));
+    hudBest.textContent = best;
+    bestMsg.textContent = 'Novo recorde pessoal! 🔥';
+  } else {
+    bestMsg.textContent = `Recorde pessoal: ${best}`;
+  }
+  finalScore.textContent = `${score} ${score === 1 ? 'pt' : 'pts'}`;
+  gameOverScreen.classList.remove('hide');
+}
+
+function update() {
+  if (state !== 'playing') return;
+  frame++;
+
+  bird.vy += GRAVITY;
+  bird.y += bird.vy;
+  bird.angle = Math.min(Math.max(bird.vy * 0.06, -0.45), 1.1);
+
+  if (frame % SPAWN_RATE === 0) {
+    spawnPipe();
+  }
+
+  for (let i = pipes.length - 1; i >= 0; i--) {
+    const p = pipes[i];
+    p.x -= PIPE_SPEED;
+
+    if (!p.passed && p.x + PIPE_WIDTH < bird.x) {
+      p.passed = true;
+      score++;
+      hudScore.textContent = score;
+    }
+
+    // Colisão com as redes
+    const inX = bird.x + bird.r - 3 > p.x && bird.x - bird.r + 3 < p.x + PIPE_WIDTH;
+    const hitTop = bird.y - bird.r + 3 < p.top;
+    const hitBottom = bird.y + bird.r - 3 > p.top + PIPE_GAP;
+    if (inX && (hitTop || hitBottom)) {
+      endGame();
+      return;
+    }
+
+    if (p.x + PIPE_WIDTH < -20) {
+      pipes.splice(i, 1);
+    }
+  }
+
+  // Partículas
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const pt = particles[i];
+    pt.x += pt.vx;
+    pt.y += pt.vy;
+    pt.life--;
+    if (pt.life <= 0) particles.splice(i, 1);
+  }
+
+  // Teto ou chão
+  if (bird.y - bird.r < 0 || bird.y + bird.r > canvas.height - 34) {
+    endGame();
+  }
+}
+
+function drawBackground() {
+  const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+  grad.addColorStop(0, '#0f2038');
+  grad.addColorStop(0.65, '#091322');
+  grad.addColorStop(1, '#080d17');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Chão estilo quadra
+  ctx.fillStyle = '#142b49';
+  ctx.fillRect(0, canvas.height - 34, canvas.width, 34);
+  ctx.fillStyle = '#d6ad58';
+  ctx.fillRect(0, canvas.height - 34, canvas.width, 3);
+}
+
+function drawNet(x, y, w, h, isTop) {
+  // Poste / borda da rede
+  ctx.fillStyle = '#1c3554';
+  ctx.fillRect(x, y, w, h);
+
+  // Malha da rede
+  ctx.strokeStyle = 'rgba(247, 247, 244, 0.28)';
+  ctx.lineWidth = 1;
+  const step = 12;
+  ctx.beginPath();
+  for (let gx = x; gx <= x + w; gx += step) {
+    ctx.moveTo(gx, y);
+    ctx.lineTo(gx, y + h);
+  }
+  for (let gy = y; gy <= y + h; gy += step) {
+    ctx.moveTo(x, gy);
+    ctx.lineTo(x + w, gy);
+  }
+  ctx.stroke();
+
+  // Fita branca/dourada na extremidade
+  const bandY = isTop ? y + h - 8 : y;
+  ctx.fillStyle = '#f0d38e';
+  ctx.fillRect(x - 3, bandY, w + 6, 8);
+}
+
+function drawBird() {
+  // Partículas
+  particles.forEach(pt => {
+    ctx.fillStyle = `rgba(240, 211, 142, ${pt.life / 30})`;
+    ctx.beginPath();
+    ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  ctx.save();
+  ctx.translate(bird.x, bird.y);
+  ctx.rotate(bird.angle);
+
+  // Brilho suave
+  ctx.shadowColor = '#d6ad58';
+  ctx.shadowBlur = 14;
+
+  // Corpo estilo bola de vôlei / fênix dourada
+  const r = bird.r;
+  const g = ctx.createRadialGradient(-4, -5, 2, 0, 0, r);
+  g.addColorStop(0, '#fff0bd');
+  g.addColorStop(0.6, '#d6ad58');
+  g.addColorStop(1, '#9d6f1f');
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.arc(0, 0, r, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.shadowBlur = 0;
+
+  // Detalhes de bola de vôlei
+  ctx.strokeStyle = '#080d17';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(0, 0, r - 1, -0.6, 1.3);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(0, 0, r - 1, 2.2, 4.1);
+  ctx.stroke();
+
+  // Asa
+  ctx.fillStyle = '#f7f7f4';
+  ctx.beginPath();
+  ctx.ellipse(-6, 3, 9, 5, Math.sin(frame * 0.35) * 0.4, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Olho
+  ctx.fillStyle = '#080d17';
+  ctx.beginPath();
+  ctx.arc(7, -4, 2.6, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.restore();
+}
+
+function draw() {
+  drawBackground();
+
+  pipes.forEach(p => {
+    drawNet(p.x, 0, PIPE_WIDTH, p.top, true);
+    drawNet(p.x, p.top + PIPE_GAP, PIPE_WIDTH, canvas.height - (p.top + PIPE_GAP) - 34, false);
+  });
+
+  drawBird();
+}
+
+function loop() {
+  update();
+  draw();
+  requestAnimationFrame(loop);
+}
+
+// Controles
+startBtn.addEventListener('click', startGame);
+restartBtn.addEventListener('click', startGame);
+
+canvas.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  if (state === 'playing') flap();
+});
+
+window.addEventListener('keydown', (e) => {
+  if (e.code === 'Space' || e.code === 'ArrowUp') {
+    e.preventDefault();
+    if (state === 'menu' || state === 'gameover') startGame();
+    else flap();
+  }
+});
+
+draw();
+loop();
+</script>
+</body>
+</html>
