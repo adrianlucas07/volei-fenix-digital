@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/assets/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -27,25 +27,43 @@
   --line: rgba(255,255,255,.12);
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
 
 body {
   background: var(--black);
   color: var(--white);
   font-family: 'Manrope', sans-serif;
   overflow-x: hidden;
+  width: 100%;
+  min-height: 100vh;
 }
 
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
-button { font: inherit; }
-.container { width: min(1160px, 88%); margin: auto; }
+button { font: inherit; -webkit-tap-highlight-color: transparent; }
+
+.container {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
 
 /* HEADER */
 .site-header {
-  height: 82px;
-  padding: 0 6%;
+  height: 70px;
+  padding: 0 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -55,67 +73,87 @@ button { font: inherit; }
   top: 0;
   z-index: 100;
   backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
-.brand { display: flex; align-items: center; gap: 12px; }
-.brand img { width: 52px; height: 52px; object-fit: contain; }
+.brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.brand img { width: 42px; height: 42px; object-fit: contain; }
 .brand-name {
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: 25px;
+  font-size: 22px;
   font-weight: 800;
-  letter-spacing: 1.5px;
+  letter-spacing: 1px;
+  white-space: nowrap;
 }
 .brand-name b { color: var(--gold); }
-.main-nav { display: flex; align-items: center; gap: 26px; }
+
+.main-nav {
+  display: none;
+  position: absolute;
+  top: 70px;
+  left: 0;
+  width: 100%;
+  background: #080d17;
+  padding: 20px;
+  flex-direction: column;
+  gap: 16px;
+  border-bottom: 1px solid var(--gold);
+  box-shadow: 0 18px 35px rgba(0,0,0,.5);
+}
+.main-nav.active { display: flex; }
 .main-nav a {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 1px;
   text-transform: uppercase;
-  transition: color .25s ease;
+  padding: 8px 0;
 }
 .main-nav a:hover, .main-nav a.active { color: var(--gold); }
 .main-nav .nav-cta {
   border: 1px solid var(--gold);
   padding: 12px 18px;
   color: var(--gold);
+  text-align: center;
+  border-radius: 6px;
+  margin-top: 4px;
 }
+
 .menu-toggle {
-  display: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
   background: none;
   color: var(--gold);
   border: 0;
-  font-size: 28px;
+  font-size: 26px;
   cursor: pointer;
 }
 
 /* HERO */
 .history-hero {
   position: relative;
-  padding: 100px 6% 85px;
+  padding: 44px 0 48px;
   background:
-    radial-gradient(ellipse at 80% 25%, rgba(214,173,88,.14), transparent 45%),
-    linear-gradient(135deg, #142b49 0%, #0d1626 55%, #080d17 100%);
+    radial-gradient(ellipse at 85% 20%, rgba(214,173,88,.16), transparent 50%),
+    linear-gradient(155deg, #142b49 0%, #0d1626 55%, #080d17 100%);
   border-bottom: 1px solid var(--line);
   overflow: hidden;
 }
 .history-hero::before {
   content: "1895";
   position: absolute;
-  right: -15px;
-  bottom: -45px;
+  right: -12px;
+  bottom: -24px;
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: clamp(160px, 28vw, 340px);
+  font-size: clamp(110px, 32vw, 320px);
   font-weight: 900;
   line-height: .8;
-  color: rgba(255,255,255,.03);
+  color: rgba(255,255,255,.035);
   pointer-events: none;
 }
-.hero-inner {
-  width: min(1160px, 100%);
-  margin: auto;
-  position: relative;
-  z-index: 2;
-}
+.hero-inner { position: relative; z-index: 2; }
+
 .back-link {
   display: inline-flex;
   align-items: center;
@@ -125,91 +163,98 @@ button { font: inherit; }
   font-weight: 800;
   letter-spacing: 1px;
   text-transform: uppercase;
-  margin-bottom: 28px;
-  transition: transform .25s ease;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(214,173,88,.1);
+  border: 1px solid rgba(214,173,88,.25);
+  margin-bottom: 24px;
 }
-.back-link:hover { transform: translateX(-4px); }
 .eyebrow {
   color: var(--gold);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 800;
-  letter-spacing: 3px;
-  margin-bottom: 18px;
+  letter-spacing: 2.2px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
 }
 .history-hero h1 {
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: clamp(54px, 8vw, 102px);
-  line-height: .9;
+  font-size: clamp(46px, 12vw, 96px);
+  line-height: .92;
   font-weight: 900;
-  max-width: 820px;
+  letter-spacing: -0.5px;
 }
 .history-hero h1 span { color: var(--gold); }
 .history-hero p {
   max-width: 580px;
-  color: #cbd2dd;
-  font-size: 15px;
-  line-height: 1.9;
-  margin-top: 24px;
+  color: #cfd6e0;
+  font-size: 14px;
+  line-height: 1.75;
+  margin-top: 18px;
 }
 
 /* RESUMO EM NÚMEROS */
 .stats-strip {
   background: var(--dark);
   border-bottom: 1px solid var(--line);
-  padding: 28px 6%;
+  padding: 24px 0;
 }
 .stats-grid {
-  width: min(1160px, 100%);
-  margin: auto;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px 14px;
 }
 .stat-item {
   border-left: 2px solid var(--gold);
-  padding-left: 16px;
+  padding-left: 12px;
 }
 .stat-item strong {
   display: block;
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: 32px;
+  font-size: 28px;
   color: var(--gold-light);
   line-height: 1;
 }
 .stat-item span {
   display: block;
-  margin-top: 5px;
+  margin-top: 4px;
   font-size: 11px;
   color: var(--muted);
+  line-height: 1.35;
 }
 
-/* FILTROS INTERATIVOS */
+/* LINHA DO TEMPO & FILTROS */
 .timeline-section {
-  padding: 85px 6% 110px;
+  padding: 40px 0 64px;
   background: var(--black);
 }
+
 .filter-bar {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 50px;
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin: 0 -20px 30px;
+  padding: 4px 20px 10px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
 }
+.filter-bar::-webkit-scrollbar { display: none; }
+
 .filter-btn {
-  padding: 10px 18px;
+  flex: 0 0 auto;
+  padding: 10px 16px;
   border: 1px solid var(--line);
-  background: rgba(255,255,255,.03);
+  background: rgba(255,255,255,.04);
   color: var(--muted);
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: .8px;
   text-transform: uppercase;
   cursor: pointer;
   border-radius: 999px;
-  transition: all .25s ease;
-}
-.filter-btn:hover {
-  border-color: var(--gold);
-  color: var(--white);
+  white-space: nowrap;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
 }
 .filter-btn.active {
   background: var(--gold);
@@ -217,61 +262,56 @@ button { font: inherit; }
   color: var(--black);
 }
 
-/* LINHA DO TEMPO */
 .timeline {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 32px;
-  padding-left: 38px;
+  gap: 18px;
+  padding-left: 22px;
 }
 .timeline::before {
   content: "";
   position: absolute;
-  left: 10px;
-  top: 6px;
-  bottom: 6px;
+  left: 5px;
+  top: 8px;
+  bottom: 8px;
   width: 2px;
-  background: linear-gradient(180deg, var(--gold), rgba(214,173,88,.2));
+  background: linear-gradient(180deg, var(--gold), rgba(214,173,88,.18));
 }
+
 .timeline-item {
   position: relative;
   background: linear-gradient(145deg, #101a2a, #0b1320);
   border: 1px solid var(--line);
-  padding: 28px 30px;
-  border-radius: 10px;
-  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
-}
-.timeline-item:hover {
-  transform: translateY(-4px);
-  border-color: rgba(214,173,88,.55);
-  box-shadow: 0 12px 30px rgba(0,0,0,.35);
+  padding: 20px 18px;
+  border-radius: 12px;
+  min-width: 0;
+  word-wrap: break-word;
 }
 .timeline-item::before {
   content: "";
   position: absolute;
-  left: -34px;
-  top: 32px;
-  width: 14px;
-  height: 14px;
+  left: -22px;
+  top: 24px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   background: var(--gold);
-  border: 3px solid var(--black);
-  box-shadow: 0 0 0 3px rgba(214,173,88,.25);
+  border: 2px solid var(--black);
+  box-shadow: 0 0 0 3px rgba(214,173,88,.2);
 }
-.timeline-item.hidden {
-  display: none;
-}
+.timeline-item.hidden { display: none; }
+
 .timeline-meta {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: 8px 10px;
+  margin-bottom: 10px;
 }
 .timeline-year {
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: 30px;
+  font-size: 26px;
   font-weight: 800;
   color: var(--gold);
   line-height: 1;
@@ -279,9 +319,9 @@ button { font: inherit; }
 .timeline-tag {
   font-size: 9px;
   font-weight: 800;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
-  padding: 5px 10px;
+  padding: 4px 10px;
   border-radius: 999px;
   border: 1px solid rgba(214,173,88,.35);
   color: var(--gold-light);
@@ -289,55 +329,56 @@ button { font: inherit; }
 }
 .timeline-item h2 {
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: clamp(26px, 3vw, 34px);
-  line-height: 1.05;
-  margin-bottom: 12px;
+  font-size: 26px;
+  line-height: 1.08;
+  margin-bottom: 10px;
 }
 .timeline-item p {
   color: #c8d0db;
-  font-size: 14px;
-  line-height: 1.85;
+  font-size: 13.5px;
+  line-height: 1.72;
 }
 .timeline-fact {
-  margin-top: 16px;
-  padding: 13px 16px;
+  margin-top: 14px;
+  padding: 12px 14px;
   border-left: 3px solid var(--gold);
-  background: rgba(255,255,255,.03);
+  background: rgba(255,255,255,.04);
+  border-radius: 0 8px 8px 0;
   font-size: 12px;
   color: var(--gold-light);
-  line-height: 1.65;
+  line-height: 1.6;
 }
 
 /* EVOLUÇÃO DAS REGRAS */
 .rules-section {
   background: #f4f2ed;
   color: var(--black);
-  padding: 90px 6%;
+  padding: 56px 0;
 }
 .rules-section .section-kicker {
   color: #9d782e;
   font-size: 10px;
   font-weight: 800;
-  letter-spacing: 3px;
-  margin-bottom: 18px;
+  letter-spacing: 2.5px;
+  margin-bottom: 12px;
 }
 .rules-section h2 {
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: clamp(40px, 5vw, 66px);
+  font-size: clamp(36px, 9vw, 62px);
   line-height: .96;
-  margin-bottom: 42px;
+  margin-bottom: 28px;
 }
 .rules-section h2 span { color: #a47d35; }
 .rules-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-template-columns: 1fr;
+  gap: 14px;
 }
 .rule-card {
   background: #ffffff;
   border: 1px solid #dfdace;
-  padding: 26px;
-  border-radius: 8px;
+  padding: 22px 20px;
+  border-radius: 10px;
 }
 .rule-card small {
   color: #9d782e;
@@ -348,67 +389,67 @@ button { font: inherit; }
 }
 .rule-card h3 {
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: 26px;
-  margin: 10px 0 10px;
+  font-size: 24px;
+  margin: 8px 0;
 }
 .rule-card p {
   font-size: 13px;
   color: #555961;
-  line-height: 1.75;
+  line-height: 1.7;
 }
 
 /* CTA FINAL */
 .cta-footer-box {
-  background: linear-gradient(125deg, #142b49, #080d17);
+  background: linear-gradient(145deg, #142b49, #080d17);
   border-top: 1px solid rgba(214,173,88,.25);
-  padding: 80px 6%;
+  padding: 56px 0;
   text-align: center;
 }
 .cta-footer-box h2 {
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: clamp(38px, 6vw, 64px);
-  line-height: .96;
-  margin-bottom: 18px;
+  font-size: clamp(34px, 9vw, 60px);
+  line-height: .98;
+  margin-bottom: 14px;
 }
 .cta-footer-box h2 span { color: var(--gold); }
 .cta-footer-box p {
-  max-width: 520px;
-  margin: 0 auto 30px;
+  max-width: 500px;
+  margin: 0 auto 26px;
   color: var(--muted);
-  font-size: 14px;
-  line-height: 1.85;
+  font-size: 13.5px;
+  line-height: 1.75;
 }
 .cta-buttons {
   display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 16px;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 340px;
+  margin: 0 auto;
 }
 .button {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 15px 24px;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 15px 22px;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1px;
   text-transform: uppercase;
-  transition: transform .25s ease, background .25s ease;
+  border-radius: 6px;
 }
 .button-gold { background: var(--gold); color: var(--black); }
-.button-gold:hover { background: var(--gold-light); transform: translateY(-3px); }
 .button-outline { border: 1px solid var(--gold); color: var(--gold); }
-.button-outline:hover { background: var(--gold); color: var(--black); transform: translateY(-3px); }
 
 /* FOOTER */
 footer {
   background: #050910;
-  padding: 35px 6%;
+  padding: 30px 20px calc(92px + env(safe-area-inset-bottom));
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 25px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
   border-top: 1px solid var(--line);
 }
 footer small {
@@ -416,80 +457,111 @@ footer small {
   color: #77808e;
   font-size: 10px;
   border-top: 1px solid var(--line);
-  padding-top: 20px;
+  padding-top: 16px;
 }
 
-.app-bottom-nav { display: none; }
+/* BARRA INFERIOR APP */
+.app-bottom-nav {
+  display: flex;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 120;
+  height: calc(64px + env(safe-area-inset-bottom));
+  padding: 6px 6px env(safe-area-inset-bottom);
+  background: rgba(8, 13, 23, 0.96);
+  border-top: 1px solid rgba(214, 173, 88, 0.25);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  align-items: center;
+  justify-content: space-around;
+}
+.app-bottom-nav a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 4px 2px;
+  border-radius: 8px;
+}
+.app-bottom-nav a .nav-ico { font-size: 18px; line-height: 1; }
+.app-bottom-nav a.active { color: var(--gold-light); }
 
 /* REVEAL */
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity .7s ease, transform .7s ease;
+  transform: translateY(20px);
+  transition: opacity .55s ease, transform .55s ease;
 }
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* MOBILE */
-@media (max-width: 800px) {
-  body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
-  .site-header { height: 72px; }
-  .brand img { width: 44px; height: 44px; }
-  .brand-name { font-size: 22px; }
-  .menu-toggle { display: block; }
+/* DESKTOP & TABLET */
+@media (min-width: 801px) {
+  .container { padding: 0 32px; }
+  .site-header { height: 82px; padding: 0 6%; }
+  .brand img { width: 50px; height: 50px; }
+  .brand-name { font-size: 25px; }
+  .menu-toggle { display: none; }
   .main-nav {
-    display: none;
-    position: absolute;
-    top: 72px;
-    left: 0;
-    width: 100%;
-    background: #080d17;
-    padding: 25px 6%;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 20px;
-    border-bottom: 1px solid var(--gold);
+    display: flex;
+    position: static;
+    width: auto;
+    background: none;
+    padding: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 26px;
+    border-bottom: 0;
+    box-shadow: none;
   }
-  .main-nav.active { display: flex; }
-  .main-nav .nav-cta { text-align: center; }
-  .stats-grid { grid-template-columns: repeat(2, 1fr); }
-  .rules-grid { grid-template-columns: 1fr; }
-  .timeline { padding-left: 28px; }
-  .timeline::before { left: 7px; }
-  .timeline-item { padding: 22px 20px; }
-  .timeline-item::before { left: -27px; top: 26px; width: 12px; height: 12px; }
-  footer { flex-direction: column; align-items: flex-start; }
+  .main-nav a { font-size: 11px; padding: 0; }
+  .main-nav .nav-cta { margin-top: 0; border-radius: 0; }
 
-  .app-bottom-nav {
-    display: flex;
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 120;
-    height: calc(64px + env(safe-area-inset-bottom));
-    padding: 6px 6px env(safe-area-inset-bottom);
-    background: rgba(8, 13, 23, 0.96);
-    border-top: 1px solid rgba(214, 173, 88, 0.25);
-    backdrop-filter: blur(16px);
-    align-items: center;
-    justify-content: space-around;
+  .history-hero { padding: 90px 0 80px; }
+  .history-hero p { font-size: 15px; }
+
+  .stats-grid { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .stat-item strong { font-size: 34px; }
+
+  .timeline-section { padding: 75px 0 95px; }
+  .filter-bar {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    margin: 0 0 42px;
+    padding: 0;
   }
-  .app-bottom-nav a {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
+  .timeline { gap: 26px; padding-left: 38px; }
+  .timeline::before { left: 10px; }
+  .timeline-item { padding: 28px 30px; }
+  .timeline-item::before { left: -34px; top: 32px; width: 14px; height: 14px; }
+  .timeline-item h2 { font-size: 34px; }
+  .timeline-item p { font-size: 14px; }
+
+  .rules-section { padding: 85px 0; }
+  .rules-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+  .cta-footer-box { padding: 80px 0; }
+  .cta-buttons { flex-direction: row; max-width: none; justify-content: center; }
+  .button { width: auto; }
+
+  footer {
+    padding: 35px 6%;
+    flex-direction: row;
     align-items: center;
-    gap: 3px;
-    color: var(--muted);
-    font-size: 9px;
-    font-weight: 800;
-    text-transform: uppercase;
+    justify-content: space-between;
+    flex-wrap: wrap;
   }
-  .app-bottom-nav a .nav-ico { font-size: 18px; }
-  .app-bottom-nav a.active { color: var(--gold-light); }
+  .app-bottom-nav { display: none; }
 }
 </style>
 </head>
@@ -513,6 +585,247 @@ footer small {
 
 <main>
   <section class="history-hero">
-    <div class="hero-inner">
-      <a class="back-link" href="index.html">← Voltar para o início</a>
-      <p class="eyebrow">LINHA DO TEMPO INTERATIVA · VÔLEI FÊN
+    <div class="container hero-inner">
+      <a class="back-link" href="index.html">← Voltar ao início</a>
+      <p class="eyebrow">LINHA DO TEMPO · VÔLEI FÊNIX</p>
+      <h1>A HISTÓRIA DO <span>VOLEIBOL.</span></h1>
+      <p>De uma alternativa ao basquete em 1895 até se tornar um dos esportes mais dinâmicos e assistidos do planeta. Deslize pelos filtros e acompanhe a evolução do jogo.</p>
+    </div>
+  </section>
+
+  <section class="stats-strip" aria-label="Marcos em números">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <strong>1895</strong>
+          <span>Criação nos EUA</span>
+        </div>
+        <div class="stat-item">
+          <strong>1947</strong>
+          <span>Fundação da FIVB</span>
+        </div>
+        <div class="stat-item">
+          <strong>1964</strong>
+          <span>Estreia Olímpica</span>
+        </div>
+        <div class="stat-item">
+          <strong>1998</strong>
+          <span>Chegada do Líbero</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="timeline-section">
+    <div class="container">
+      <div class="filter-bar" role="group" aria-label="Filtrar linha do tempo por época">
+        <button class="filter-btn active" data-filter="todos">Todas</button>
+        <button class="filter-btn" data-filter="origens">Origens</button>
+        <button class="filter-btn" data-filter="olimpico">Era Olímpica</button>
+        <button class="filter-btn" data-filter="moderno">Era Moderna</button>
+        <button class="filter-btn" data-filter="brasil">Brasil</button>
+      </div>
+
+      <div class="timeline" id="timeline">
+        <article class="timeline-item reveal" data-era="origens">
+          <div class="timeline-meta">
+            <span class="timeline-year">1895</span>
+            <span class="timeline-tag">Origens</span>
+          </div>
+          <h2>Nasce o Mintonette</h2>
+          <p>Em Holyoke, Massachusetts (EUA), William G. Morgan criou o <strong>Mintonette</strong> como um esporte de menor contato físico que o basquete, unindo a rede de tênis com a dinâmica coletiva de rebater a bola no ar.</p>
+          <div class="timeline-fact">💡 O nome "voleibol" surgiu logo depois, quando um professor observou que a bola era constantemente "voleada" de um lado para o outro.</div>
+        </article>
+
+        <article class="timeline-item reveal" data-era="origens">
+          <div class="timeline-meta">
+            <span class="timeline-year">1896–1922</span>
+            <span class="timeline-tag">Origens</span>
+          </div>
+          <h2>A primeira bola e os 3 toques</h2>
+          <p>Em 1896, a Spalding produziu a primeira bola exclusiva de vôlei. Em 1918 foi limitado o número de jogadores em quadra e, em <strong>1922</strong>, passou a valer o máximo de <strong>3 toques por equipe</strong> antes de devolver a bola.</p>
+        </article>
+
+        <article class="timeline-item reveal" data-era="origens">
+          <div class="timeline-meta">
+            <span class="timeline-year">1947</span>
+            <span class="timeline-tag">Origens</span>
+          </div>
+          <h2>Fundação da FIVB</h2>
+          <p>Representantes de 14 países fundaram em Paris a Federação Internacional de Voleibol (FIVB), unificando as regras e abrindo caminho para os Mundiais Masculino (1949) e Feminino (1952).</p>
+        </article>
+
+        <article class="timeline-item reveal" data-era="olimpico">
+          <div class="timeline-meta">
+            <span class="timeline-year">1950</span>
+            <span class="timeline-tag">Era Olímpica</span>
+          </div>
+          <h2>A invenção da manchete</h2>
+          <p>Com os saques e ataques ficando mais potentes, defender apenas com o toque de cima ficou difícil. Na década de 1950, a manchete revolucionou a defesa e a recepção.</p>
+        </article>
+
+        <article class="timeline-item reveal" data-era="olimpico">
+          <div class="timeline-meta">
+            <span class="timeline-year">1964</span>
+            <span class="timeline-tag">Era Olímpica</span>
+          </div>
+          <h2>Estreia nas Olimpíadas de Tóquio</h2>
+          <p>O vôlei de quadra entrou oficialmente no programa olímpico em Tóquio 1964, no masculino e no feminino, ganhando visibilidade mundial.</p>
+        </article>
+
+        <article class="timeline-item reveal" data-era="brasil">
+          <div class="timeline-meta">
+            <span class="timeline-year">1984</span>
+            <span class="timeline-tag">Brasil</span>
+          </div>
+          <h2>Geração de Prata</h2>
+          <p>Em Los Angeles 1984, a Seleção Brasileira Masculina conquistou a prata — a primeira medalha olímpica do país no esporte, popularizando o vôlei nas escolas e clubes.</p>
+        </article>
+
+        <article class="timeline-item reveal" data-era="moderno">
+          <div class="timeline-meta">
+            <span class="timeline-year">1994</span>
+            <span class="timeline-tag">Era Moderna</span>
+          </div>
+          <h2>Pode usar o pé!</h2>
+          <p>A FIVB liberou o toque com qualquer parte do corpo, inclusive os pés, permitindo defesas espetaculares e ralis mais longos.</p>
+        </article>
+
+        <article class="timeline-item reveal" data-era="olimpico">
+          <div class="timeline-meta">
+            <span class="timeline-year">1996</span>
+            <span class="timeline-tag">Era Olímpica</span>
+          </div>
+          <h2>Vôlei de praia nas Olimpíadas</h2>
+          <p>Em Atlanta 1996, o vôlei de praia estreou oficialmente — e o Brasil já começou fazendo história com ouro e prata no feminino.</p>
+        </article>
+
+        <article class="timeline-item reveal" data-era="moderno">
+          <div class="timeline-meta">
+            <span class="timeline-year">1998–1999</span>
+            <span class="timeline-tag">Era Moderna</span>
+          </div>
+          <h2>Líbero e sistema Rally Point</h2>
+          <p>Em 1998 surgiu o <strong>líbero</strong>, especialista em defesa. Em 1999 chegou o <em>rally point</em> (todo lance vale ponto) com sets de 25 pontos e tie-break de 15.</p>
+        </article>
+
+        <article class="timeline-item reveal" data-era="brasil">
+          <div class="timeline-meta">
+            <span class="timeline-year">2000–Hoje</span>
+            <span class="timeline-tag">Brasil</span>
+          </div>
+          <h2>Tecnologia e potência mundial</h2>
+          <p>Câmeras de alta velocidade, desafio eletrônico e estatística em tempo real marcaram o novo século, período em que o Brasil se firmou entre as maiores potências do mundo.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="rules-section">
+    <div class="container">
+      <div class="section-kicker">EVOLUÇÃO DO JOGO</div>
+      <h2>O QUE MUDOU <span>NA QUADRA.</span></h2>
+      <div class="rules-grid">
+        <article class="rule-card reveal">
+          <small>Pontuação</small>
+          <h3>Do Side-Out ao Rally Point</h3>
+          <p>Antes, só quem sacava marcava ponto. Hoje, cada rali vale 1 ponto, deixando o jogo muito mais dinâmico e intenso.</p>
+        </article>
+        <article class="rule-card reveal">
+          <small>Saque</small>
+          <h3>Rede e área de saque</h3>
+          <p>O saque pode ser feito em qualquer ponto dos 9 metros de fundo, e a bola que toca na fita e cai do outro lado segue valendo.</p>
+        </article>
+        <article class="rule-card reveal">
+          <small>Defesa</small>
+          <h3>Especialização com o Líbero</h3>
+          <p>A criação do líbero equilibrou o poder dos ataques modernos e alongou as trocas de bola.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-footer-box">
+    <div class="container">
+      <h2>CONTINUE APRENDENDO NO <span>FÊNIX DIGITAL.</span></h2>
+      <p>Explore conteúdos técnicos, regras e desafios interativos gratuitos para evoluir dentro e fora de quadra.</p>
+      <div class="cta-buttons">
+        <a class="button button-gold" href="/digital/">Acessar Fênix Digital ↗</a>
+        <a class="button button-outline" href="index.html">Voltar ao início</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="brand" href="index.html#inicio">
+    <img src="assets/logo.jpg.png" alt="Logo Vôlei Fênix">
+    <span class="brand-name">VÔLEI <b>FÊNIX</b></span>
+  </a>
+  <small>© <span id="year"></span> Vôlei Fênix. Todos os direitos reservados.</small>
+</footer>
+
+<nav class="app-bottom-nav" aria-label="Navegação do aplicativo">
+  <a href="index.html#inicio"><span class="nav-ico">🏠</span><span>Início</span></a>
+  <a href="historia.html" class="active"><span class="nav-ico">📜</span><span>História</span></a>
+  <a href="/digital/"><span class="nav-ico">📚</span><span>Digital</span></a>
+  <a href="/digital/desafios.html"><span class="nav-ico">🎯</span><span>Desafios</span></a>
+  <a href="index.html#contato"><span class="nav-ico">💬</span><span>Contato</span></a>
+</nav>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const menuButton = document.querySelector('.menu-toggle');
+const menu = document.querySelector('.main-nav');
+menuButton.addEventListener('click', function() {
+  const isOpen = menu.classList.toggle('active');
+  menuButton.setAttribute('aria-expanded', isOpen);
+  menuButton.textContent = isOpen ? '✕' : '☰';
+});
+
+document.querySelectorAll('.main-nav a').forEach(function(link) {
+  link.addEventListener('click', function() {
+    menu.classList.remove('active');
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.textContent = '☰';
+  });
+});
+
+const filterButtons = document.querySelectorAll('.filter-btn');
+const timelineItems = document.querySelectorAll('.timeline-item');
+
+filterButtons.forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    filterButtons.forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+
+    const filter = btn.dataset.filter;
+    timelineItems.forEach(function(item) {
+      if (filter === 'todos' || item.dataset.era === filter) {
+        item.classList.remove('hidden');
+      } else {
+        item.classList.add('hidden');
+      }
+    });
+  });
+});
+
+const revealElements = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  revealElements.forEach(function(el) { observer.observe(el); });
+} else {
+  revealElements.forEach(function(el) { el.classList.add('visible'); });
+}
+</script>
+<script src="/pwa.js" defer></script>
+</body>
+</html>
