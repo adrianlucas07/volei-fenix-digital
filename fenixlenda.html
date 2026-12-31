@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Reino 3D - Portão dos Dragões</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: linear-gradient(180deg, #98c7ea 0%, #f5cbd6 65%, #fce2c4 100%);
+      font-family: system-ui, -apple-system, sans-serif;
+      touch-action: none;
+    }
+    canvas { display: block; width: 100%; height: 100%; }
+
+    #joystick-zone {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      border: 2px solid rgba(255, 224, 130, 0.6);
+      backdrop-filter: blur(4px);
+      display: none;
+      z-index: 10;
+    }
+    #joystick-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(255, 209, 92, 0.92);
+      border: 2px solid rgba(120, 68, 28, 0.65);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    @media (pointer: coarse), (max-width: 900px) {
+      #joystick-zone { display: block; }
+    }
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="joystick-zone"><div id="joystick-knob"></div></div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    // --- CÉU EM DEGRADÊ PASTEL ---
+    const scene = new THREE.Scene();
+    const skyCanvas = document.createElement('canvas');
+    skyCanvas.width = 32;
+    skyCanvas.height = 256;
+    const sctx = skyCanvas.getContext('2d');
+    const grad = sctx.createLinearGradient(0, 0, 0, 256);
+    grad.addColorStop(0.0, '#78b3e6');
+    grad.addColorStop(0.45, '#d5c6e8');
+    grad.addColorStop(0.75, '#f6c3d2');
+    grad.addColorStop(1.0, '#fce0be');
+    sctx.fillStyle = grad;
+    sctx.fillRect(0, 0, 32, 256);
+    const skyTex = new THREE.CanvasTexture(skyCanvas);
+    scene.background = skyTex;
+    scene.fog = new THREE.FogExp2(0xe9c9d4, 0.011);
+
+    const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.1, 220);
+    camera.position.set(0, 5.2, 16);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
+    document.body.appendChild(renderer.domElement);
+
+    // --- LUZ ---
+    const hemi = new THREE.HemisphereLight(0xfff1f6, 0x4d7c36, 1.05);
+    scene.add(hemi);
+
+    const sun = new THREE.DirectionalLight(0xfff2d6, 1.9);
+    sun.position.set(16, 26, 18);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    const camBox = 28;
+    sun.shadow.camera.left = -camBox;
+    sun.shadow.camera.right = camBox;
+    sun.shadow.camera.top = camBox;
+    sun.shadow.camera.bottom = -camBox;
+    sun.shadow.bias = -0.0004;
+    scene.add(sun);
+
+    // --- MATERIAIS DA REFERÊNCIA ---
+    const terracottaMat = new THREE.MeshStandardMaterial({ color: 0xc87a63, roughness: 0.88 });
+    const trimGoldMat = new THREE.MeshStandardMaterial({ color: 0xf2b84b, roughness: 0.45, metalness: 0.15 });
+    const roofPurpleMat = new THREE.MeshStandardMaterial({ color: 0x7a578a, roughness: 0.78 });
+    const flagPinkMat = new THREE.MeshStandardMaterial({ color: 0xe64c82, roughness: 0.7, side: THREE.DoubleSide });
+    const dirtCliffMat = new THREE.MeshStandardMaterial({ color: 0x8d5b3b, roughness: 0.96 });
+    const statueTealMat = new THREE.MeshStandardMaterial({ color: 0x1eb8a6, roughness: 0.35, metalness: 0.25 });
+    const stonePathMat = new THREE.MeshStandardMaterial({ color: 0xd9876c, roughness: 0.9 });
+
+    // --- TERRENO COM ENCOSTAS E CAMINHO ---
+    function getTerrainHeight(x, z) {
+      let h = Math.sin(x * 0.14) * Math.cos(z * 0.14) * 0.55;
+      // Colina suave atrás da estátua
+      const hill = Math.exp(-((x * x) / 90 + ((z + 6) * (z + 6)) / 45)) * 2.1;
+      h += hill;
+      // Elevação das encostas laterais e traseiras
+      if (z < -10.5) {
+        h += Math.min(5.5, (-10.5 - z) * 0.65);
+      }
+      if (Math.abs(x) > 13.5) {
+        h += Math.min(4.2, (Math.abs(x) - 13.5) * 0.42);
+      }
+      return h;
+    }
+
+    const groundGeo = new THREE.PlaneGeometry(68, 68, 96, 96);
+    groundGeo.rotateX(-Math.PI / 2);
+    const gPos = groundGeo.attributes.position;
+    const gCols = [];
+    const cGrassA = new THREE.Color(0x63b33d);
+    const cGrassB = new THREE.Color(0x88cf4a);
+    const cPath = new THREE.Color(0xd58a6a);
+    const tmpC = new THREE.Color();
+
+    for (let i = 0; i < gPos.count; i++) {
+      const x = gPos.getX(i);
+      const z = gPos.getZ(i);
+      const y = getTerrainHeight(x, z);
+      gPos.setY(i, y);
+
+      const pathCurve = Math.sin(z * 0.24) * 1.4;
+      const onPath = Math.abs(x - pathCurve) < 2.1 && z > -9 && z < 18;
+      const onPlaza = Math.hypot(x, z + 3.2) < 4.5;
+
+      if (onPath || onPlaza) {
+        tmpC.copy(cPath);
+      } else {
+        const mix = (Math.sin(x * 0.22 + z * 0.17) + 1) * 0.5;
+        tmpC.copy(cGrassA).lerp(cGrassB, mix);
+      }
+      gCols.push(tmpC.r, tmpC.g, tmpC.b);
+    }
+    groundGeo.setAttribute('color', new THREE.Float32BufferAttribute(gCols, 3));
+    groundGeo.computeVertexNormals();
+
+    const ground = new THREE.Mesh(
+      groundGeo,
+      new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92 })
+    );
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    // Faixas de terra/barranco nas encostas laterais
+    const cliffWall = new THREE.Mesh(new THREE.CylinderGeometry(24, 26, 5.2, 28, 1, true), dirtCliffMat);
+    cliffWall.position.set(0, 1.3, -2);
+    cliffWall.material.side = THREE.DoubleSide;
+    scene.add(cliffWall);
+
+    // --- MURETAS DO CAMINHO CURVO ---
+    for (let i = -3; i <= 14; i++) {
+      const z = i * 1.15;
+      const curveX = Math.sin(z * 0.24) * 1.4;
+      [-2.55, 2.55].forEach((side) => {
+        const block = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.72, 0.98), terracottaMat);
+        const bx = curveX + side;
+        block.position.set(bx, getTerrainHeight(bx, z) + 0.34, z);
+        block.rotation.y = Math.cos(z * 0.24) * 0.32;
+        block.castShadow = true;
+        block.receiveShadow = true;
+        scene.add(block);
+      });
+    }
+
+    // Lajes centrais do caminho
+    for (let i = -2; i <= 13; i++) {
+      const z = i * 1.25;
+      const curveX = Math.sin(z * 0.24) * 1.4;
+      const slab = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.14, 0.95), stonePathMat);
+      slab.position.set(curveX, getTerrainHeight(curveX, z) + 0.06, z);
+      slab.receiveShadow = true;
+      scene.add(slab);
+    }
+
+    // --- PORTÃO / CASTELO DO FUNDO + TORRES + BANDEIRAS ---
+    const castleGroup = new THREE.Group();
+    castleGroup.position.set(0, 1.2, -12.5);
+
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(16, 6.2, 3.2), terracottaMat);
+    wall.position.y = 3.1;
+    wall.castShadow = true;
+    wall.receiveShadow = true;
+    castleGroup.add(wall);
+
+    // Arco do portão
+    const archFrame = new THREE.Mesh(new THREE.TorusGeometry(2.1, 0.55, 10, 20, Math.PI), trimGoldMat);
+    archFrame.position.set(0, 2.1, 1.65);
+    castleGroup.add(archFrame);
+
+    const archDark = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.9, 1.9, 2.2, 16),
+      new THREE.MeshStandardMaterial({ color: 0x2b1b1e, roughness: 1 })
+    );
+    archDark.rotation.x = Math.PI / 2;
+    archDark.position.set(0, 1.8, 0.9);
+    castleGroup.add(archDark);
+
+    // Gema azul no topo do arco
+    const gem = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.65, 0),
+      new THREE.MeshStandardMaterial({ color: 0x4cc9f0, emissive: 0x1b9aaa, emissiveIntensity: 0.7 })
+    );
+    gem.position.set(0, 4.75, 1.85);
+    castleGroup.add(gem);
+
+    const flags = [];
+    function addTower(x, z, radius, height, hasFlag = false) {
+      const tGroup = new THREE.Group();
+      tGroup.position.set(x, 0, z);
+
+      const cyl = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius * 1.12, height, 14), terracottaMat);
+      cyl.position.y = height / 2;
+      cyl.castShadow = true;
+      cyl.receiveShadow = true;
+      tGroup.add(cyl);
+
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(radius * 1.15, radius * 1.15, 0.45, 14), trimGoldMat);
+      band.position.y = height - 0.1;
+      tGroup.add(band);
+
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(radius * 1.32, radius * 2.5, 14), roofPurpleMat);
+      cone.position.y = height + radius * 1.25;
+      cone.castShadow = true;
+      tGroup.add(cone);
+
+      if (hasFlag) {
+        const pole = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.06, 0.06, 2.2, 6),
+          new THREE.MeshStandardMaterial({ color: 0x4a2c18 })
+        );
+        pole.position.y = height + radius * 2.5 + 1.0;
+        tGroup.add(pole);
+
+        const flag = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.75, 6, 2), flagPinkMat);
+        flag.position.set(0.75, height + radius * 2.5 + 1.65, 0);
+        tGroup.add(flag);
+        flags.push(flag);
+      }
+
+      castleGroup.add(tGroup);
+    }
+
+    addTower(-7.8, 1.2, 1.85, 8.2, true);
+    addTower(7.8, 1.2, 1.85, 8.2, true);
+    addTower(-3.8, 1.4, 1.25, 6.8, false);
+    addTower(3.8, 1.4, 1.25, 6.8, false);
+    addTower(-13.5, 2.8, 1.6, 6.4, false);
+    addTower(13.5, 2.8, 1.6, 6.4, false);
+
+    scene.add(castleGroup);
+
+    // --- ESTÁTUA DE DRAGÃO TURQUESA NO CENTRO ---
+    const statueGroup = new THREE.Group();
+    const sz = -3.8;
+    statueGroup.position.set(0, getTerrainHeight(0, sz), sz);
+
+    const pedestal = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.5, 0.65, 12), stonePathMat);
+    pedestal.position.y = 0.32;
+    pedestal.castShadow = true;
+    pedestal.receiveShadow = true;
+    statueGroup.add(pedestal);
+
+    const dragonBody = new THREE.Mesh(new THREE.CapsuleGeometry(0.75, 2.1, 8, 14), statueTealMat);
+    dragonBody.rotation.x = Math.PI / 2.4;
+    dragonBody.position.set(0, 1.55, 0);
+    dragonBody.castShadow = true;
+    statueGroup.add(dragonBody);
+
+    const dragonNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.62, 1.6, 10), statueTealMat);
+    dragonNeck.position.set(0, 2.55, 0.85);
+    dragonNeck.rotation.x = 0.35;
+    dragonNeck.castShadow = true;
+    statueGroup.add(dragonNeck);
+
+    const dragonHead = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.72, 1.25), statueTealMat);
+    dragonHead.position.set(0, 3.3, 1.35);
+    dragonHead.castShadow = true;
+    statueGroup.add(dragonHead);
+
+    [-1, 1].forEach((side) => {
+      const wing = new THREE.Mesh(new THREE.ConeGeometry(1.45, 2.8, 4), statueTealMat);
+      wing.position.set(side * 1.45, 2.65, -0.35);
+      wing.rotation.z = -side * 0.85;
+      wing.rotation.x = -0.35;
+      wing.castShadow = true;
+      statueGroup.add(wing);
+
+      const horn = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.9, 6), trimGoldMat);
+      horn.position.set(side * 0.35, 3.85, 1.0);
+      horn.rotation.x = -0.4;
+      statueGroup.add(horn);
+    });
+
+    scene.add(statueGroup);
+
+    // --- ARBUSTOS GRANDES, CIPRESTES E FLORES ---
+    const bushMat = new THREE.MeshStandardMaterial({ color: 0x3f8b31, roughness: 0.9 });
+    const bushSpots = [
+      [-9.5, -2.5, 3.2], [-11.5, 2.2, 2.7], [-8.2, 5.5, 1.8],
+      [9.5, -1.5, 2.4], [11.2, 4.5, 2.1], [-14.5, -6.5, 3.4]
+    ];
+    bushSpots.forEach(([x, z, r]) => {
+      const b = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 1), bushMat);
+      b.position.set(x, getTerrainHeight(x, z) + r * 0.45, z);
+      b.scale.set(1.25, 0.78, 1.15);
+      b.castShadow = true;
+      b.receiveShadow = true;
+      scene.add(b);
+    });
+
+    const cypressMat = new THREE.MeshStandardMaterial({ color: 0x4b7c32, roughness: 0.88 });
+    const cypressSpots = [
+      [8.4, 8.2, 1.1], [9.6, 10.5, 0.95], [-6.8, -15.5, 1.3], [6.8, -15.5, 1.25]
+    ];
+    cypressSpots.forEach(([x, z, s]) => {
+      const c = new THREE.Mesh(new THREE.ConeGeometry(1.1 * s, 5.2 * s, 8), cypressMat);
+      c.position.set(x, getTerrainHeight(x, z) + 2.4 * s, z);
+      c.castShadow = true;
+      scene.add(c);
+    });
+
+    const flowerPalette = [0xffd43b, 0x74c0fc, 0xff8787, 0xffffff];
+    for (let i = 0; i < 140; i++) {
+      const x = (Math.random() - 0.5) * 32;
+      const z = -10 + Math.random() * 26;
+      if (Math.hypot(x, z + 3.8) < 2.9) continue;
+      const f = new THREE.Mesh(
+        new THREE.ConeGeometry(0.14, 0.34, 4),
+        new THREE.MeshStandardMaterial({ color: flowerPalette[i % flowerPalette.length], roughness: 0.6 })
+      );
+      f.position.set(x, getTerrainHeight(x, z) + 0.16, z);
+      f.rotation.z = (Math.random() - 0.5) * 0.35;
+      scene.add(f);
+    }
+
+    // --- PERSONAGEM (sample-v1.glb COM FALLBACK) ---
+    const player = new THREE.Group();
+    player.position.set(0, getTerrainHeight(0, 8.2), 8.2);
+    scene.add(player);
+
+    const fallback = new THREE.Group();
+    const fBody = new THREE.Mesh(
+      new THREE.CapsuleGeometry(0.35, 0.72, 6, 12),
+      new THREE.MeshStandardMaterial({ color: 0x9b5de5, roughness: 0.55 })
+    );
+    fBody.position.y = 0.72;
+    fBody.castShadow = true;
+    fallback.add(fBody);
+    player.add(fallback);
+
+    const loader = new GLTFLoader();
+    loader.load(
+      './sample-v1.glb',
+      (gltf) => {
+        const model = gltf.scene;
+        const box = new THREE.Box3().setFromObject(model);
+        const size = new THREE.Vector3();
+        box.getSize(size);
+        const maxDim = Math.max(size.x, size.y, size.z) || 1;
+        model.scale.setScalar(1.75 / maxDim);
+
+        const scaledBox = new THREE.Box3().setFromObject(model);
+        const center = new THREE.Vector3();
+        scaledBox.getCenter(center);
+        model.position.x -= center.x;
+        model.position.z -= center.z;
+        model.position.y -= scaledBox.min.y;
+
+        model.traverse((child) => {
+          if (child.isMesh) {
+            child.castShadow = true;
+            child.receiveShadow = true;
+          }
+        });
+
+        player.remove(fallback);
+        player.add(model);
+      },
+      undefined,
+      () => {}
+    );
+
+    // --- CONTROLES ---
+    const keys = {};
+    window.addEventListener('keydown', (e) => (keys[e.code] = true));
+    window.addEventListener('keyup', (e) => (keys[e.code] = false));
+
+    let joyX = 0, joyY = 0, joyTouchId = null;
+    const joyZone = document.getElementById('joystick-zone');
+    const joyKnob = document.getElementById('joystick-knob');
+
+    joyZone.addEventListener('touchstart', (e) => {
+      const t = e.changedTouches[0];
+      joyTouchId = t.identifier;
+      updateJoy(t);
+    }, { passive: false });
+
+    joyZone.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      for (const t of e.changedTouches) if (t.identifier === joyTouchId) updateJoy(t);
+    }, { passive: false });
+
+    const resetJoy = (e) => {
+      for (const t of e.changedTouches) {
+        if (t.identifier === joyTouchId) {
+          joyTouchId = null;
+          joyX = 0; joyY = 0;
+          joyKnob.style.transform = 'translate(-50%, -50%)';
+        }
+      }
+    };
+    joyZone.addEventListener('touchend', resetJoy);
+    joyZone.addEventListener('touchcancel', resetJoy);
+
+    function updateJoy(touch) {
+      const r = joyZone.getBoundingClientRect();
+      const maxR = r.width * 0.36;
+      let dx = touch.clientX - (r.left + r.width / 2);
+      let dy = touch.clientY - (r.top + r.height / 2);
+      const dist = Math.hypot(dx, dy);
+      if (dist > maxR) { dx = (dx / dist) * maxR; dy = (dy / dist) * maxR; }
+      joyX = dx / maxR;
+      joyY = dy / maxR;
+      joyKnob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+    }
+
+    let camYaw = 0, dragging = false, lastX = 0;
+    window.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('#joystick-zone')) return;
+      dragging = true;
+      lastX = e.clientX;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      camYaw -= (e.clientX - lastX) * 0.006;
+      lastX = e.clientX;
+    });
+    window.addEventListener('pointerup', () => (dragging = false));
+
+    // --- LOOP ---
+    const clock = new THREE.Clock();
+    const moveDir = new THREE.Vector3();
+    const speed = 5.8;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+
+      let ix = joyX, iz = joyY;
+      if (keys['KeyA'] || keys['ArrowLeft']) ix -= 1;
+      if (keys['KeyD'] || keys['ArrowRight']) ix += 1;
+      if (keys['KeyW'] || keys['ArrowUp']) iz -= 1;
+      if (keys['KeyS'] || keys['ArrowDown']) iz += 1;
+
+      const len = Math.hypot(ix, iz);
+      if (len > 0.05) {
+        ix /= Math.max(1, len);
+        iz /= Math.max(1, len);
+        const s = Math.sin(camYaw), c = Math.cos(camYaw);
+        moveDir.set(ix * c + iz * s, 0, -ix * s + iz * c).normalize();
+
+        const nx = THREE.MathUtils.clamp(player.position.x + moveDir.x * speed * dt, -14.5, 14.5);
+        const nz = THREE.MathUtils.clamp(player.position.z + moveDir.z * speed * dt, -9.2, 17.5);
+        player.position.x = nx;
+        player.position.z = nz;
+
+        const targetYaw = Math.atan2(moveDir.x, moveDir.z);
+        player.rotation.y += (targetYaw - player.rotation.y) * Math.min(1, dt * 10);
+      }
+
+      player.position.y = getTerrainHeight(player.position.x, player.position.z);
+
+      const camDist = 9.2;
+      const targetCam = new THREE.Vector3(
+        player.position.x + Math.sin(camYaw) * camDist,
+        player.position.y + 4.1,
+        player.position.z + Math.cos(camYaw) * camDist
+      );
+      camera.position.lerp(targetCam, Math.min(1, dt * 6));
+      camera.lookAt(player.position.x, player.position.y + 1.4, player.position.z);
+
+      flags.forEach((flag, idx) => {
+        flag.rotation.y = Math.sin(t * 4.5 + idx) * 0.25;
+      });
+      gem.rotation.y = t * 1.6;
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
