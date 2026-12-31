@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10152c">
+<title>Vôlei Crush | Fênix Digital</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:20px 12px;
+ font-family:Arial,sans-serif;color:white;
+ background:radial-gradient(ellipse at top,#344b86,#10152c 65%);
+ display:flex;justify-content:center;
+}
+.game{width:100%;max-width:480px}
+header{text-align:center;margin:10px 0 20px}
+.logo{font-size:36px;font-weight:1000;letter-spacing:-2px;text-shadow:0 3px 0 #8a3d17,0 0 22px #ff9d32}
+.logo span{color:#ffb13b}
+.subtitle{font-size:11px;color:#aebfe4;letter-spacing:3px;margin-top:5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{background:#202b4b;border:1px solid #40547e;border-radius:13px;padding:12px 5px;text-align:center;box-shadow:0 5px 0 #10172b}
+.stat small{display:block;color:#9eafd5;font-size:10px;margin-bottom:5px}
+.stat strong{font-size:23px;color:#ffcf65}
+.objective{background:#202b4b;border:1px solid #40547e;border-radius:12px;padding:12px;margin-bottom:14px;display:flex;justify-content:space-between;font-size:13px}
+.objective strong{color:#ffcf65}
+.board-wrap{background:linear-gradient(145deg,#273b69,#182443);border:3px solid #536b9e;border-radius:17px;padding:8px;box-shadow:0 12px 30px #0007}
+.board{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;touch-action:pan-y}
+.cell{aspect-ratio:1;min-width:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#344c7c,#202f55);border:1px solid #526b9c;border-radius:9px;font-size:clamp(18px,6vw,29px);cursor:pointer;user-select:none;transition:transform .13s,filter .13s}
+.cell.selected{transform:scale(.86);background:#ffb33c;border:2px solid white;box-shadow:0 0 15px #ffce65}
+.cell.matched{animation:pop .22s ease forwards}
+@keyframes pop{50%{transform:scale(1.25);filter:brightness(2)}100%{transform:scale(.1);opacity:0}}
+.controls{display:flex;gap:8px;margin-top:15px}
+button{flex:1;border:0;border-radius:12px;padding:13px 5px;font-weight:bold;font-size:12px;cursor:pointer;color:white;background:linear-gradient(#526da8,#344779);box-shadow:0 4px 0 #1a2544}
+button:active{transform:translateY(3px);box-shadow:none}
+.message{text-align:center;min-height:28px;margin:15px 0 5px;color:#ffdc8a;font-size:14px;font-weight:bold}
+.instructions{color:#9aadd3;text-align:center;font-size:11px;line-height:1.5;margin-top:12px}
+.overlay{position:fixed;inset:0;background:#080d20dc;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}
+.modal{width:100%;max-width:340px;text-align:center;background:linear-gradient(145deg,#304878,#171e3d);border:2px solid #6e8bc0;border-radius:22px;padding:28px 20px;box-shadow:0 15px 50px #0009}
+.modal h2{color:#ffcf65;font-size:28px}
+.modal p{color:#d1dcf5}
+.modal button{width:100%;margin-top:15px}
+.combo{position:fixed;top:15%;left:50%;transform:translateX(-50%);font-size:25px;font-weight:1000;color:#ffdc67;text-shadow:0 3px 8px #000;pointer-events:none;animation:combo .8s forwards;z-index:4}
+@keyframes combo{0%{opacity:0;transform:translate(-50%,20px) scale(.5)}30%{opacity:1;transform:translate(-50%,0) scale(1.2)}100%{opacity:0;transform:translate(-50%,-55px) scale(1)}}
+</style>
+</head>
+<body>
+<main class="game">
+<header>
+ <div class="logo">🏐 VÔLEI <span>CRUSH</span></div>
+ <div class="subtitle">FÊNIX DIGITAL • DESAFIO DAS QUADRAS</div>
+</header>
+<section class="stats">
+ <div class="stat"><small>PONTUAÇÃO</small><strong id="score">0</strong></div>
+ <div class="stat"><small>MOVIMENTOS</small><strong id="moves">25</strong></div>
+ <div class="stat"><small>FASE</small><strong id="level">1</strong></div>
+</section>
+<div class="objective"><span>🎯 Meta da fase</span><strong id="goal">1.000 pontos</strong></div>
+<div class="board-wrap"><div class="board" id="board"></div></div>
+<div class="message" id="message">Combine 3 ou mais peças iguais!</div>
+<div class="controls">
+ <button id="shuffle">🔀 Misturar</button>
+ <button id="hint">💡 Dica</button>
+ <button id="restart">↻ Reiniciar</button>
+</div>
+<div class="instructions">
+ Arraste uma peça ou toque em duas peças vizinhas para trocar.<br>
+ Combine 3 ou mais símbolos iguais na horizontal ou vertical.
+</div>
+</main>
+<div class="overlay" id="overlay">
+ <div class="modal">
+  <div style="font-size:55px" id="modalIcon">🏆</div>
+  <h2 id="modalTitle">Fase concluída!</h2>
+  <p id="modalText">Você conseguiu!</p>
+  <button id="modalButton">Continuar</button>
+ </div>
+</div>
+<script>
+const symbols=["🏐","👟","🏆","🔥","💪","⭐"];
+const SIZE=8;
+const boardEl=document.getElementById("board");
+const scoreEl=document.getElementById("score");
+const movesEl=document.getElementById("moves");
+const levelEl=document.getElementById("level");
+const goalEl=document.getElementById("goal");
+const messageEl=document.getElementById("message");
+let board=[],score=0,moves=25,level=1,goal=1000;
+let selected=null,busy=false,gameOver=false,pointerStart=null;
+
+function randomSymbol(){return symbols[Math.floor(Math.random()*symbols.length)]}
+function createBoard(){
+ board=[];
+ for(let r=0;r<SIZE;r++){
+  board[r]=[];
+  for(let c=0;c<SIZE;c++){
+   let s;
+   do{s=randomSymbol()}
+   while((c>=2&&board[r][c-1]===s&&board[r][c-2]===s)||(r>=2&&board[r-1][c]===s&&board[r-2][c]===s));
+   board[r][c]=s;
+  }
+ }
+}
+function render(){
+ boardEl.innerHTML="";
+ for(let r=0;r<SIZE;r++)for(let c=0;c<SIZE;c++){
+  const cell=document.createElement("div");
+  cell.className="cell";cell.textContent=board[r][c]||"";
+  cell.dataset.r=r;cell.dataset.c=c;
+  if(selected&&selected.r===r&&selected.c===c)cell.classList.add("selected");
+  cell.addEventListener("click",()=>handleCell(r,c));
+  boardEl.appendChild(cell);
+ }
+ scoreEl.textContent=score.toLocaleString("pt-BR");
+ movesEl.textContent=moves;levelEl.textContent=level;
+ goalEl.textContent=goal.toLocaleString("pt-BR")+" pontos";
+}
+function findMatches(){
+ const found=new Set();
+ for(let r=0;r<SIZE;r++){
+  let count=1;
+  for(let c=1;c<=SIZE;c++){
+   if(c<SIZE&&board[r][c]&&board[r][c]===board[r][c-1])count++;
+   else{
+    if(count>=3)for(let k=c-count;k<c;k++)found.add(r+","+k);
+    count=1;
+   }
+  }
+ }
+ for(let c=0;c<SIZE;c++){
+  let count=1;
+  for(let r=1;r<=SIZE;r++){
+   if(r<SIZE&&board[r][c]&&board[r][c]===board[r-1][c])count++;
+   else{
+    if(count>=3)for(let k=r-count;k<r;k++)found.add(k+","+c);
+    count=1;
+   }
+  }
+ }
+ return [...found].map(x=>x.split(",").map(Number));
+}
+function swap(a,b){
+ const temp=board[a.r][a.c];
+ board[a.r][a.c]=board[b.r][b.c];
+ board[b.r][b.c]=temp;
+}
+function adjacent(a,b){return Math.abs(a.r-b.r)+Math.abs(a.c-b.c)===1}
+function handleCell(r,c){
+ if(busy||gameOver)return;
+ const pos={r,c};
+ if(!selected){selected=pos;render();return}
+ if(selected.r===r&&selected.c===c){selected=null;render();return}
+ if(adjacent(selected,pos)){const first=selected;selected=null;performSwap(first,pos)}
+ else{selected=pos;render()}
+}
+function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
+async function performSwap(a,b){
+ if(busy||gameOver)return;
+ busy=true;swap(a,b);render();await wait(130);
+ let matches=findMatches();
+ if(!matches.length){
+  swap(a,b);render();
+  messageEl.textContent="Essa troca não formou uma combinação!";
+  busy=false;return;
+ }
+ moves--;await clearMatches(matches);busy=false;checkGame();
+}
+async function clearMatches(matches){
+ let multiplier=1;
+ while(matches.length){
+  const cells=[...boardEl.children];
+  matches.forEach(([r,c])=>cells[r*SIZE+c]?.classList.add("matched"));
+  const points=matches.length*50*multiplier;
+  score+=points;messageEl.textContent="+"+points+" pontos!";
+  if(matches.length>=4)showCombo("🔥 COMBO x"+multiplier+"!");
+  await wait(220);
+  matches.forEach(([r,c])=>board[r][c]=null);
+  for(let c=0;c<SIZE;c++){
+   const remaining=[];
+   for(let r=SIZE-1;r>=0;r--)if(board[r][c]!==null)remaining.push(board[r][c]);
+   for(let r=SIZE-1;r>=0;r--)board[r][c]=remaining[SIZE-1-r]||randomSymbol();
+  }
+  render();await wait(180);matches=findMatches();multiplier++;
+ }
+}
+function showCombo(text){
+ const el=document.createElement("div");el.className="combo";el.textContent=text;
+ document.body.appendChild(el);setTimeout(()=>el.remove(),850);
+}
+function checkGame(){
+ if(score>=goal){
+  gameOver=true;
+  document.getElementById("modalIcon").textContent="🏆";
+  document.getElementById("modalTitle").textContent="Fase concluída!";
+  document.getElementById("modalText").textContent="Você conseguiu "+score.toLocaleString("pt-BR")+" pontos!";
+  document.getElementById("modalButton").textContent="Próxima fase";showModal();return;
+ }
+ if(moves<=0){
+  gameOver=true;
+  document.getElementById("modalIcon").textContent="🏐";
+  document.getElementById("modalTitle").textContent="Fim de jogo!";
+  document.getElementById("modalText").textContent="Você fez "+score.toLocaleString("pt-BR")+" pontos.";
+  document.getElementById("modalButton").textContent="Tentar novamente";showModal();
+ }
+}
+function showModal(){document.getElementById("overlay").style.display="flex"}
+function restart(){
+ score=0;moves=25;level=1;goal=1000;selected=null;busy=false;gameOver=false;
+ document.getElementById("overlay").style.display="none";
+ createBoard();render();messageEl.textContent="Combine 3 ou mais peças iguais!";
+}
+document.getElementById("modalButton").addEventListener("click",()=>{
+ document.getElementById("overlay").style.display="none";
+ if(score>=goal){
+  level++;goal=Math.round(goal*1.5);moves=25;score=0;gameOver=false;
+  createBoard();render();messageEl.textContent="Nova fase! Vamos jogar!";
+ }else restart();
+});
+document.getElementById("restart").addEventListener("click",restart);
+document.getElementById("shuffle").addEventListener("click",()=>{
+ if(busy||gameOver)return;
+ createBoard();selected=null;render();messageEl.textContent="Tabuleiro misturado!";
+});
+function findPossibleMove(){
+ for(let r=0;r<SIZE;r++)for(let c=0;c<SIZE;c++){
+  const a={r,c};
+  for(const b of [{r:r+1,c},{r,c:c+1}]){
+   if(b.r>=SIZE||b.c>=SIZE)continue;
+   swap(a,b);const valid=findMatches().length>0;swap(a,b);
+   if(valid)return [a,b];
+  }
+ }
+ return null;
+}
+document.getElementById("hint").addEventListener("click",()=>{
+ if(busy||gameOver)return;
+ const move=findPossibleMove();
+ if(move){selected=move[0];render();messageEl.textContent="Experimente trocar essa peça!"}
+ else messageEl.textContent="Misture o tabuleiro para continuar!";
+});
+boardEl.addEventListener("pointerdown",e=>{
+ const cell=e.target.closest(".cell");
+ if(!cell||busy||gameOver)return;
+ pointerStart={r:Number(cell.dataset.r),c:Number(cell.dataset.c),x:e.clientX,y:e.clientY};
+});
+boardEl.addEventListener("pointerup",e=>{
+ if(!pointerStart)return;
+ const start=pointerStart;pointerStart=null;
+ const dx=e.clientX-start.x,dy=e.clientY-start.y;
+ if(Math.abs(dx)+Math.abs(dy)<15)return;
+ let r=start.r,c=start.c;
+ if(Math.abs(dx)>Math.abs(dy))c+=dx>0?1:-1;
+ else r+=dy>0?1:-1;
+ if(r>=0&&r<SIZE&&c>=0&&c<SIZE){selected=null;performSwap(start,{r,c})}
+});
+createBoard();render();
+</script>
+</body>
+</html>
