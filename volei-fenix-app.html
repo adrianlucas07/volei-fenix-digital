@@ -1,0 +1,2319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0A1628" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Vôlei Fênix - Lauro de Freitas - BA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            fx: {
+              bg: '#0A1628',
+              card: '#132238',
+              cardHover: '#192D4A',
+              gold: '#F5C518',
+              red: '#E63946',
+              green: '#2ECC71',
+              muted: '#94A3B8'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #060E1A;
+      color: #FFFFFF;
+      -webkit-tap-highlight-color: transparent;
+    }
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: #0A1628; }
+    ::-webkit-scrollbar-thumb { background: #2A4365; border-radius: 9999px; }
+    .safe-bottom { padding-bottom: calc(5.8rem + env(safe-area-inset-bottom)); }
+    .tab-active { color: #F5C518; }
+    .tab-active svg { filter: drop-shadow(0 0 6px rgba(245, 197, 24, 0.45)); }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .modal-sheet { animation: slideUp 0.22s ease-out; }
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center">
+  <!-- Container Mobile-First -->
+  <div class="w-full max-w-md min-h-screen bg-fx-bg flex flex-col relative shadow-2xl border-x border-white/5">
+
+    <!-- Cabeçalho Fixo -->
+    <header class="sticky top-0 z-30 bg-fx-bg/95 backdrop-blur-md border-b border-fx-gold/25 px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-fx-gold flex items-center justify-center shadow-lg shadow-fx-gold/20 shrink-0 overflow-hidden">
+          <img src="LOGOGER.JPG" alt="Logo Vôlei Fênix" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <svg class="w-6 h-6 text-fx-bg hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M5.6 5.6c3.8 2.8 5.2 6.8 6.4 12.8"/>
+            <path d="M18.4 5.6C14.6 8.4 13.2 12.4 12 18.4"/>
+            <path d="M3.2 13.5c3.5-1.2 7.5-1.5 11.8-.6"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base font-extrabold tracking-tight leading-none text-white truncate">Vôlei <span class="text-fx-gold">Fênix</span></h1>
+          <p class="text-[10px] text-fx-muted font-medium mt-0.5 truncate">Lauro de Freitas - BA</p>
+        </div>
+      </div>
+
+      <!-- Botão Quem está editando + Sincronização Rápida -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="abrirModalEditor()" class="text-[10px] font-bold px-2.5 py-1.5 rounded-full bg-fx-card border border-white/15 text-slate-200 hover:border-fx-gold/50 max-w-[115px] truncate" title="Alterar nome de quem está editando">
+          👤 <span id="header-editor-name">Equipe</span>
+        </button>
+        <button onclick="abrirModalSync()" class="w-8 h-8 rounded-full bg-fx-gold/15 border border-fx-gold/40 text-fx-gold flex items-center justify-center hover:bg-fx-gold/25" title="Compartilhar / Sincronizar Dados">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5-5 5 5M12 5v12"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main id="app-content" class="flex-1 px-4 py-4 safe-bottom"></main>
+
+    <!-- Barra de Navegação Inferior Fixa (6 Abas Compactas) -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-fx-bg/95 backdrop-blur-md border-t border-white/10 px-0.5 py-2 flex items-center justify-around shadow-2xl">
+      <button data-tab="inicio" class="nav-btn flex flex-col items-center gap-0.5 px-1.5 py-1.5 rounded-xl transition-colors text-fx-muted">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/>
+        </svg>
+        <span class="text-[9px] font-semibold">Início</span>
+      </button>
+
+      <button data-tab="treinos" class="nav-btn flex flex-col items-center gap-0.5 px-1.5 py-1.5 rounded-xl transition-colors text-fx-muted">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+        </svg>
+        <span class="text-[9px] font-semibold">Treinos</span>
+      </button>
+
+      <button data-tab="chamada" class="nav-btn flex flex-col items-center gap-0.5 px-1.5 py-1.5 rounded-xl transition-colors text-fx-muted">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <span class="text-[9px] font-semibold">Chamada</span>
+      </button>
+
+      <button data-tab="atletas" class="nav-btn flex flex-col items-center gap-0.5 px-1.5 py-1.5 rounded-xl transition-colors text-fx-muted">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+        <span class="text-[9px] font-semibold">Atletas</span>
+      </button>
+
+      <button data-tab="caixa" class="nav-btn flex flex-col items-center gap-0.5 px-1.5 py-1.5 rounded-xl transition-colors text-fx-muted">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <span class="text-[9px] font-semibold">Caixa</span>
+      </button>
+
+      <button data-tab="extras" class="nav-btn flex flex-col items-center gap-0.5 px-1.5 py-1.5 rounded-xl transition-colors text-fx-muted">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+        </svg>
+        <span class="text-[9px] font-semibold">Extras</span>
+      </button>
+    </nav>
+
+    <!-- Toast de Notificação -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[80] px-4 py-2.5 rounded-xl text-xs font-extrabold shadow-2xl transition-all duration-300 opacity-0 pointer-events-none max-w-[92%] text-center"></div>
+
+    <!-- Modal Principal -->
+    <div id="modal-overlay" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="modal-sheet w-full max-w-md bg-fx-card border border-fx-gold/30 rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+        <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between shrink-0">
+          <h2 id="modal-title" class="text-base font-extrabold text-white"></h2>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-slate-300 hover:bg-white/20">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div id="modal-body" class="p-5 overflow-y-auto flex-1"></div>
+      </div>
+    </div>
+
+    <!-- Modal de Confirmação -->
+    <div id="confirm-overlay" class="fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+      <div class="modal-sheet w-full max-w-xs bg-fx-card border border-fx-red/40 rounded-3xl p-5 shadow-2xl text-center space-y-4">
+        <div class="w-12 h-12 mx-auto rounded-full bg-fx-red/15 text-fx-red flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+        </div>
+        <div>
+          <h3 id="confirm-title" class="text-base font-extrabold text-white">Confirmar ação</h3>
+          <p id="confirm-msg" class="text-xs text-fx-muted mt-1.5 leading-relaxed"></p>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button onclick="closeConfirm()" class="py-2.5 rounded-xl bg-white/10 text-white text-xs font-bold hover:bg-white/15">Cancelar</button>
+          <button id="confirm-ok-btn" class="py-2.5 rounded-xl bg-fx-red text-white text-xs font-extrabold hover:opacity-90">Confirmar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input oculto para importar JSON -->
+    <input type="file" id="import-json-input" accept="application/json,.json" class="hidden" onchange="handleImportJSON(event)" />
+  </div>
+
+  <script>
+    // =========================================================
+    // CONSTANTES, CONFIGURAÇÕES E ESTADO PADRÃO
+    // =========================================================
+    const STORAGE_KEY = 'volei_fenix_collab_v3';
+    const EDITOR_KEY = 'volei_fenix_editor_name';
+    const POSICOES = ['Ponteiro', 'Levantador', 'Líbero', 'Central', 'Oposto', 'Iniciante'];
+    const STATUS_MENSALIDADE = ['Pago', 'Pendente', 'Isento'];
+    const TIPOS_BLOCO = ['Aquecimento', 'Fundamento', 'Coletivo', 'Físico', 'Tático', 'Volta à calma'];
+    const CATEGORIAS_CAIXA = [
+      'Pix Solidário',
+      'Mensalidade',
+      'Doação',
+      'Evento/Rifa',
+      'Material Esportivo',
+      'Quadra/Aluguel',
+      'Água/Lanche',
+      'Arbitragem/Torneio',
+      'Outros'
+    ];
+    const FORMAS_PAGAMENTO = ['Pix', 'Dinheiro', 'Cartão', 'Outro'];
+
+    function getHojeISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatarDataBR(iso) {
+      if (!iso) return '-';
+      const [y, m, d] = iso.split('-');
+      return d && m && y ? `${d}/${m}/${y}` : iso;
+    }
+
+    function getEditorName() {
+      return localStorage.getItem(EDITOR_KEY) || 'Equipe';
+    }
+
+    function setEditorName(nome) {
+      const limpo = (nome || '').trim() || 'Equipe';
+      localStorage.setItem(EDITOR_KEY, limpo);
+      const el = document.getElementById('header-editor-name');
+      if (el) el.textContent = limpo;
+    }
+
+    function getDefaultState() {
+      const hoje = getHojeISO();
+      return {
+        config: {
+          valorMensalidade: 50,
+          cloudUrl: '',
+          pixChave: 'voleifenix@exemplo.com',
+          pixRecebedor: 'Projeto Vôlei Fênix',
+          pixValorSugerido: 20
+        },
+        turmas: [
+          { id: 't1', nome: 'PEC 3000 - Masculino (Terças)', local: 'Quadra PEC 3000', dia: 'Terças', horario: '18:00–19:30', naipe: 'Masculino' },
+          { id: 't2', nome: 'PEC 3000 - Feminino (Quintas)', local: 'Quadra PEC 3000', dia: 'Quintas', horario: '18:30–20:00', naipe: 'Feminino' },
+          { id: 't3', nome: 'PEC 3000 - Masculino (Domingos)', local: 'Quadra PEC 3000', dia: 'Domingos', horario: '07:30', naipe: 'Masculino' },
+          { id: 't4', nome: 'PEC 3000 - Feminino (Domingos)', local: 'Quadra PEC 3000', dia: 'Domingos', horario: '09:30', naipe: 'Feminino' },
+          { id: 't5', nome: 'Ginásio Municipal - Masculino', local: 'Ginásio Municipal de Lauro de Freitas', dia: 'Segundas', horario: '18:30', naipe: 'Masculino' }
+        ],
+        atletas: [
+          {
+            id: 'a1', nome: 'Lucas Andrade', telefone: '71991234501', emergencia: '71988112233 (Mãe)', nascimento: '2002-04-12',
+            turmaIds: ['t1', 't3'], posicao: 'Ponteiro', camisa: '10', mensalidade: 'Pago',
+            avaliacao: { saque: 4, passe: 4, defesa: 3, ataque: 5 },
+            obs: 'Ótima potência no ataque pela ponta. Evoluindo na recepção.'
+          },
+          {
+            id: 'a2', nome: 'Gabriel Santos', telefone: '71993456703', emergencia: '', nascimento: '2001-08-21',
+            turmaIds: ['t1'], posicao: 'Central', camisa: '14', mensalidade: 'Pendente',
+            avaliacao: { saque: 3, passe: 2, defesa: 3, ataque: 4 },
+            obs: 'Bom tempo de bloqueio. Lembrar da mensalidade deste mês.'
+          },
+          {
+            id: 'a3', nome: 'Beatriz Almeida', telefone: '71995678905', emergencia: '', nascimento: '2003-02-05',
+            turmaIds: ['t2', 't4'], posicao: 'Oposto', camisa: '12', mensalidade: 'Pago',
+            avaliacao: { saque: 4, passe: 3, defesa: 3, ataque: 5 },
+            obs: 'Decisiva na saída de rede e saque potente.'
+          },
+          {
+            id: 'a4', nome: 'Camila Ferreira', telefone: '71996789006', emergencia: '', nascimento: '2000-11-18',
+            turmaIds: ['t2'], posicao: 'Levantador', camisa: '5', mensalidade: 'Isento',
+            avaliacao: { saque: 4, passe: 4, defesa: 4, ataque: 3 },
+            obs: 'Muito assídua e excelente liderança técnica.'
+          },
+          {
+            id: 'a5', nome: 'João Pedro Lima', telefone: '71997890107', emergencia: '', nascimento: '2006-06-30',
+            turmaIds: ['t3'], posicao: 'Iniciante', camisa: '19', mensalidade: 'Pendente',
+            avaliacao: { saque: 2, passe: 3, defesa: 3, ataque: 2 },
+            obs: 'Ótima evolução nos fundamentos básicos de manchete.'
+          },
+          {
+            id: 'a6', nome: 'Mariana Souza', telefone: '71998901208', emergencia: '', nascimento: '2002-09-14',
+            turmaIds: ['t4'], posicao: 'Ponteiro', camisa: '8', mensalidade: 'Pago',
+            avaliacao: { saque: 4, passe: 4, defesa: 4, ataque: 4 },
+            obs: 'Atleta muito completa e participativa.'
+          },
+          {
+            id: 'a7', nome: 'Mateus Oliveira', telefone: '71992345602', emergencia: '', nascimento: '1999-03-09',
+            turmaIds: ['t5'], posicao: 'Levantador', camisa: '7', mensalidade: 'Pago',
+            avaliacao: { saque: 4, passe: 3, defesa: 4, ataque: 3 },
+            obs: 'Boa leitura de jogo e distribuição rápida.'
+          },
+          {
+            id: 'a8', nome: 'Rafael Costa', telefone: '71994567804', emergencia: '', nascimento: '2001-12-01',
+            turmaIds: ['t5'], posicao: 'Líbero', camisa: '2', mensalidade: 'Pago',
+            avaliacao: { saque: 3, passe: 5, defesa: 5, ataque: 2 },
+            obs: 'Excelente cobertura defensiva e passe A.'
+          }
+        ],
+        treinos: [
+          {
+            id: 'tr1',
+            titulo: 'Recepção + Saque Direcionado',
+            turmaId: 't1',
+            data: hoje,
+            material: '12 bolas, 6 cones, elástico de marcação',
+            obs: 'Focar na base baixa e direcionamento do passe para a zona 2/3.',
+            blocos: [
+              { tipo: 'Aquecimento', nome: 'Toque e manchete em duplas', duracao: 15, descricao: 'Controle contínuo sem deixar a bola cair.' },
+              { tipo: 'Fundamento', nome: 'Saque por cima nos cones', duracao: 20, descricao: 'Mirar nas zonas 1 e 5 com consistência.' },
+              { tipo: 'Fundamento', nome: 'Recepção em trio', duracao: 25, descricao: 'Receber saque curto e longo e levantar.' },
+              { tipo: 'Coletivo', nome: 'Mini-jogo 4x4', duracao: 30, descricao: 'Pontos valendo em dobro após passe A.' }
+            ]
+          },
+          {
+            id: 'tr2',
+            titulo: 'Transição Ofensiva e Coletivo',
+            turmaId: 't2',
+            data: hoje,
+            material: '10 bolas, rede ajustada, coletes',
+            obs: 'Atenção ao tempo de chamada do bloqueio duplo e cobertura.',
+            blocos: [
+              { tipo: 'Aquecimento', nome: 'Trote leve + mobilidade de ombro', duracao: 10, descricao: 'Deslocamento lateral nas linhas da quadra.' },
+              { tipo: 'Fundamento', nome: 'Passada de ataque 3 passos', duracao: 25, descricao: 'Batida na paralela e diagonal.' },
+              { tipo: 'Coletivo', nome: 'Coletivo 6x6 com rodízio', duracao: 45, descricao: 'Sets de 15 pontos com foco em transição.' }
+            ]
+          }
+        ],
+        drills: [
+          { id: 'd1', tipo: 'Aquecimento', nome: 'Toque e manchete em duplas', duracao: 15, descricao: 'Sequência contínua alternando toque e manchete.' },
+          { id: 'd2', tipo: 'Fundamento', nome: 'Saque por cima nos cones (Z1/Z5)', duracao: 20, descricao: '3 séries de 10 saques direcionados.' },
+          { id: 'd3', tipo: 'Fundamento', nome: 'Recepção em trio + levantamento', duracao: 25, descricao: 'Passe A direcionado para a rede.' },
+          { id: 'd4', tipo: 'Tático', nome: 'Defesa + contra-ataque rápido', duracao: 20, descricao: 'Cobertura de ataque e transição.' },
+          { id: 'd5', tipo: 'Coletivo', nome: 'Mini-jogo 4x4 com bonificação', duracao: 30, descricao: 'Ponto em dobro após defesa e ataque.' }
+        ],
+        chamadas: [
+          { id: 'c1', turmaId: 't1', data: hoje, obs: 'Ótima energia da turma no coletivo.', registros: { a1: 'P', a2: 'A' } },
+          { id: 'c2', turmaId: 't2', data: hoje, obs: 'Foco bom no ataque pela saída.', registros: { a3: 'P', a4: 'P' } },
+          { id: 'c3', turmaId: 't5', data: hoje, obs: 'Ginásio cheio, bom ritmo.', registros: { a7: 'P', a8: 'P' } }
+        ],
+        avisos: [
+          { id: 'av1', texto: 'Levar coletes e bomba de encher bola para o treino de domingo no PEC 3000!', fixado: true, autor: 'Equipe', data: hoje },
+          { id: 'av2', texto: 'Confirmar presença dos atletas para o amistoso do próximo sábado.', fixado: false, autor: 'Equipe', data: hoje }
+        ],
+        jogos: [
+          { id: 'j1', data: hoje, hora: '15:00', local: 'Ginásio Municipal de Lauro de Freitas', adversario: 'Lauro Vôlei', placar: '2x1', resultado: 'Vitória', obs: 'Amistoso preparatório.' }
+        ],
+        logs: [
+          { id: 'l1', autor: 'Sistema', acao: 'App Vôlei Fênix iniciado em modo colaborativo aberto', data: new Date().toLocaleString('pt-BR') }
+        ],
+        caixa: [
+          { id: 'cx1', tipo: 'entrada', valor: 120.00, data: hoje, descricao: 'Cota Pix Solidário - Turma Terça', categoria: 'Pix Solidário', pessoa: 'Lucas Andrade', formaPagamento: 'Pix', obs: 'Contribuição coletiva do mês.', autor: 'Equipe' },
+          { id: 'cx2', tipo: 'saida', valor: 45.00, data: hoje, descricao: 'Água mineral e gelo para treino', categoria: 'Água/Lanche', pessoa: 'Comissão Técnica', formaPagamento: 'Pix', obs: 'Treino no PEC 3000.', autor: 'Equipe' }
+        ]
+      };
+    }
+
+    function normalizeState(s) {
+      const def = getDefaultState();
+      const merged = { ...def, ...s };
+      merged.config = { ...def.config, ...(s?.config || {}) };
+      if (!Array.isArray(merged.drills)) merged.drills = def.drills;
+      if (!Array.isArray(merged.avisos)) merged.avisos = def.avisos;
+      if (!Array.isArray(merged.jogos)) merged.jogos = def.jogos;
+      if (!Array.isArray(merged.logs)) merged.logs = def.logs;
+      if (!Array.isArray(merged.caixa)) merged.caixa = [];
+      // Migrar turmaId único -> turmaIds array se necessário
+      merged.atletas = (merged.atletas || []).map(a => ({
+        ...a,
+        turmaIds: Array.isArray(a.turmaIds) ? a.turmaIds : (a.turmaId ? [a.turmaId] : []),
+        avaliacao: a.avaliacao || {
+          saque: 3,
+          passe: a.avaliacao?.recepcao || 3,
+          defesa: a.avaliacao?.defesa || 3,
+          ataque: a.avaliacao?.ataque || 3
+        }
+      }));
+      return merged;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        return normalizeState(JSON.parse(raw));
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Erro ao salvar no dispositivo.', 'error');
+      }
+    }
+
+    function addLog(acao) {
+      if (!Array.isArray(state.logs)) state.logs = [];
+      state.logs.unshift({
+        id: 'l' + Date.now() + Math.random().toString(36).slice(2, 5),
+        autor: getEditorName(),
+        acao,
+        data: new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+      });
+      if (state.logs.length > 40) state.logs = state.logs.slice(0, 40);
+    }
+
+    let state = loadState();
+    let currentTab = 'inicio';
+    let treinosSubTab = 'planos'; // 'planos' | 'drills' | 'timer'
+    let extrasSubTab = 'sorteador'; // 'sorteador' | 'placar' | 'jogos' | 'financeiro' | 'backup'
+
+    // Chamada state
+    let chamadaTurmaId = state.turmas[0]?.id || '';
+    let chamadaData = getHojeISO();
+    let chamadaObs = '';
+    let chamadaRascunho = {};
+
+    // Filtros Atletas
+    let filtroBusca = '';
+    let filtroTurma = 'todas';
+    let filtroPosicao = 'todas';
+    let filtroMensalidade = 'todas';
+
+    // Filtros Caixa / Pix Solidário
+    let filtroCaixaMes = 'todos'; // 'todos' ou 'YYYY-MM'
+    let filtroCaixaTipo = 'todos'; // 'todos' | 'entrada' | 'saida'
+    let filtroCaixaBusca = '';
+
+    // Drafts
+    let draftBlocos = [];
+    let draftAvaliacao = { saque: 3, passe: 3, defesa: 3, ataque: 3 };
+    let confirmCallback = null;
+
+    // Timer de Treino
+    let timerSeconds = 15 * 60;
+    let timerInitial = 15 * 60;
+    let timerInterval = null;
+    let timerRunning = false;
+
+    // Placar Rápido de Vôlei
+    let placar = {
+      timeA: 'Fênix',
+      timeB: 'Visitante',
+      ptsA: 0,
+      ptsB: 0,
+      setsA: 0,
+      setsB: 0,
+      ladoInvertido: false,
+      historico: []
+    };
+
+    // Sorteador de Times
+    let sorteadorTurma = 'todas';
+    let sorteadorQtd = 2;
+    let sorteadorSelecionados = [];
+    let sorteadorResultado = [];
+
+    // =========================================================
+    // UTILITÁRIOS DE UI & COMPARTILHAMENTO
+    // =========================================================
+    function showToast(msg, type = 'success') {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'fixed top-20 left-1/2 -translate-x-1/2 z-[80] px-4 py-2.5 rounded-xl text-xs font-extrabold shadow-2xl transition-all duration-300 max-w-[92%] text-center ';
+      if (type === 'error') el.className += 'bg-fx-red text-white opacity-100';
+      else if (type === 'gold') el.className += 'bg-fx-gold text-fx-bg opacity-100';
+      else el.className += 'bg-fx-green text-fx-bg opacity-100';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0', 'pointer-events-none');
+      }, 2500);
+    }
+
+    function openModal(title, html) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = html;
+      const ov = document.getElementById('modal-overlay');
+      ov.classList.remove('hidden');
+      ov.classList.add('flex');
+    }
+
+    function closeModal() {
+      const ov = document.getElementById('modal-overlay');
+      ov.classList.add('hidden');
+      ov.classList.remove('flex');
+    }
+
+    document.getElementById('modal-overlay').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-overlay') closeModal();
+    });
+
+    function openConfirm(title, msg, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-msg').textContent = msg;
+      confirmCallback = onConfirm;
+      const ov = document.getElementById('confirm-overlay');
+      ov.classList.remove('hidden');
+      ov.classList.add('flex');
+    }
+
+    function closeConfirm() {
+      const ov = document.getElementById('confirm-overlay');
+      ov.classList.add('hidden');
+      ov.classList.remove('flex');
+      confirmCallback = null;
+    }
+
+    document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+      const cb = confirmCallback;
+      closeConfirm();
+      if (cb) cb();
+    });
+
+    function copyText(text, successMsg = 'Copiado para o WhatsApp!') {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg, 'gold');
+      } catch (e) {
+        showToast('Erro ao copiar texto.', 'error');
+      }
+    }
+
+    function getTurmaById(id) {
+      return state.turmas.find(t => t.id === id) || { nome: 'Turma removida', local: '-', dia: '', horario: '', naipe: '' };
+    }
+
+    function atletaNaTurma(a, turmaId) {
+      return Array.isArray(a.turmaIds) && a.turmaIds.includes(turmaId);
+    }
+
+    function mediaAtleta(a) {
+      const av = a.avaliacao || {};
+      const soma = (Number(av.saque) || 0) + (Number(av.passe) || 0) + (Number(av.defesa) || 0) + (Number(av.ataque) || 0);
+      return soma / 4;
+    }
+
+    function calcFreqAtleta(atletaId) {
+      let total = 0, presencas = 0;
+      state.chamadas.forEach(c => {
+        const s = c.registros?.[atletaId];
+        if (s) {
+          total++;
+          if (s === 'P' || s === 'A') presencas++;
+        }
+      });
+      return total === 0 ? null : Math.round((presencas / total) * 100);
+    }
+
+    function calcFreqGeral() {
+      let total = 0, presencas = 0;
+      state.chamadas.forEach(c => {
+        Object.values(c.registros || {}).forEach(s => {
+          if (s) {
+            total++;
+            if (s === 'P' || s === 'A') presencas++;
+          }
+        });
+      });
+      return total === 0 ? 0 : Math.round((presencas / total) * 100);
+    }
+
+    function sanitizePhone(phone) {
+      const digits = (phone || '').replace(/\D/g, '');
+      if (!digits) return '';
+      return digits.startsWith('55') ? digits : '55' + digits;
+    }
+
+    function carregarRascunhoChamada() {
+      const existente = state.chamadas.find(c => c.turmaId === chamadaTurmaId && c.data === chamadaData);
+      chamadaRascunho = existente ? { ...existente.registros } : {};
+      chamadaObs = existente ? (existente.obs || '') : '';
+    }
+
+    function tocarBipe() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.25, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.45);
+      } catch (e) {}
+      if (navigator.vibrate) navigator.vibrate([250, 100, 250]);
+    }
+
+    // =========================================================
+    // MODO COLABORATIVO (EDITOR & SINCRONIZAÇÃO VIA CÓDIGO)
+    // =========================================================
+    function abrirModalEditor() {
+      const atual = getEditorName();
+      openModal('Quem está editando?', `
+        <form onsubmit="salvarEditor(event)" class="space-y-3">
+          <p class="text-xs text-fx-muted leading-relaxed">
+            O app está em <strong>modo colaborativo aberto</strong>: qualquer pessoa com acesso pode editar tudo. Informe seu nome apenas para registrar no histórico de atividades.
+          </p>
+          <input id="editor-input" type="text" value="${atual}" placeholder="Ex: Técnico Adrian, Auxiliar Marcos..." class="w-full rounded-xl bg-fx-bg border border-white/15 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-fx-gold" />
+          <button type="submit" class="w-full py-3 rounded-xl bg-fx-gold text-fx-bg font-extrabold text-sm">Salvar Nome</button>
+        </form>
+      `);
+    }
+
+    function salvarEditor(e) {
+      e.preventDefault();
+      setEditorName(document.getElementById('editor-input').value);
+      closeModal();
+      showToast(`Editando como: ${getEditorName()}`, 'gold');
+    }
+
+    function gerarCodigoSync() {
+      try {
+        const json = JSON.stringify(state);
+        return btoa(unescape(encodeURIComponent(json)));
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function importarCodigoSync(codigo) {
+      try {
+        const limpo = (codigo || '').trim();
+        if (!limpo) return showToast('Cole um código válido.', 'error');
+        const json = decodeURIComponent(escape(atob(limpo)));
+        const parsed = JSON.parse(json);
+        if (!parsed.turmas || !parsed.atletas) {
+          return showToast('Código de sincronização inválido.', 'error');
+        }
+        state = normalizeState(parsed);
+        addLog('Dados sincronizados via código compartilhado');
+        saveState();
+        closeModal();
+        render();
+        showToast('Dados atualizados com sucesso!');
+      } catch (e) {
+        showToast('Não foi possível ler o código.', 'error');
+      }
+    }
+
+    function abrirModalSync() {
+      const code = gerarCodigoSync();
+      openModal('Compartilhar / Sincronizar', `
+        <div class="space-y-4">
+          <div class="rounded-xl bg-fx-bg border border-fx-gold/30 p-3 space-y-2">
+            <p class="text-xs font-extrabold text-fx-gold">1. Enviar dados atuais para outro celular</p>
+            <p class="text-[11px] text-fx-muted">Copie o código abaixo e envie no grupo da comissão técnica no WhatsApp.</p>
+            <textarea readonly rows="3" class="w-full rounded-lg bg-fx-card border border-white/10 p-2 text-[10px] text-slate-300 font-mono">${code}</textarea>
+            <button onclick="copyText('${code.replace(/'/g, "\\'")}', 'Código de sincronização copiado!')" class="w-full py-2.5 rounded-xl bg-fx-gold text-fx-bg font-extrabold text-xs">
+              Copiar Código de Sincronização
+            </button>
+          </div>
+
+          <div class="rounded-xl bg-fx-bg border border-white/10 p-3 space-y-2">
+            <p class="text-xs font-extrabold text-white">2. Receber dados de outro celular</p>
+            <textarea id="sync-paste-input" rows="3" placeholder="Cole aqui o código recebido..." class="w-full rounded-lg bg-fx-card border border-white/15 p-2 text-[10px] text-white font-mono focus:outline-none focus:border-fx-gold"></textarea>
+            <button onclick="importarCodigoSync(document.getElementById('sync-paste-input').value)" class="w-full py-2.5 rounded-xl bg-fx-green text-fx-bg font-extrabold text-xs">
+              Importar & Atualizar Dados
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="exportarBackupJSON()" class="py-2.5 rounded-xl bg-white/10 text-white text-xs font-bold">Exportar JSON</button>
+            <button onclick="document.getElementById('import-json-input').click()" class="py-2.5 rounded-xl bg-white/10 text-white text-xs font-bold">Importar JSON</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function exportarBackupJSON() {
+      try {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `volei-fenix-backup-${getHojeISO()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Backup JSON baixado!', 'gold');
+      } catch (e) {
+        showToast('Erro ao exportar JSON.', 'error');
+      }
+    }
+
+    function handleImportJSON(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        try {
+          const parsed = JSON.parse(evt.target.result);
+          if (!parsed.turmas || !parsed.atletas) {
+            showToast('Arquivo JSON inválido.', 'error');
+            return;
+          }
+          state = normalizeState(parsed);
+          addLog('Backup JSON importado');
+          saveState();
+          closeModal();
+          render();
+          showToast('Backup importado!');
+        } catch (err) {
+          showToast('Erro ao ler arquivo JSON.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function confirmarRestaurarExemplo() {
+      openConfirm('Restaurar Dados?', 'Todos os registros atuais serão substituídos pelos dados de exemplo do Vôlei Fênix.', () => {
+        state = getDefaultState();
+        addLog('Dados de exemplo restaurados');
+        saveState();
+        render();
+        showToast('Dados restaurados!', 'gold');
+      });
+    }
+
+    // =========================================================
+    // NAVEGAÇÃO
+    // =========================================================
+    function switchTab(tab) {
+      currentTab = tab;
+      if (tab === 'chamada') {
+        if (!state.turmas.some(t => t.id === chamadaTurmaId)) chamadaTurmaId = state.turmas[0]?.id || '';
+        carregarRascunhoChamada();
+      }
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle('tab-active', active);
+        btn.classList.toggle('text-fx-muted', !active);
+      });
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    function irParaChamada(turmaId) {
+      chamadaTurmaId = turmaId;
+      chamadaData = getHojeISO();
+      switchTab('chamada');
+    }
+
+    function render() {
+      const el = document.getElementById('app-content');
+      if (currentTab === 'inicio') el.innerHTML = renderInicio();
+      else if (currentTab === 'treinos') el.innerHTML = renderTreinos();
+      else if (currentTab === 'chamada') el.innerHTML = renderChamada();
+      else if (currentTab === 'atletas') el.innerHTML = renderAtletas();
+      else if (currentTab === 'caixa') el.innerHTML = renderCaixa();
+      else if (currentTab === 'extras') el.innerHTML = renderExtras();
+    }
+
+    function formatarMoeda(valor) {
+      return Number(valor || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function calcSaldoCaixa(lista = state.caixa || []) {
+      let entradas = 0;
+      let saidas = 0;
+      lista.forEach(item => {
+        const v = Number(item.valor) || 0;
+        if (item.tipo === 'entrada') entradas += v;
+        else saidas += v;
+      });
+      return { entradas, saidas, saldo: entradas - saidas };
+    }
+
+    function formatarMesAno(ym) {
+      if (!ym || ym === 'todos' || !ym.includes('-')) return 'Todos os meses';
+      const [y, m] = ym.split('-');
+      const nomes = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+      return `${nomes[Number(m) - 1] || m}/${y}`;
+    }
+
+    // =========================================================
+    // 1. ABA INÍCIO (Dashboard + Avisos + Turmas + Logs)
+    // =========================================================
+    function renderInicio() {
+      const pendentes = state.atletas.filter(a => a.mensalidade === 'Pendente').length;
+      const freqGeral = calcFreqGeral();
+      const avisosOrd = [...(state.avisos || [])].sort((a, b) => (b.fixado ? 1 : 0) - (a.fixado ? 1 : 0));
+      const { saldo } = calcSaldoCaixa(state.caixa);
+
+      return `
+        <div class="fade-in space-y-5">
+          <!-- Métricas Rápidas -->
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="rounded-2xl bg-fx-card border border-white/10 p-3 text-center">
+              <p class="text-[10px] font-semibold text-fx-muted uppercase">Atletas</p>
+              <p class="text-xl font-extrabold text-white mt-0.5">${state.atletas.length}</p>
+            </div>
+            <div class="rounded-2xl bg-fx-card border border-white/10 p-3 text-center">
+              <p class="text-[10px] font-semibold text-fx-muted uppercase">Turmas</p>
+              <p class="text-xl font-extrabold text-white mt-0.5">${state.turmas.length}</p>
+            </div>
+            <div class="rounded-2xl bg-fx-card border border-white/10 p-3 text-center">
+              <p class="text-[10px] font-semibold text-fx-muted uppercase">Treinos</p>
+              <p class="text-xl font-extrabold text-white mt-0.5">${state.treinos.length}</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 -mt-2.5">
+            <div class="rounded-2xl bg-fx-card border border-fx-green/30 p-3 flex items-center justify-between">
+              <span class="text-[11px] font-semibold text-fx-muted">Frequência</span>
+              <span class="text-lg font-extrabold text-fx-green">${freqGeral}%</span>
+            </div>
+            <div onclick="filtroMensalidade='Pendente'; switchTab('atletas');" class="rounded-2xl bg-fx-card border border-fx-red/30 p-3 flex items-center justify-between cursor-pointer">
+              <span class="text-[11px] font-semibold text-fx-muted">Pendentes</span>
+              <span class="text-lg font-extrabold text-fx-red">${pendentes}</span>
+            </div>
+          </div>
+
+          <!-- Ações Rápidas -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <button onclick="switchTab('chamada')" class="py-3 rounded-xl bg-fx-gold text-fx-bg font-extrabold text-xs shadow-lg shadow-fx-gold/20 active:scale-95 transition">
+              Iniciar Chamada
+            </button>
+            <button onclick="abrirModalTreino()" class="py-3 rounded-xl bg-fx-card border border-fx-gold/40 text-fx-gold font-extrabold text-xs active:scale-95 transition">
+              + Novo Treino
+            </button>
+          </div>
+
+          <!-- Atalho Rápido Caixa / Pix Solidário -->
+          <div onclick="switchTab('caixa')" class="rounded-2xl bg-fx-card border ${saldo >= 0 ? 'border-fx-green/35' : 'border-fx-red/40'} p-3.5 flex items-center justify-between gap-2 cursor-pointer active:scale-[0.99] transition">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-fx-gold">Caixa • Pix Solidário</p>
+              <p class="text-lg font-extrabold ${saldo >= 0 ? 'text-fx-green' : 'text-fx-red'} mt-0.5">${formatarMoeda(saldo)}</p>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl bg-fx-gold/15 border border-fx-gold/30 text-fx-gold text-[11px] font-extrabold">Abrir Caixa →</span>
+          </div>
+
+          <!-- Quadro de Avisos -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-fx-gold">Quadro de Avisos</h2>
+              <button onclick="abrirModalAviso()" class="px-2.5 py-1 rounded-lg bg-fx-gold/15 border border-fx-gold/30 text-fx-gold text-[11px] font-bold">+ Novo Aviso</button>
+            </div>
+            ${avisosOrd.length === 0 ? `
+              <div class="rounded-2xl bg-fx-card border border-white/10 p-4 text-center text-xs text-fx-muted">Nenhum aviso no quadro.</div>
+            ` : avisosOrd.map(av => `
+              <div class="rounded-2xl bg-fx-card border ${av.fixado ? 'border-fx-gold/50' : 'border-white/10'} p-3.5 space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <p class="text-xs text-white leading-relaxed">${av.fixado ? '📌 ' : ''}${av.texto}</p>
+                </div>
+                <div class="flex items-center justify-between pt-1.5 border-t border-white/10 text-[10px] text-fx-muted">
+                  <span>Por <strong class="text-slate-300">${av.autor || 'Equipe'}</strong> • ${formatarDataBR(av.data)}</span>
+                  <div class="flex gap-1.5">
+                    <button onclick="toggleFixarAviso('${av.id}')" class="px-2 py-1 rounded bg-white/10 text-white font-bold">${av.fixado ? 'Desafixar' : 'Fixar'}</button>
+                    <button onclick="copyText('🏐 *AVISO - VÔLEI FÊNIX*\\n\\n${av.texto.replace(/'/g, "\\'")}', 'Aviso copiado!')" class="px-2 py-1 rounded bg-fx-green/20 text-fx-green font-bold">Whats</button>
+                    <button onclick="abrirModalAviso('${av.id}')" class="px-2 py-1 rounded bg-white/10 text-white font-bold">Editar</button>
+                    <button onclick="confirmarRemoverAviso('${av.id}')" class="px-2 py-1 rounded bg-fx-red/20 text-fx-red font-bold">✕</button>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Turmas -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-white">Turmas (${state.turmas.length})</h2>
+              <button onclick="abrirModalTurma()" class="px-2.5 py-1 rounded-lg bg-fx-gold text-fx-bg text-[11px] font-extrabold">+ Nova Turma</button>
+            </div>
+            ${state.turmas.map(t => {
+              const qtd = state.atletas.filter(a => atletaNaTurma(a, t.id)).length;
+              return `
+                <div class="rounded-2xl bg-fx-card border border-white/10 p-3.5 space-y-2.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-fx-gold/15 text-fx-gold">${t.dia} • ${t.horario}</span>
+                      <h3 class="text-sm font-bold text-white mt-1 leading-snug">${t.nome}</h3>
+                      <p class="text-[11px] text-fx-muted">${t.local} • ${qtd} atleta${qtd !== 1 ? 's' : ''}</p>
+                    </div>
+                    <button onclick="irParaChamada('${t.id}')" class="shrink-0 px-3 py-1.5 rounded-lg bg-fx-green/15 text-fx-green border border-fx-green/30 text-[11px] font-bold">
+                      Chamada
+                    </button>
+                  </div>
+                  <div class="flex gap-2 pt-2 border-t border-white/10">
+                    <button onclick="abrirModalTurma('${t.id}')" class="flex-1 py-1.5 rounded-lg bg-white/5 text-[11px] font-semibold text-white">Editar</button>
+                    <button onclick="confirmarRemoverTurma('${t.id}')" class="flex-1 py-1.5 rounded-lg bg-fx-red/15 text-[11px] font-semibold text-fx-red">Remover</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Log Colaborativo Recente -->
+          <div class="rounded-2xl bg-fx-card border border-white/10 p-3.5 space-y-2">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-fx-muted">Histórico de Alterações</h3>
+            <div class="space-y-1.5 max-h-40 overflow-y-auto pr-1">
+              ${(state.logs || []).slice(0, 8).map(l => `
+                <div class="text-[11px] border-b border-white/5 pb-1.5 flex justify-between gap-2">
+                  <span class="text-slate-200"><strong class="text-fx-gold">${l.autor}:</strong> ${l.acao}</span>
+                  <span class="text-[10px] text-fx-muted shrink-0">${l.data}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function abrirModalAviso(id = null) {
+      const av = id ? state.avisos.find(x => x.id === id) : null;
+      openModal(av ? 'Editar Aviso' : 'Novo Aviso', `
+        <form onsubmit="salvarAviso(event, '${id || ''}')" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-fx-muted mb-1">Mensagem</label>
+            <textarea required id="av-texto" rows="3" placeholder="Ex: Levar bolas extras para o treino de domingo..." class="w-full rounded-xl bg-fx-bg border border-white/15 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-fx-gold">${av ? av.texto : ''}</textarea>
+          </div>
+          <label class="flex items-center gap-2 text-xs text-white font-semibold">
+            <input type="checkbox" id="av-fixado" ${av?.fixado ? 'checked' : ''} class="accent-fx-gold w-4 h-4" />
+            Fixar no topo do quadro
+          </label>
+          <button type="submit" class="w-full py-3 rounded-xl bg-fx-gold text-fx-bg font-extrabold text-sm">Salvar Aviso</button>
+        </form>
+      `);
+    }
+
+    function salvarAviso(e, id) {
+      e.preventDefault();
+      const texto = document.getElementById('av-texto').value.trim();
+      const fixado = document.getElementById('av-fixado').checked;
+      if (id) {
+        const idx = state.avisos.findIndex(x => x.id === id);
+        if (idx !== -1) state.avisos[idx] = { ...state.avisos[idx], texto, fixado, autor: getEditorName() };
+        addLog('Editou um aviso no quadro');
+      } else {
+        state.avisos.unshift({ id: 'av' + Date.now(), texto, fixado, autor: getEditorName(), data: getHojeISO() });
+        addLog('Publicou um novo aviso');
+      }
+      saveState();
+      closeModal();
+      render();
+      showToast('Aviso salvo!');
+    }
+
+    function toggleFixarAviso(id) {
+      const av = state.avisos.find(x => x.id === id);
+      if (!av) return;
+      av.fixado = !av.fixado;
+      saveState();
+      render();
+    }
+
+    function confirmarRemoverAviso(id) {
+      openConfirm('Remover Aviso?', 'Deseja apagar este aviso do quadro?', () => {
+        state.avisos = state.avisos.filter(x => x.id !== id);
+        addLog('Removeu um aviso');
+        saveState();
+        render();
+        showToast('Aviso removido.', 'error');
+      });
+    }
+
+    function abrirModalTurma(id = null) {
+      const t = id ? state.turmas.find(x => x.id === id) : null;
+      openModal(t ? 'Editar Turma' : 'Nova Turma', `
+        <form onsubmit="salvarTurma(event, '${id || ''}')" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-fx-muted mb-1">Nome da Turma</label>
+            <input required id="tm-nome" type="text" value="${t ? t.nome : ''}" placeholder="Ex: PEC 3000 - Masculino" class="w-full rounded-xl bg-fx-bg border border-white/15 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-fx-gold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-fx-muted mb-1">Local</label>
+            <input required id="tm-local" type="text" value="${t ? t.local : ''}" placeholder="Ex: Quadra PEC 3000" class="w-full rounded-xl bg-fx-bg border border-white/15 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-fx-gold" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-fx-muted mb-1">Dia(s)</label>
+              <input required id="tm-dia" type="text" value="${t ? t.dia : ''}" placeholder="Ex: Terças" class="w-full rounded-xl bg-fx-bg border border-white/15 px-3 py-2.5 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-fx-muted mb-1">Horário</label>
+              <input required id="tm-horario" type="text" value="${t ? t.horario : ''}" placeholder="Ex: 18:00–19:30" class="w-full rounded-xl bg-fx-bg border border-white/15 px-3 py-2.5 text-sm text-white" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-fx-muted mb-1">Naipe</label>
+            <select id="tm-naipe" class="w-full rounded-xl bg-fx-bg border border-white/15 px-3 py-2.5 text-sm text-white">
+              <option value="Masculino" ${t?.naipe === 'Masculino' ? 'selected' : ''}>Masculino</option>
+              <option value="Feminino" ${t?.naipe === 'Feminino' ? 'selected' : ''}>Feminino</option>
+              <option value="Misto" ${t?.naipe === 'Misto' ? 'selected' : ''}>Misto</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-fx-gold text-fx-bg font-extrabold text-sm">${t ? 'Salvar Alterações' : 'Cadastrar Turma'}</button>
+        </form>
+      `);
+    }
+
+    function salvarTurma(e, id) {
+      e.preventDefault();
+      const dados = {
+        nome: document.getElementById('tm-nome').value.trim(),
+        local: document.getElementById('tm-local').value.trim(),
+        dia: document.getElementById('tm-dia').value.trim(),
+        horario: document.getElementById('tm-horario').value.trim(),
+        naipe: document.getElementById('tm-naipe').value
+      };
+      if (id) {
+        const idx = state.turmas.findIndex(x => x.id === id);
+        if (idx !== -1) state.turmas[idx] = { ...state.turmas[idx], ...dados };
+        addLog(`Editou a turma "${dados.nome}"`);
+        showToast('Turma atualizada!');
+      } else {
+        state.turmas.push({ id: 't' + Date.now(), ...dados });
+        addLog(`Criou a turma "${dados.nome}"`);
+        showToast('Turma cadastrada!');
+      }
+      saveState();
+      closeModal();
+      render();
+    }
+
+    function confirmarRemoverTurma(id) {
+      const t = getTurmaById(id);
+      openConfirm('Remover Turma?', `Tem certeza que deseja remover "${t.nome}"?`, () => {
+        state.turmas = state.turmas.filter(x => x.id !== id);
+        addLog(`Removeu a turma "${t.nome}"`);
+        saveState();
+        render();
+        showToast('Turma removida.', 'error');
+      });
+    }
+
+    // =========================================================
+    // 5. ABA CAIXA / PIX SOLIDÁRIO
+    // =========================================================
+    function renderCaixa() {
+      const todosItens = Array.isArray(state.caixa) ? state.caixa : [];
+
+      // Lista de meses disponíveis (YYYY-MM)
+      const mesesSet = new Set();
+      todosItens.forEach(item => {
+        if (item.data && item.data.length >= 7) mesesSet.add(item.data.slice(0, 7));
+      });
+      mesesSet.add(getHojeISO().slice(0, 7));
+      const mesesOrd = [...mesesSet].sort((a, b) => b.localeCompare(a));
+
+      // Itens filtrados pelo mês (para o resumo do topo)
+      const itensMes = todosItens.filter(item => filtroCaixaMes === 'todos' || (item.data || '').startsWith(filtroCaixaMes));
+      const { entradas, saidas, saldo } = calcSaldoCaixa(itensMes);
+
+      // Itens filtrados por mês, tipo e busca (para o extrato)
+      const buscaLower = filtroCaixaBusca.trim().toLowerCase();
+      const itensExtrato = itensMes
+        .filter(item => filtroCaixaTipo === 'todos' || item.tipo === filtroCaixaTipo)
+        .filter(item => {
+          if (!buscaLower) return true;
+          return (item.descricao || '').toLowerCase().includes(buscaLower) ||
+                 (item.pessoa || '').toLowerCase().includes(buscaLower) ||
+                 (item.categoria || '').toLowerCase().includes(buscaLower);
+        })
+        .sort((a, b) => (b.data || '').localeCompare(a.data || ''));
+
+      const pixChave = state.config.pixChave || '';
+      const pixRecebedor = state.config.pixRecebedor || 'Vôlei Fênix';
+      const pixValor = Number(state.config.pixValorSugerido) || 0;
+
+      return `
+        <div class="fade-in space-y-4">
+          <!-- Cabeçalho + Filtro de Mês -->
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-extrabold text-white">Caixa / <span class="text-fx-gold">Pix Solidário</span></h2>
+              <p class="text-[11px] text-fx-muted">Gestão transparente aberta à equipe</p>
+            </div>
+            <select onchange="filtroCaixaMes=this.value; render();" class="rounded-xl bg-fx-card border border-white/15 px-2.5 py-2 text-[11px] font-bold text-white focus:outline-none focus:border-fx-gold">
+              <option value="todos" ${filtroCaixaMes === 'todos' ? 'selected' : ''}>Todos os meses</option>
+              ${mesesOrd.map(m => `<option value="${m}" ${filtroCaixaMes === m ? 'selected' : ''}>${formatarMesAno(m)}</option>`).join('')}
+            </select>
+          </div>
+
+          <!-- Resumo do Saldo -->
+          <div class="rounded-3xl bg-fx-card border ${saldo >= 0 ? 'border-fx-green/35' : 'border-fx-red/40'} p-4 space-y-3 shadow-lg">
+            <div class="text-center">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-fx-muted">Saldo ${filtroCaixaMes === 'todos' ? 'Total' : 'do Mês (' + formatarMesAno(filtroCaixaMes) + ')'}</p>
+              <p class="text-3xl font-extrabold mt-0.5 ${saldo >= 0 ? 'text-fx-green' : 'text-fx-red'}">${formatarMoeda(saldo)}</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-white/10">
+              <div class="rounded-2xl bg-fx-green/10 border border-fx-green/25 p-2.5 text-center">
+                <p class="text-[10px] font-bold text-fx-green uppercase">Entradas</p>
+                <p class="text-sm font-extrabold text-white mt-0.5">${formatarMoeda(entradas)}</p>
+              </div>
+              <div class="rounded-2xl bg-fx-red/10 border border-fx-red/25 p-2.5 text-center">
+                <p class="text-[10px] font-bold text-fx-red uppercase">Saídas</p>
+                <p class="text-sm font-extrabold text-white mt-0.5">${formatarMoeda(saidas)}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botões de Nova Movimentação -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <button onclick="abrirModalMovimentacao(null, 'entrada')" class="py-3 rounded-xl bg-fx-green text-fx-bg font-extrabold text-xs shadow-lg active:scale-95 transition">
+              + Nova Entrada (Pix)
+            </button>
+            <button onclick="abrirModalMovimentacao(null, 'saida')" class="py-3 rounded-xl bg-fx-red text-white font-extrabold text-xs shadow-lg active:scale-95 transition">
+              + Nova Saída (Despesa)
+            </button>
+          </div>
+
+          <!-- Painel Rápido Pix Solidário -->
+          <div class="rounded-2xl bg-fx-card border border-fx-gold/35 p-3.5 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-fx-gold">Chave Pix Solidário</p>
+                <p class="text-xs font-bold text-white truncate mt-0.5">${pixRecebedor}</p>
+                <p class="text-[11px] font-mono text-slate-300 truncate">${pixChave || 'Não configurada'}</p>
+                ${pixValor > 0 ? `<p class="text-[10px] text-fx-muted mt-0.5">Cota sugerida: <strong class="text-fx-gold">${formatarMoeda(pixValor)}</strong></p>` : ''}
+              </div>
+              <button onclick="abrirModalConfigPix()" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-white/10 text-[10px] font-bold text-white hover:bg-white/15">
+                Editar Pix
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button onclick="${pixChave ? `copyText('${pixChave.replace(/'/g, "\\'")}', 'Chave Pix copiada!')` : `abrirModalConfigPix()`}" class="py-2 rounded-xl bg-fx-gold text-fx-bg text-xs font-extrabold">
+                Copiar Chave Pix
+              </button>
+              <button onclick="copiarPrestacaoContasWhatsApp()" class="py-2 rounded-xl bg-fx-green/20 border border-fx-green/40 text-fx-green text-xs font-extrabold">
+                Prestação WhatsApp
+              </button>
+            </div>
+          </div>
+
+          <!-- Filtros do Extrato -->
+          <div class="rounded-2xl bg-fx-card border border-white/10 p-3 space-y-2">
+            <input type="text" value="${filtroCaixaBusca}" oninput="filtroCaixaBusca=this.value; render();" placeholder="Buscar por descrição, pessoa ou categoria..." class="w-full rounded-xl bg-fx-bg border border-white/15 px-3 py-2 text-xs text-white focus:outline-none focus:border-fx-gold" />
+            <div class="grid grid-cols-3 gap-1.5">
+              <button onclick="filtroCaixaTipo='todos'; render();" class="py-1.5 rounded-lg text-[11px] font-extrabold border ${filtroCaixaTipo==='todos'?'bg-fx-gold text-fx-bg border-fx-gold':'bg-fx-bg text-fx-muted border-white/10'}">Todos</button>
+              <button onclick="filtroCaixaTipo='entrada'; render();" class="py-1.5 rounded-lg text-[11px] font-extrabold border ${filtroCaixaTipo==='entrada'?'bg-fx-green text-fx-bg border-fx-green':'bg-fx-bg text-fx-muted border-white/10'}">Entradas</button>
+              <button onclick="filtroCaixaTipo='saida'; render();" class="py-1.5 rounded-lg text-[11px] font-extrabold border ${filtroCaixaTipo==='saida'?'bg-fx-red text-white border-fx-red':'bg-fx-bg text-fx-muted border-white/10'}">Saídas</button>
+            </div>
+          </div>
+
+          <!-- Extrato de Movimentações -->
+          <div class="space-y-2.5">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-white">Extrato (${itensExtrato.length})</h3>
+            ${itensExtrato.length === 0 ? `
+              <div class="rounded-2xl bg-fx-card border border-white/10 p-6 text-center text-xs text-fx-muted">
+                Nenhuma movimentação encontrada para este filtro.
+              </div>
+            ` : itensExtrato.map(item => {
+              const isEntrada = item.tipo === 'entrada';
+              return `
+                <div class="rounded-2xl bg-fx-card border ${isEntrada ? 'border-fx-green/20' : 'border-fx-red/20'} p-3.5 space-y-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded ${isEntrada ? 'bg-fx-green/15 text-fx-green' : 'bg-fx-red/15 text-fx-red'}">${item.categoria}</span>
+                        <span class="text-[10px] text-fx-muted">${formatarDataBR(item.data)} • ${item.formaPagamento || 'Pix'}</span>
+                      </div>
+                      <h4 class="text-xs font-extrabold text-white mt-1">${item.descricao}</h4>
+                      ${item.pessoa ? `<p class="text-[11px] text-fx-gold font-semibold">${isEntrada ? 'Enviado por:' : 'Pago a:'} ${item.pessoa}</p>` : ''}
+                      ${item.obs ? `<p class="text-[10px] text-fx-muted italic mt-0.5">${item.obs}</p>` : ''}
+                    </div>
+                    <p class="text-sm font-extrabold shrink-0 ${isEntrada ? 'text-fx-green' : 'text-fx-red'}">
+                      ${isEntrada ? '+' : '-'} ${formatarMoeda(item.valor)}
+                    </p>
+                  </div>
+                  <div class="flex items-center justify-between pt-2 border-t border-white/10">
+                    <span class="text-[9px] text-fx-muted">Reg.: ${item.autor || 'Equipe'}</span>
+                    <div class="flex gap-1.5">
+                      <button onclick="abrirModalMovimentacao('${item.id}')" class="px-2.5 py-1 rounded-lg bg-white/10 text-[10px] font-bold text-white">Editar</button>
+                      <button onclick="confirmarRemoverMovimentacao('${item.id}')" class="px-2.5 py-1 rounded-lg bg-fx-red/20 text-[10px] font-bold text-fx-red">Remover</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function abrirModalConfigPix() {
+      openModal('Configurar Chave Pix Solidário', `
+        <form onsubmit="salvarConfigPix(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-fx-muted mb-1">Chave Pix (CPF, e-mail, celular ou aleatória)</label>
+            <input required id="pix-chave" type="text" value="${state.config.pixChave || ''}" placeholder="Ex: 71999999999 ou email@..." class="w-full rounded-xl bg-fx-bg border border-white/15 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-fx-gold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-fx-muted mb-1">Nome do Recebedor</label>
+            <input required id="pix-recebedor" type="text" value="${state.config.pixRecebedor || ''}" placeholder="Ex: Vôlei Fênix / Tesoureiro" class="w-full rounded-xl bg-fx-bg border border-white/15 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-fx-gold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-fx-muted mb-1">Valor sugerido da cota (R$)</label>
+            <input id="pix-valor" type="number" step="0.01" min="0" value="${state.config.pixValorSugerido || ''}" placeholder="Ex: 20.00" class="w-full rounded-xl bg-fx-bg border border-white/15 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-fx-gold" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-fx-gold text-fx-bg font-extrabold text-sm">Salvar Chave Pix</button>
+        </form>
+      `);
+    }
+
+    function salvarConfigPix(e) {
+      e.preventDefault();
+      state.config.pixChave = document.getElementById('pix-chave').value.trim();
+      state.config.pixRecebedor = document.getElementById('pix-recebedor').value.trim();
+      state.config.pixValorSugerido = Number(document.getElementById('pix-valor').value) || 0;
+      addLog('Atualizou a chave do Pix Solidário');
+      saveState();
+      closeModal();
+      render();
+      showToast('Chave Pix salva!', 'gold');
+    }
+
+    function abrirModalMovimentacao(id = null, tipoDefault = 'entrada') {
+      const item = id ? (state.caixa || []).find(x => x.id === id) : null;
+      const tipoAtual = item ? item.tipo : tipoDefault;
+
+      openModal(item ? 'Editar Movimentação' : (tipoAtual === 'entrada' ? 'Nova Entrada (Pix Solidário)' : 'Nova Saída (Despesa)'), `
+        <form onsubmit="salvarMovimentacao(event, '${id || ''}')" class="space-y-3">
+          <div class="grid grid-cols-2 gap-2">
+            <select id="cx-tipo" class="rounded-xl bg-fx-bg border border-white/15 px-3 py-2.5 text-xs font-bold text-white">
+              <option value="entrada" ${tipoAtual === 'entrada' ? 'selected' : ''}>🟢 Entrada</option>
+              <option value="saida" ${tipoAtual === 'saida' ? 'selected' : ''}>🔴 Saída (Despesa)</option>
+            </select>
+            <input required id="cx-valor" type="number" step="0.01" min="0.01" value="${item ? item.valor : ''}" placeholder="Valor (R$)" class="rounded-xl bg-fx-bg border border-white/15 px-3 py-2.5 text-sm font-bold text-white" />
+          </div>
+
+          <input required id="cx-desc" type="text" value="${item ? item.descricao : ''}" placeholder="Descrição (ex: Pix Solidário Abril / 2 Bolas)" class="w-full rounded-xl bg-fx-bg border border-white/15 px-3 py-2.5 text-sm text-white" />
+
+          <div class="grid grid-cols-2 gap-2">
+            <input required id="cx-data" type="date" value="${item ? item.data : getHojeISO()}" class="rounded-xl bg-fx-bg border border-white/15 px-3 py-2 text-xs text-white" />
+            <select id="cx-forma" class="rounded-xl bg-fx-bg border border-white/15 px-3 py-2 text-xs text-white">
+              ${FORMAS_PAGAMENTO.map(fp => `<option value="${fp}" ${(item?.formaPagamento || 'Pix') === fp ? 'selected' : ''}>${fp}</option>`).join('')}
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-fx-muted mb-1">Categoria</label>
+            <select id="cx-cat" class="w-full rounded-xl bg-fx-bg border border-white/15 px-3 py-2 text-xs text-white">
+              ${CATEGORIAS_CAIXA.map(c => `<option value="${c}" ${(item?.categoria || (tipoAtual === 'entrada' ? 'Pix Solidário' : 'Material Esportivo')) === c ? 'selected' : ''}>${c}</option>`).join('')}
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-fx-muted mb-1">Quem enviou / recebeu (opcional ou selecione um atleta)</label>
+            <input id="cx-pessoa" type="text" list="cx-atletas-list" value="${item ? (item.pessoa || '') : ''}" placeholder="Nome da pessoa ou estabelecimento" class="w-full rounded-xl bg-fx-bg border border-white/15 px-3 py-2 text-xs text-white" />
+            <datalist id="cx-atletas-list">
+              ${state.atletas.map(a => `<option value="${a.nome}"></option>`).join('')}
+            </datalist>
+          </div>
+
+          <textarea id="cx-obs" rows="2" placeholder="Observação adicional (opcional)..." class="w-full rounded-xl bg-fx-bg border border-white/15 px-3 py-2 text-xs text-white">${item ? (item.obs || '') : ''}</textarea>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-fx-gold text-fx-bg font-extrabold text-sm">
+            ${item ? 'Salvar Alterações' : 'Registrar Movimentação'}
+          </button>
+        </form>
+      `);
+    }
+
+    function salvarMovimentacao(e, id) {
+      e.preventDefault();
+      if (!Array.isArray(state.caixa)) state.caixa = [];
+      const dados = {
+        tipo: document.getElementById('cx-tipo').value,
+        valor: Number(document.getElementById('cx-valor').value) || 0,
+        descricao: document.getElementById('cx-desc').value.trim(),
+        data: document.getElementById('cx-data').value,
+        formaPagamento: document.getElementById('cx-forma').value,
+        categoria: document.getElementById('cx-cat').value,
+        pessoa: document.getElementById('cx-pessoa').value.trim(),
+        obs: document.getElementById('cx-obs').value.trim(),
+        autor: getEditorName()
+      };
+      if (dados.valor <= 0) return showToast('Informe um valor maior que zero.', 'error');
+
+      if (id) {
+        const idx = state.caixa.findIndex(x => x.id === id);
+        if (idx !== -1) state.caixa[idx] = { ...state.caixa[idx], ...dados };
+        addLog(`Editou lançamento do caixa: "${dados.descricao}" (${formatarMoeda(dados.valor)})`);
+        showToast('Movimentação atualizada!');
+      } else {
+        state.caixa.unshift({ id: 'cx' + Date.now(), ...dados });
+        addLog(`Registrou ${dados.tipo === 'entrada' ? 'entrada' : 'saída'} no caixa: "${dados.descricao}" (${formatarMoeda(dados.valor)})`);
+        showToast(dados.tipo === 'entrada' ? 'Entrada registrada!' : 'Saída registrada!', dados.tipo === 'entrada' ? 'success' : 'gold');
+      }
+      saveState();
+      closeModal();
+      render();
+    }
+
+    function confirmarRemoverMovimentacao(id) {
+      const item = (state.caixa || []).find(x => x.id === id);
+      if (!item) return;
+      openConfirm('Remover Lançamento?', `Deseja excluir "${item.descricao}" (${formatarMoeda(item.valor)}) do caixa?`, () => {
+        state.caixa = state.caixa.filter(x => x.id !== id);
+        addLog(`Removeu lançamento do caixa: "${item.descricao}"`);
+        saveState();
+        render();
+        showToast('Lançamento removido.', 'error');
+      });
+    }
+
+    function copiarPrestacaoContasWhatsApp() {
+      const itensMes = (state.caixa || []).filter(item => filtroCaixaMes === 'todos' || (item.data || '').startsWith(filtroCaixaMes));
+      const { entradas, saidas, saldo } = calcSaldoCaixa(itensMes);
+      const ultimos = [...itensMes].sort((a, b) => (b.data || '').localeCompare(a.data || '')).slice(0, 8);
+      const linhas = ultimos.length === 0
+        ? '- Nenhuma movimentação registrada.'
+        : ultimos.map(i => `${i.tipo === 'entrada' ? '🟢' : '🔴'} ${formatarDataBR(i.data)} | ${i.descricao}: ${i.tipo === 'entrada' ? '+' : '-'}${formatarMoeda(i.valor)}`).join('\n');
+      const pixInfo = state.config.pixChave
+        ? `\n\n💛 *Apoie no Pix Solidário:*\nChave: ${state.config.pixChave}\nFavorecido: ${state.config.pixRecebedor || 'Vôlei Fênix'}`
+        : '';
+
+      copyText(
+        `🏐 *VÔLEI FÊNIX - PRESTAÇÃO DE CONTAS*\n` +
+        `📅 Período: *${formatarMesAno(filtroCaixaMes)}*\n\n` +
+        `🟢 Total de Entradas: *${formatarMoeda(entradas)}*\n` +
+        `🔴 Total de Saídas: *${formatarMoeda(saidas)}*\n` +
+        `💰 *Saldo Atual: ${formatarMoeda(saldo)}*\n\n` +
+        `📋 *Últimos lançamentos:*\n${linhas}${pixInfo}`,
+        'Prestação de contas copiada!'
+      );
+    }
+
+    // =========================================================
+    // 6. ABA +EXTRAS (Sorteador, Placar, Jogos, Financeiro, Backup)
+    // =========================================================
+    function renderTreinos() {
+      const subNav = `
+        <div class="grid grid-cols-3 gap-1.5 bg-fx-card p-1 rounded-xl border border-white/10">
+          <button onclick="treinosSubTab='planos'; render();" class="py-2 rounded-lg text-[11px] font-extrabold ${treinosSubTab==='planos'?'bg-fx-gold text-fx-bg':'text-fx-muted'}">Planos</button>
+          <button onclick="treinosSubTab='drills'; render();" class="py-2 rounded-lg text-[11px] font-extrabold ${treinosSubTab==='drills'?'bg-fx-gold text-fx-bg':'text-fx-muted'}">Drills (${state.drills.length})</button>
+          <button onclick="treinosSubTab='timer'; render();" class="py-2 rounded-lg text-[11px] font-extrabold ${treinosSubTab==='timer'?'bg-fx-gold text-fx-bg':'text-fx-muted'}">Timer</button>
+        </div>
+      `;
+
+      if (treinosSubTab === 'drills') return `<div class="fade-in space-y-4">${subNav}${renderDrills()}</div>`;
+      if (treinosSubTab === 'timer') return `<div class="fade-in space-y-4">${subNav}${renderTimer()}</div>`;
+
+      return `
+        <div class="fade-in space-y-4">
+          ${subNav}
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-extrabold text-white">Planos de Treino</h2>
+              <p class="text-[11px] text-fx-muted">${state.treinos.length} plano${state.treinos.length !== 1 ? 's' : ''} salvo${state.treinos.length !== 1 ? 's' : ''}</p>
+            </div>
+            <button onclick="abrirModalTreino()" class="px-3.5 py-2 rounded-xl bg-fx-gold text-fx-bg font-extrabold text-xs">+ Novo Treino</button>
+          </div>
+
+          <div class="space-y-3">
+            ${state.treinos.length === 0 ? `
+              <div class="rounded-2xl bg-fx-card border border-white/10 p-6 text-center text-xs text-fx-muted">Nenhum treino cadastrado.</div>
+            ` : state.treinos.map(tr => {
+              const turma = getTurmaById(tr.turmaId);
+              const totalMin = (tr.blocos || []).reduce((acc, b) => acc + Number(b.duracao || 0), 0);
+              return `
+                <div class="rounded-2xl bg-fx-card border border-white/10 p-4 space-y-3">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                      <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-fx-gold/15 text-fx-gold">${formatarDataBR(tr.data)}</span>
+                      <span class="text-xs font-bold text-fx-green">${totalMin} min</span>
+                    </div>
+                    <h3 class="text-sm font-extrabold text-white">${tr.titulo}</h3>
+                    <p class="text-[11px] text-fx-muted">${turma.nome}</p>
+                  </div>
+
+                  <div class="space-y-1.5">
+                    ${(tr.blocos || []).map(b => `
+                      <div class="text-xs bg-fx-bg/70 border border-white/5 rounded-lg px-2.5 py-1.5 flex justify-between gap-2">
+                        <span class="truncate"><strong class="text-fx-gold">${b.tipo}:</strong> ${b.nome}</span>
+                        <span class="shrink-0 text-fx-muted font-semibold">${b.duracao}m</span>
+                      </div>
+                    `).join('')}
+                  </div>
+
+                  ${tr.material ? `<p class="text-[11px] text-fx-muted"><strong class="text-white">Materiais:</strong> ${tr.material}</p>` : ''}
+                  ${tr.obs ? `<p class="text-[11px] text-fx-muted italic">"${tr.obs}"</p>` : ''}
+
+                  <div class="grid grid-cols-4 gap-1.5 pt-2 border-t border-white/10">
+                    <button onclick="abrirModalTreino('${tr.id}')" class="py-2 rounded-lg bg-white/10 text-[11px] font-bold text-white">Editar</button>
+                    <button onclick="duplicarTreino('${tr.id}')" class="py-2 rounded-lg bg-white/10 text-[11px] font-bold text-white">Duplicar</button>
+                    <button onclick="copiarTreinoWhatsApp('${tr.id}')" class="py-2 rounded-lg bg-fx-green/20 text-[11px] font-bold text-fx-green">Whats</button>
+                    <button onclick="confirmarRemoverTreino('${tr.id}')" class="py-2 rounded-lg bg-fx-red/20 text-[11px] font-bold text-fx-red">Remover</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDrills() {
+      return `
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-extrabold text-white">Biblioteca de Drills</h2>
+              <p class="text-[11px] text-fx-muted">Exercícios reutilizáveis para montar treinos.</p>
+            </div>
+            <button onclick="abrirModalDrill()" class="px-3.5 py-2 rounded-xl bg-fx-gold text-fx-bg font-extrabold text-xs">+ Novo Drill</button>
+          </div>
+          ${state.drills.map(d => `
+            <div class="rounded-2xl bg-fx-card border border-white/10 p-3.5 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-fx-gold/15 text-fx-gold">${d.tipo} • ${d.duracao} min</span>
+                  <h3 class="text-sm font-bold text-white mt-1">${d.nome}</h3>
+                  ${d.descricao ? `<p class="text-[11px] text-fx-muted mt-0.5">${d.descricao}</p>` : ''}
+                </div>
+              </div>
+              <div class="flex gap-2 pt-2 border-t border-white/10">
+                <button onclick="abrirModalDrill('${d.id}')" class="flex-1 py-1.5 rounded-lg bg-white/10 text-[11px] font-bold text-white">Editar</button>
+                <button onclick="confirmarRemoverDrill('${d.id}')" class="flex-1 py-1.5 rounded-lg bg-fx-red/20 text-[11px] font-bold text-fx-red">Remover</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function abrirModalDrill(id = null) {
+      const d = id ? state.drills.find(x => x.id === id) : null;
+      openModal(d ? 'Editar Drill' : 'Novo Drill', `
+        <form onsubmit="salvarDrill(event, '${id || ''}')" class="space-y-3">
+          <div class="grid grid-cols-3 gap-2">
+            <select id="dr-tipo" class="col-span-2 rounded-xl bg-fx-bg border border-white/15 px-3 py-2.5 text-sm text-white">
+              ${TIPOS_BLOCO.map(tb => `<option value="${tb}" ${d?.tipo===tb?'selected':''}>${tb}</option>`).join('')}
+            </select>
+            <input required id="dr-dur" type="number" min="1" value="${d ? d.duracao : 15}" class="rounded-xl bg-fx-bg border border-white/15 px-2 py-2.5 text-sm text-white text-center" />
+          </div>
+          <input required id="dr-nome" type="text" value="${d ? d.nome : ''}" placeholder="Nome do exercício" class="w-full rounded-xl bg-fx-bg border border-white/15 px-3 py-2.5 text-sm text-white" />
+          <textarea id="dr-desc" rows="2" placeholder="Descrição / objetivo..." class="w-full rounded-xl bg-fx-bg border border-white/15 px-3 py-2 text-sm text-white">${d ? (d.descricao || '') : ''}</textarea>
+          <button type="submit" class="w-full py-3 rounded-xl bg-fx-gold text-fx-bg font-extrabold text-sm">Salvar Drill</button>
+        </form>
+      `);
+    }
+
+    function salvarDrill(e, id) {
+      e.preventDefault();
+      const dados = {
+        tipo: document.getElementById('dr-tipo').value,
+        duracao: Number(document.getElementById('dr-dur').value) || 15,
+        nome: document.getElementById('dr-nome').value.trim(),
+        descricao: document.getElementById('dr-desc').value.trim()
+      };
+      if (id) {
+        const idx = state.drills.findIndex(x => x.id === id);
+        if (idx !== -1) state.drills[idx] = { ...state.drills[idx], ...dados };
+        addLog(`Editou o drill "${dados.nome}"`);
+      } else {
+        state.drills.unshift({ id: 'd' + Date.now(), ...dados });
+        addLog(`Adicionou o drill "${dados.nome}"`);
+      }
+      saveState();
+      closeModal();
+      render();
+      showToast('Drill salvo!');
+    }
+
+    function confirmarRemoverDrill(id) {
+      openConfirm('Remover Drill?', 'Deseja excluir este exercício da biblioteca?', () => {
+        state.drills = state.drills.filter(x => x.id !== id);
+        saveState();
+        render();
+        showToast('Drill removido.', 'error');
+      });
+    }
+
+    function formatTimer(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function renderTimer() {
+      return `
+        <div class="rounded-3xl bg-fx-card border border-fx-gold/30 p-6 text-center space-y-5">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-fx-gold">Cronômetro de Quadra</p>
+          <div id="timer-display" class="text-6xl font-extrabold tracking-tight text-white font-mono">${formatTimer(timerSeconds)}</div>
+
+          <div class="grid grid-cols-4 gap-2">
+            ${[5, 10, 15, 20].map(m => `
+              <button onclick="setTimerMinutes(${m})" class="py-2 rounded-xl bg-fx-bg border border-white/10 text-xs font-bold text-slate-200 hover:border-fx-gold/50">${m}m</button>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <button onclick="toggleTimer()" class="py-3.5 rounded-2xl ${timerRunning ? 'bg-fx-red text-white' : 'bg-fx-green text-fx-bg'} font-extrabold text-sm active:scale-95 transition">
+              ${timerRunning ? 'Pausar' : 'Iniciar'}
+            </button>
+            <button onclick="resetTimer()" class="py-3.5 rounded-2xl bg-white/10 text-white font-extrabold text-sm active:scale-95 transition">
+              Resetar
+            </button>
+          </div>
+          <p class="text-[11px] text-fx-muted">Emite alerta sonoro e vibração ao zerar.</p>
+        </div>
+      `;
+    }
+
+    function setTimerMinutes(m) {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerInitial = m * 60;
+      timerSeconds = m * 60;
+      render();
+    }
+
+    function toggleTimer() {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+      } else {
+        if (timerSeconds <= 0) timerSeconds = timerInitial;
+        timerRunning = true;
+        timerInterval = setInterval(() => {
+          timerSeconds--;
+          const d = document.getElementById('timer-display');
+          if (d) d.textContent = formatTimer(Math.max(0, timerSeconds));
+          if (timerSeconds <= 0) {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            tocarBipe();
+            showToast('Tempo encerrado!', 'gold');
+            if (currentTab === 'treinos' && treinosSubTab === 'timer') render();
+          }
+        }, 1000);
+      }
+      render();
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerSeconds = timerInitial;
+      render();
+    }
+
+    function abrirModalTreino(id = null) {
+      const tr = id ? state.treinos.find(x => x.id === id) : null;
+      draftBlocos = tr ? JSON.parse(JSON.stringify(tr.blocos || [])) : [
+        { tipo: 'Aquecimento', nome: 'Trote leve + toque em duplas', duracao: 15, descricao: '' }
+      ];
+
+      openModal(tr ? 'Editar Treino' : 'Novo Treino', `
+        <form onsubmit="salvarTreino(event, '${id || ''}')" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-fx-muted mb-1">Título do Treino</label>
+            <input required id="tr-titulo" type="text" value="${tr ? tr.titulo : ''}" placeholder="Ex: Saque e Recepção" class="w-full rounded-xl bg-fx-bg border border-white/15 px-3 py-2.5 text-sm text-white" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <input required id="tr-data" type="date" value="${tr ? tr.data : getHojeISO()}" class="rounded-xl bg-fx-bg border border-white/15 px-3 py-2.5 text-xs text-white" />
+            <select id="tr-turma" class="rounded-xl bg-fx-bg border border-white/15 px-2 py-2.5 text-xs text-white">
+              ${state.turmas.map(t => `<option value="${t.id}" ${tr?.turmaId === t.id ? 'selected' : ''}>${t.nome}</option>`).join('')}
+            </select>
+          </div>
+          <input id="tr-material" type="text" value="${tr ? (tr.material || '') : ''}" placeholder="Materiais (ex: 10 bolas, cones)" class="w-full rounded-xl bg-fx-bg border border-white/15 px-3 py-2 text-sm text-white" />
+          <textarea id="tr-obs" rows="2" placeholder="Observações gerais..." class="w-full rounded-xl bg-fx-bg border border-white/15 px-3 py-2 text-sm text-white">${tr ? (tr.obs || '') : ''}</textarea>
+
+          <div class="border-t border-white/10 pt-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-extrabold uppercase text-fx-gold">Blocos</h4>
+              <select onchange="importarDrillParaTreino(this.value); this.value='';" class="rounded-lg bg-fx-bg border border-fx-gold/40 px-2 py-1 text-[10px] text-fx-gold font-bold max-w-[170px]">
+                <option value="">+ Puxar da Biblioteca</option>
+                ${state.drills.map(d => `<option value="${d.id}">${d.nome} (${d.duracao}m)</option>`).join('')}
+              </select>
+            </div>
+            <div id="draft-blocos-list" class="space-y-2"></div>
+
+            <div class="bg-fx-bg p-3 rounded-xl border border-white/10 space-y-2">
+              <div class="grid grid-cols-3 gap-2">
+                <select id="bl-tipo" class="col-span-2 rounded-lg bg-fx-card border border-white/15 px-2 py-2 text-xs text-white">
+                  ${TIPOS_BLOCO.map(tb => `<option value="${tb}">${tb}</option>`).join('')}
+                </select>
+                <input id="bl-duracao" type="number" min="1" value="15" class="rounded-lg bg-fx-card border border-white/15 px-2 py-2 text-xs text-white text-center" />
+              </div>
+              <input id="bl-nome" type="text" placeholder="Nome do exercício" class="w-full rounded-lg bg-fx-card border border-white/15 px-2.5 py-2 text-xs text-white" />
+              <input id="bl-desc" type="text" placeholder="Descrição curta (opcional)" class="w-full rounded-lg bg-fx-card border border-white/15 px-2.5 py-2 text-xs text-white" />
+              <button type="button" onclick="adicionarBloco()" class="w-full py-2 rounded-lg bg-white/15 text-xs font-bold text-white">+ Adicionar Bloco Manual</button>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-fx-gold text-fx-bg font-extrabold text-sm">Salvar Treino</button>
+        </form>
+      `);
+      renderDraftBlocos();
+    }
+
+    function importarDrillParaTreino(drillId) {
+      if (!drillId) return;
+      const d = state.drills.find(x => x.id === drillId);
+      if (!d) return;
+      draftBlocos.push({ tipo: d.tipo, nome: d.nome, duracao: d.duracao, descricao: d.descricao || '' });
+      renderDraftBlocos();
+    }
+
+    function renderDraftBlocos() {
+      const el = document.getElementById('draft-blocos-list');
+      if (!el) return;
+      if (draftBlocos.length === 0) {
+        el.innerHTML = `<p class="text-xs text-fx-muted italic">Nenhum bloco adicionado.</p>`;
+        return;
+      }
+      el.innerHTML = draftBlocos.map((b, i) => `
+        <div class="bg-fx-bg/80 border border-white/10 rounded-xl p-2.5 flex items-start justify-between gap-2 text-xs">
+          <div class="min-w-0">
+            <p class="font-bold text-fx-gold">${b.tipo} • ${b.duracao} min</p>
+            <p class="text-white font-semibold">${b.nome}</p>
+          </div>
+          <button type="button" onclick="draftBlocos.splice(${i},1); renderDraftBlocos();" class="text-fx-red font-extrabold px-1.5">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function adicionarBloco() {
+      const tipo = document.getElementById('bl-tipo').value;
+      const nome = document.getElementById('bl-nome').value.trim();
+      const duracao = Number(document.getElementById('bl-duracao').value) || 15;
+      const descricao = document.getElementById('bl-desc').value.trim();
+      if (!nome) return showToast('Digite o nome do exercício.', 'error');
+      draftBlocos.push({ tipo, nome, duracao, descricao });
+      document.getElementById('bl-nome').value = '';
+      document.getElementById('bl-desc').value = '';
+      renderDraftBlocos();
+    }
+
+    function salvarTreino(e, id) {
+      e.preventDefault();
+      if (draftBlocos.length === 0) return showToast('Adicione pelo menos 1 bloco.', 'error');
+      const dados = {
+        titulo: document.getElementById('tr-titulo').value.trim(),
+        data: document.getElementById('tr-data').value,
+        turmaId: document.getElementById('tr-turma').value,
+        material: document.getElementById('tr-material').value.trim(),
+        obs: document.getElementById('tr-obs').value.trim(),
+        blocos: [...draftBlocos]
+      };
+      if (id) {
+        const idx = state.treinos.findIndex(x => x.id === id);
+        if (idx !== -1) state.treinos[idx] = { ...state.treinos[idx], ...dados };
+        addLog(`Editou o treino "${dados.titulo}"`);
+      } else {
+        state.treinos.unshift({ id: 'tr' + Date.now(), ...dados });
+        addLog(`Criou o treino "${dados.titulo}"`);
+      }
+      saveState();
+      closeModal();
+      render();
+      showToast('Treino salvo!');
+    }
+
+    function duplicarTreino(id) {
+      const tr = state.treinos.find(x => x.id === id);
+      if (!tr) return;
+      state.treinos.unshift({ ...JSON.parse(JSON.stringify(tr)), id: 'tr' + Date.now(), titulo: tr.titulo + ' (Cópia)', data: getHojeISO() });
+      addLog(`Duplicou o treino "${tr.titulo}"`);
+      saveState();
+      render();
+      showToast('Treino duplicado!');
+    }
+
+    function confirmarRemoverTreino(id) {
+      const tr = state.treinos.find(x => x.id === id);
+      if (!tr) return;
+      openConfirm('Remover Treino?', `Deseja excluir "${tr.titulo}"?`, () => {
+        state.treinos = state.treinos.filter(x => x.id !== id);
+        addLog(`Removeu o treino "${tr.titulo}"`);
+        saveState();
+        render();
+        showToast('Treino removido.', 'error');
+      });
+    }
+
+    function copiarTreinoWhatsApp(id) {
+      const tr = state.treinos.find(x => x.id === id);
+      if (!tr) return;
+      const turma = getTurmaById(tr.turmaId);
+      const totalMin = (tr.blocos || []).reduce((acc, b) => acc + Number(b.duracao || 0), 0);
+      const blocosTxt = (tr.blocos || []).map((b, i) => `${i + 1}. *${b.tipo}* (${b.duracao} min): ${b.nome}`).join('\n');
+      copyText(`🏐 *VÔLEI FÊNIX - TREINO*\n📌 *${tr.titulo}*\n👥 ${turma.nome}\n📅 ${formatarDataBR(tr.data)} | ⏱ ${totalMin} min\n🎒 Materiais: ${tr.material || 'Padrão'}\n\n${blocosTxt}${tr.obs ? `\n\n📝 *Obs:* ${tr.obs}` : ''}`);
+    }
+
+    // =========================================================
+    // 3. ABA CHAMADA
+    // =========================================================
+    function renderChamada() {
+      const atletasTurma = state.atletas.filter(a => atletaNaTurma(a, chamadaTurmaId));
+      let cP = 0, cA = 0, cF = 0, cJ = 0;
+      atletasTurma.forEach(a => {
+        const s = chamadaRascunho[a.id];
+        if (s === 'P') cP++;
+        else if (s === 'A') cA++;
+        else if (s === 'F') cF++;
+        else if (s === 'J') cJ++;
+      });
+      const historicoOrd = [...state.chamadas].sort((a, b) => b.data.localeCompare(a.data));
+
+      return `
+        <div class="fade-in space-y-4">
+          <div class="rounded-2xl bg-fx-card border border-white/10 p-3.5 space-y-2.5">
+            <select onchange="chamadaTurmaId=this.value; carregarRascunhoChamada(); render();" class="w-full rounded-xl bg-fx-bg border border-white/15 px-3 py-2.5 text-sm text-white">
+              ${state.turmas.map(t => `<option value="${t.id}" ${t.id === chamadaTurmaId ? 'selected' : ''}>${t.nome}</option>`).join('')}
+            </select>
+            <input type="date" value="${chamadaData}" onchange="chamadaData=this.value; carregarRascunhoChamada(); render();" class="w-full rounded-xl bg-fx-bg border border-white/15 px-3 py-2.5 text-sm text-white" />
+            <input type="text" value="${chamadaObs}" oninput="chamadaObs=this.value" placeholder="Observação da aula do dia (opcional)..." class="w-full rounded-xl bg-fx-bg border border-white/15 px-3 py-2 text-xs text-white" />
+            ${atletasTurma.length > 0 ? `
+              <button onclick="marcarTodosPresentes()" class="w-full py-2.5 rounded-xl bg-fx-green/15 border border-fx-green/40 text-fx-green text-xs font-extrabold">✓ Marcar Todos Presentes</button>
+            ` : ''}
+          </div>
+
+          <div class="grid grid-cols-4 gap-2 text-center">
+            <div class="rounded-xl bg-fx-green/15 border border-fx-green/30 py-2"><p class="text-base font-extrabold text-fx-green">${cP}</p><p class="text-[10px]">Presente</p></div>
+            <div class="rounded-xl bg-fx-gold/15 border border-fx-gold/30 py-2"><p class="text-base font-extrabold text-fx-gold">${cA}</p><p class="text-[10px]">Atraso</p></div>
+            <div class="rounded-xl bg-fx-red/15 border border-fx-red/30 py-2"><p class="text-base font-extrabold text-fx-red">${cF}</p><p class="text-[10px]">Falta</p></div>
+            <div class="rounded-xl bg-sky-500/15 border border-sky-400/30 py-2"><p class="text-base font-extrabold text-sky-400">${cJ}</p><p class="text-[10px]">Justif.</p></div>
+          </div>
+
+          <div class="space-y-2">
+            ${atletasTurma.length === 0 ? `<div class="rounded-2xl bg-fx-card border border-white/10 p-5 text-center text-xs text-fx-muted">Nenhum atleta nesta turma.</div>` : atletasTurma.map(a => {
+              const s = chamadaRascunho[a.id] || '';
+              return `
+                <div class="rounded-2xl bg-fx-card border border-white/10 p-3 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-bold text-white">${a.nome}</span>
+                    <span class="text-[11px] text-fx-muted">#${a.camisa || '-'} • ${a.posicao}</span>
+                  </div>
+                  <div class="grid grid-cols-4 gap-1.5">
+                    <button onclick="chamadaRascunho['${a.id}']='P'; render();" class="py-2 rounded-xl text-[11px] font-extrabold border ${s==='P'?'bg-fx-green text-fx-bg border-fx-green':'bg-white/5 text-fx-muted border-white/10'}">Presente</button>
+                    <button onclick="chamadaRascunho['${a.id}']='A'; render();" class="py-2 rounded-xl text-[11px] font-extrabold border ${s==='A'?'bg-fx-gold text-fx-bg border-fx-gold':'bg-white/5 text-fx-muted border-white/10'}">Atraso</button>
+                    <button onclick="chamadaRascunho['${a.id}']='F'; render();" class="py-2 rounded-xl text-[11px] font-extrabold border ${s==='F'?'bg-fx-red text-white border-fx-red':'bg-white/5 text-fx-muted border-white/10'}">Falta</button>
+                    <button onclick="chamadaRascunho['${a.id}']='J'; render();" class="py-2 rounded-xl text-[11px] font-extrabold border ${s==='J'?'bg-sky-400 text-fx-bg border-sky-400':'bg-white/5 text-fx-muted border-white/10'}">Justif.</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          ${atletasTurma.length > 0 ? `
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="salvarChamada()" class="py-3 rounded-xl bg-fx-gold text-fx-bg font-extrabold text-sm">Salvar Chamada</button>
+              <button onclick="copiarChamadaWhatsApp()" class="py-3 rounded-xl bg-fx-green text-fx-bg font-extrabold text-sm">Copiar Lista</button>
+            </div>
+          ` : ''}
+
+          <div class="pt-3 border-t border-white/10 space-y-2">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-white">Histórico de Chamadas (${historicoOrd.length})</h3>
+            ${historicoOrd.map(c => {
+              const t = getTurmaById(c.turmaId);
+              const vals = Object.values(c.registros || {});
+              const p = vals.filter(v => v === 'P' || v === 'A').length;
+              const f = vals.filter(v => v === 'F').length;
+              return `
+                <div class="rounded-2xl bg-fx-card border border-white/10 p-3 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="text-[11px] font-extrabold text-fx-gold">${formatarDataBR(c.data)}</p>
+                    <p class="text-xs font-bold text-white truncate">${t.nome}</p>
+                    <p class="text-[10px] text-fx-muted">${p} presente(s) • ${f} falta(s)</p>
+                  </div>
+                  <div class="flex gap-1.5 shrink-0">
+                    <button onclick="abrirChamadaHistorico('${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-white/10 text-[11px] font-bold text-white">Editar</button>
+                    <button onclick="confirmarRemoverChamada('${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-fx-red/20 text-[11px] font-bold text-fx-red">Remover</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function marcarTodosPresentes() {
+      state.atletas.filter(a => atletaNaTurma(a, chamadaTurmaId)).forEach(a => chamadaRascunho[a.id] = 'P');
+      render();
+      showToast('Todos marcados como presentes!', 'gold');
+    }
+
+    function salvarChamada() {
+      const idx = state.chamadas.findIndex(c => c.turmaId === chamadaTurmaId && c.data === chamadaData);
+      if (idx !== -1) {
+        state.chamadas[idx] = { ...state.chamadas[idx], obs: chamadaObs, registros: { ...chamadaRascunho } };
+      } else {
+        state.chamadas.unshift({ id: 'c' + Date.now(), turmaId: chamadaTurmaId, data: chamadaData, obs: chamadaObs, registros: { ...chamadaRascunho } });
+      }
+      addLog(`Salvou chamada de ${getTurmaById(chamadaTurmaId).nome}`);
+      saveState();
+      render();
+      showToast('Chamada salva!');
+    }
+
+    function abrirChamadaHistorico(id) {
+      const c = state.chamadas.find(x => x.id === id);
+      if (!c) return;
+      chamadaTurmaId = c.turmaId;
+      chamadaData = c.data;
+      chamadaObs = c.obs || '';
+      chamadaRascunho = { ...c.registros };
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function confirmarRemoverChamada(id) {
+      openConfirm('Remover Chamada?', 'Deseja excluir esta chamada do histórico?', () => {
+        state.chamadas = state.chamadas.filter(x => x.id !== id);
+        addLog('Removeu uma chamada do histórico');
+        saveState();
+        carregarRascunhoChamada();
+        render();
+        showToast('Chamada removida.', 'error');
+      });
+    }
+
+    function copiarChamadaWhatsApp() {
+      const turma = getTurmaById(chamadaTurmaId);
+      const atletasTurma = state.atletas.filter(a => atletaNaTurma(a, chamadaTurmaId));
+      const map = { P: '✅ Presente', A: '⏰ Atraso', F: '❌ Falta', J: '📝 Justificado' };
+      const linhas = atletasTurma.map(a => `- ${a.nome}: ${map[chamadaRascunho[a.id]] || '⚪ Não marcado'}`).join('\n');
+      copyText(`🏐 *VÔLEI FÊNIX - CHAMADA*\n👥 ${turma.nome}\n📅 ${formatarDataBR(chamadaData)}${chamadaObs ? `\n📝 ${chamadaObs}` : ''}\n\n${linhas}`);
+    }
+
+    // =========================================================
+    // 4. ABA ATLETAS
+    // =========================================================
+    function renderAtletas() {
+      const filtrados = state.atletas.filter(a => {
+        const mNome = a.nome.toLowerCase().includes(filtroBusca.toLowerCase());
+        const mTurma = filtroTurma === 'todas' || atletaNaTurma(a, filtroTurma);
+        const mPos = filtroPosicao === 'todas' || a.posicao === filtroPosicao;
+        const mMens = filtroMensalidade === 'todas' || a.mensalidade === filtroMensalidade;
+        return mNome && mTurma && mPos && mMens;
+      });
+
+      return `
+        <div class="fade-in space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-extrabold text-white">Atletas</h2>
+              <p class="text-[11px] text-fx-muted">${filtrados.length} de ${state.atletas.length} exibidos</p>
+            </div>
+            <button onclick="abrirModalAtleta()" class="px-3.5 py-2 rounded-xl bg-fx-gold text-fx-bg font-extrabold text-xs">+ Novo Atleta</button>
+          </div>
+
+          <div class="rounded-2xl bg-fx-card border border-white/10 p-3 space-y-2">
+            <input type="text" value="${filtroBusca}" oninput="filtroBusca=this.value; render();" placeholder="Buscar por nome..." class="w-full rounded-xl bg-fx-bg border border-white/15 px-3 py-2 text-xs text-white" />
+            <div class="grid grid-cols-3 gap-1.5">
+              <select onchange="filtroTurma=this.value; render();" class="rounded-lg bg-fx-bg border border-white/15 px-1.5 py-2 text-[10px] text-white">
+                <option value="todas" ${filtroTurma==='todas'?'selected':''}>Turma: Todas</option>
+                ${state.turmas.map(t => `<option value="${t.id}" ${filtroTurma===t.id?'selected':''}>${t.nome}</option>`).join('')}
+              </select>
+              <select onchange="filtroPosicao=this.value; render();" class="rounded-lg bg-fx-bg border border-white/15 px-1.5 py-2 text-[10px] text-white">
+                <option value="todas" ${filtroPosicao==='todas'?'selected':''}>Posição</option>
+                ${POSICOES.map(p => `<option value="${p}" ${filtroPosicao===p?'selected':''}>${p}</option>`).join('')}
+              </select>
+              <select onchange="filtroMensalidade=this.value; render();" class="rounded-lg bg-fx-bg border border-white/15 px-1.5 py-2 text-[10px] text-white">
+                <option value="todas" ${filtroMensalidade==='todas'?'selected':''}>Mensalidade</option>
+                ${STATUS_MENSALIDADE.map(m => `<option value="${m}" ${filtroMensalidade===m?'selected':''}>${m}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${filtrados.length === 0 ? `<div class="rounded-2xl bg-fx-card border border-white/10 p-6 text-center text-xs text-fx-muted">Nenhum atleta encontrado.</div>` : filtrados.map(a => {
+              const nomesTurmas = (a.turmaIds || []).map(tid => getTurmaById(tid).nome).join(', ') || 'Sem turma';
+              const freq = calcFreqAtleta(a.id);
+              const badgeMens = a.mensalidade === 'Pago' ? 'bg-fx-green/15 text-fx-green border-fx-green/40' : a.mensalidade === 'Pendente' ? 'bg-fx-red/15 text-fx-red border-fx-red/40' : 'bg-sky-500/15 text-sky-400 border-sky-400/40';
+              const waPhone = sanitizePhone(a.telefone);
+              return `
+                <div class="rounded-2xl bg-fx-card border border-white/10 p-3.5 space-y-2.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <div class="w-11 h-11 rounded-2xl bg-fx-bg border border-fx-gold/40 flex items-center justify-center text-sm font-extrabold text-fx-gold shrink-0">#${a.camisa || '-'}</div>
+                      <div class="min-w-0">
+                        <h3 class="text-sm font-extrabold text-white truncate">${a.nome}</h3>
+                        <p class="text-[11px] font-semibold text-fx-gold">${a.posicao} • ★ ${mediaAtleta(a).toFixed(1)}</p>
+                        <p class="text-[10px] text-fx-muted truncate">${nomesTurmas}</p>
+                      </div>
+                    </div>
+                    <div class="flex flex-col items-end gap-1 shrink-0">
+                      <button onclick="alternarMensalidade('${a.id}')" class="px-2 py-0.5 rounded border text-[10px] font-extrabold ${badgeMens}">${a.mensalidade}</button>
+                      <span class="text-[10px] font-bold text-white">${freq === null ? 'S/ chamada' : freq + '% freq.'}</span>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10">
+                    <button onclick="abrirModalAtleta('${a.id}')" class="py-2 rounded-xl bg-white/10 text-xs font-bold text-white">Editar</button>
+                    ${waPhone ? `<a href="https://wa.me/${waPhone}" target="_blank" rel="noopener" class="py-2 rounded-xl bg-fx-green/20 text-xs font-bold text-fx-green text-center">WhatsApp</a>` : `<button onclick="showToast('Sem telefone.', 'error')" class="py-2 rounded-xl bg-white/5 text-xs font-bold text-fx-muted">WhatsApp</button>`}
+                    <button onclick="confirmarRemoverAtleta('${a.id}')" class="py-2 rounded-xl bg-fx-red/20 text-xs font-bold text-fx-red">Remover</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function alternarMensalidade(id) {
+      const a = state.atletas.find(x => x.id === id);
+      if (!a) return;
+      a.mensalidade = STATUS_MENSALIDADE[(STATUS_MENSALIDADE.indexOf(a.mensalidade) + 1) % STATUS_MENSALIDADE.length];
+      addLog(`Alterou mensalidade de ${a.nome} para ${a.mensalidade}`);
+      saveState();
+      render();
+      showToast(`${a.nome}: ${a.mensalidade}`, a.mensalidade === 'Pago' ? 'success' : 'gold');
+    }
+
+    function abrirModalAtleta(id = null) {
+      const a = id ? state.atletas.find(x => x.id === id) : null;
+      draftAvaliacao = a && a.avaliacao ? { ...a.avaliacao } : { saque: 3, passe: 3, defesa: 3, ataque: 3 };
+      const turmasMarcadas = a ? (a.turmaIds || []) : (state.turmas[0] ? [state.turmas[0].id] : []);
+
+      openModal(a ? 'Editar Atleta' : 'Novo Atleta', `
+        <form onsubmit="salvarAtleta(event, '${id || ''}')" class="space-y-3">
+          <input required id="at-nome" type="text" value="${a ? a.nome : ''}" placeholder="Nome Completo" class="w-full rounded-xl bg-fx-bg border border-white/15 px-3 py-2.5 text-sm text-white" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="at-tel" type="text" value="${a ? (a.telefone || '') : ''}" placeholder="WhatsApp" class="rounded-xl bg-fx-bg border border-white/15 px-3 py-2 text-xs text-white" />
+            <input id="at-camisa" type="text" value="${a ? (a.camisa || '') : ''}" placeholder="Nº Camisa" class="rounded-xl bg-fx-bg border border-white/15 px-3 py-2 text-xs text-white" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="at-emerg" type="text" value="${a ? (a.emergencia || '') : ''}" placeholder="Contato Emergência" class="rounded-xl bg-fx-bg border border-white/15 px-3 py-2 text-xs text-white" />
+            <input id="at-nasc" type="date" value="${a ? (a.nascimento || '') : ''}" class="rounded-xl bg-fx-bg border border-white/15 px-3 py-2 text-xs text-white" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="at-pos" class="rounded-xl bg-fx-bg border border-white/15 px-3 py-2 text-xs text-white">
+              ${POSICOES.map(p => `<option value="${p}" ${a?.posicao===p?'selected':''}>${p}</option>`).join('')}
+            </select>
+            <select id="at-mens" class="rounded-xl bg-fx-bg border border-white/15 px-3 py-2 text-xs text-white">
+              ${STATUS_MENSALIDADE.map(m => `<option value="${m}" ${a?.mensalidade===m?'selected':''}>${m}</option>`).join('')}
+            </select>
+          </div>
+          <div class="bg-fx-bg rounded-xl p-2.5 border border-white/10 space-y-1.5">
+            <p class="text-[11px] font-bold text-fx-gold">Turma(s) do Atleta</p>
+            ${state.turmas.map(t => `
+              <label class="flex items-center gap-2 text-xs text-white">
+                <input type="checkbox" name="at-turmas" value="${t.id}" ${turmasMarcadas.includes(t.id) ? 'checked' : ''} class="accent-fx-gold w-4 h-4" />
+                <span class="truncate">${t.nome}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div id="draft-avaliacao-list" class="space-y-1.5"></div>
+          <textarea id="at-obs" rows="2" placeholder="Observações técnicas..." class="w-full rounded-xl bg-fx-bg border border-white/15 px-3 py-2 text-xs text-white">${a ? (a.obs || '') : ''}</textarea>
+          <button type="submit" class="w-full py-3 rounded-xl bg-fx-gold text-fx-bg font-extrabold text-sm">Salvar Atleta</button>
+        </form>
+      `);
+      renderDraftAvaliacao();
+    }
+
+    function renderDraftAvaliacao() {
+      const el = document.getElementById('draft-avaliacao-list');
+      if (!el) return;
+      const itens = [
+        { k: 'saque', l: 'Saque' },
+        { k: 'passe', l: 'Passe / Recepção' },
+        { k: 'defesa', l: 'Levantamento / Defesa' },
+        { k: 'ataque', l: 'Ataque / Bloqueio' }
+      ];
+      el.innerHTML = itens.map(item => `
+        <div class="flex items-center justify-between bg-fx-bg px-3 py-1.5 rounded-xl border border-white/10">
+          <span class="text-[11px] font-semibold text-white">${item.l}</span>
+          <div class="flex gap-1">
+            ${[1, 2, 3, 4, 5].map(n => `
+              <button type="button" onclick="draftAvaliacao['${item.k}']=${n}; renderDraftAvaliacao();" class="text-lg leading-none ${n <= (draftAvaliacao[item.k] || 0) ? 'text-fx-gold' : 'text-slate-600'}">★</button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function salvarAtleta(e, id) {
+      e.preventDefault();
+      const turmaIds = [...document.querySelectorAll('input[name="at-turmas"]:checked')].map(el => el.value);
+      const dados = {
+        nome: document.getElementById('at-nome').value.trim(),
+        telefone: document.getElementById('at-tel').value.trim(),
+        camisa: document.getElementById('at-camisa').value.trim(),
+        emergencia: document.getElementById('at-emerg').value.trim(),
+        nascimento: document.getElementById('at-nasc').value,
+        posicao: document.getElementById('at-pos').value,
+        mensalidade: document.getElementById('at-mens').value,
+        turmaIds,
+        avaliacao: { ...draftAvaliacao },
+        obs: document.getElementById('at-obs').value.trim()
+      };
+      if (id) {
+        const idx = state.atletas.findIndex(x => x.id === id);
+        if (idx !== -1) state.atletas[idx] = { ...state.atletas[idx], ...dados };
+        addLog(`Editou o atleta "${dados.nome}"`);
+      } else {
+        state.atletas.unshift({ id: 'a' + Date.now(), ...dados });
+        addLog(`Cadastrou o atleta "${dados.nome}"`);
+      }
+      saveState();
+      closeModal();
+      render();
+      showToast('Atleta salvo!');
+    }
+
+    function confirmarRemoverAtleta(id) {
+      const a = state.atletas.find(x => x.id === id);
+      if (!a) return;
+      openConfirm('Remover Atleta?', `Excluir "${a.nome}" e limpar do histórico de chamadas?`, () => {
+        state.atletas = state.atletas.filter(x => x.id !== id);
+        state.chamadas.forEach(c => { if (c.registros?.[id]) delete c.registros[id]; });
+        addLog(`Removeu o atleta "${a.nome}"`);
+        saveState();
+        render();
+        showToast('Atleta removido.', 'error');
+      });
+    }
+
+    // =========================================================
+    // 5. ABA +EXTRAS (Sorteador, Placar, Jogos, Financeiro, Backup)
+    // =========================================================
+    function renderExtras() {
+      const pills = `
+        <div class="flex gap-1.5 overflow-x-auto pb-1">
+          ${[
+            { k: 'sorteador', l: 'Sorteador' },
+            { k: 'placar', l: 'Placar' },
+            { k: 'jogos', l: 'Jogos' },
+            { k: 'financeiro', l: 'Financeiro' },
+            { k: 'backup', l: 'Backup' }
+          ].map(p => `
+            <button onclick="extrasSubTab='${p.k}'; render();" class="shrink-0 px-3.5 py-2 rounded-xl text-[11px] font-extrabold border ${extrasSubTab===p.k?'bg-fx-gold text-fx-bg border-fx-gold':'bg-fx-card text-fx-muted border-white/10'}">${p.l}</button>
+          `).join('')}
+        </div>
+      `;
+      let body = '';
+      if (extrasSubTab === 'sorteador') body = renderSorteador();
+      else if (extrasSubTab === 'placar') body = renderPlacar();
+      else if (extrasSubTab === 'jogos') body = renderJogos();
+      else if (extrasSubTab === 'financeiro') body = renderFinanceiro();
+      else if (extrasSubTab === 'backup') body = renderBackup();
+
+      return `<div class="fade-in space-y-4">${pills}${body}</div>`;
+    }
+
+    // --- Sorteador de Times Equilibrados ---
+    function renderSorteador() {
+      const lista = state.atletas.filter(a => sorteadorTurma === 'todas' || atletaNaTurma(a, sorteadorTurma));
+      return `
+        <div class="space-y-3">
+          <div class="rounded-2xl bg-fx-card border border-white/10 p-3.5 space-y-2.5">
+            <h2 class="text-sm font-extrabold text-white">Sorteador Equilibrado</h2>
+            <div class="grid grid-cols-2 gap-2">
+              <select onchange="sorteadorTurma=this.value; sorteadorSelecionados=[]; render();" class="rounded-xl bg-fx-bg border border-white/15 px-2.5 py-2 text-xs text-white">
+                <option value="todas" ${sorteadorTurma==='todas'?'selected':''}>Todas as turmas</option>
+                ${state.turmas.map(t => `<option value="${t.id}" ${sorteadorTurma===t.id?'selected':''}>${t.nome}</option>`).join('')}
+              </select>
+              <select onchange="sorteadorQtd=Number(this.value);" class="rounded-xl bg-fx-bg border border-white/15 px-2.5 py-2 text-xs text-white">
+                <option value="2" ${sorteadorQtd===2?'selected':''}>2 Times</option>
+                <option value="3" ${sorteadorQtd===3?'selected':''}>3 Times</option>
+                <option value="4" ${sorteadorQtd===4?'selected':''}>4 Times</option>
+              </select>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="sorteadorSelecionados=state.atletas.filter(a=>sorteadorTurma==='todas'||atletaNaTurma(a,sorteadorTurma)).map(a=>a.id); render();" class="flex-1 py-1.5 rounded-lg bg-white/10 text-[11px] font-bold text-white">Todos</button>
+              <button onclick="sorteadorSelecionados=[]; render();" class="flex-1 py-1.5 rounded-lg bg-white/10 text-[11px] font-bold text-white">Limpar</button>
+            </div>
+            <div class="max-h-40 overflow-y-auto space-y-1.5 pr-1">
+              ${lista.map(a => `
+                <label class="flex items-center justify-between bg-fx-bg px-2.5 py-1.5 rounded-lg text-xs">
+                  <span class="flex items-center gap-2"><input type="checkbox" ${sorteadorSelecionados.includes(a.id)?'checked':''} onchange="toggleSorteadorAtleta('${a.id}')" class="accent-fx-gold" /> ${a.nome}</span>
+                  <span class="text-fx-gold font-bold">★ ${mediaAtleta(a).toFixed(1)}</span>
+                </label>
+              `).join('')}
+            </div>
+            <button onclick="gerarTimesEquilibrados()" class="w-full py-3 rounded-xl bg-fx-gold text-fx-bg font-extrabold text-sm">Sortear Times</button>
+          </div>
+
+          ${sorteadorResultado.length > 0 ? `
+            <div class="space-y-2.5">
+              ${sorteadorResultado.map((time, idx) => {
+                const avg = time.length ? (time.reduce((s, a) => s + mediaAtleta(a), 0) / time.length).toFixed(2) : '0.0';
+                return `
+                  <div class="rounded-2xl bg-fx-card border border-fx-gold/30 p-3.5 space-y-1.5">
+                    <div class="flex justify-between items-center">
+                      <h3 class="text-xs font-extrabold text-fx-gold uppercase">Time ${idx + 1}</h3>
+                      <span class="text-[11px] text-fx-muted">Média ★ ${avg}</span>
+                    </div>
+                    ${time.map(a => `<p class="text-xs text-white">• ${a.nome} <span class="text-fx-muted">(${a.posicao})</span></p>`).join('')}
+                  </div>
+                `;
+              }).join('')}
+              <button onclick="copiarTimesWhatsApp()" class="w-full py-2.5 rounded-xl bg-fx-green text-fx-bg font-extrabold text-xs">Copiar Times para WhatsApp</button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function toggleSorteadorAtleta(id) {
+      if (sorteadorSelecionados.includes(id)) sorteadorSelecionados = sorteadorSelecionados.filter(x => x !== id);
+      else sorteadorSelecionados.push(id);
+    }
+
+    function gerarTimesEquilibrados() {
+      const escolhidos = state.atletas.filter(a => sorteadorSelecionados.includes(a.id));
+      if (escolhidos.length < sorteadorQtd) return showToast(`Selecione pelo menos ${sorteadorQtd} atletas.`, 'error');
+      const ordenados = [...escolhidos].sort((a, b) => (mediaAtleta(b) + Math.random() * 0.25) - (mediaAtleta(a) + Math.random() * 0.25));
+      const times = Array.from({ length: sorteadorQtd }, () => []);
+      ordenados.forEach((a, i) => {
+        const rodada = Math.floor(i / sorteadorQtd);
+        const pos = rodada % 2 === 0 ? (i % sorteadorQtd) : (sorteadorQtd - 1 - (i % sorteadorQtd));
+        times[pos].push(a);
+      });
+      sorteadorResultado = times;
+      render();
+      showToast('Times equilibrados gerados!', 'gold');
+    }
+
+    function copiarTimesWhatsApp() {
+      const txt = sorteadorResultado.map((t, i) => `*Time ${i + 1}:*\n` + t.map(a => `- ${a.nome} (${a.posicao})`).join('\n')).join('\n\n');
+      copyText(`🏐 *VÔLEI FÊNIX - TIMES SORTEADOS*\n\n${txt}`, 'Times copiados!');
+    }
+
+    // --- Placar Rápido de Vôlei ---
+    function renderPlacar() {
+      const left = placar.ladoInvertido ? { key: 'B', nome: placar.timeB, pts: placar.ptsB, sets: placar.setsB } : { key: 'A', nome: placar.timeA, pts: placar.ptsA, sets: placar.setsA };
+      const right = placar.ladoInvertido ? { key: 'A', nome: placar.timeA, pts: placar.ptsA, sets: placar.setsA } : { key: 'B', nome: placar.timeB, pts: placar.ptsB, sets: placar.setsB };
+      return `
+        <div class="rounded-3xl bg-fx-card border border-fx-gold/30 p-4 space-y-4">
+          <div class="grid grid-cols-2 gap-3 text-center">
+            <div class="rounded-2xl bg-fx-bg border border-white/10 p-3 space-y-2">
+              <p class="text-xs font-extrabold text-fx-gold truncate">${left.nome}</p>
+              <p class="text-[11px] text-fx-muted">Sets: <strong class="text-white">${left.sets}</strong></p>
+              <button onclick="placarPonto('${left.key}')" class="w-full py-5 rounded-2xl bg-fx-gold text-fx-bg text-4xl font-extrabold active:scale-95 transition">${left.pts}</button>
+              <button onclick="placarSet('${left.key}')" class="w-full py-1.5 rounded-lg bg-white/10 text-[10px] font-bold text-white">+1 Set</button>
+            </div>
+            <div class="rounded-2xl bg-fx-bg border border-white/10 p-3 space-y-2">
+              <p class="text-xs font-extrabold text-white truncate">${right.nome}</p>
+              <p class="text-[11px] text-fx-muted">Sets: <strong class="text-white">${right.sets}</strong></p>
+              <button onclick="placarPonto('${right.key}')" class="w-full py-5 rounded-2xl bg-fx-cardHover border border-white/20 text-white text-4xl font-extrabold active:scale-95 transition">${right.pts}</button>
+              <button onclick="placarSet('${right.key}')" class="w-full py-1.5 rounded-lg bg-white/10 text-[10px] font-bold text-white">+1 Set</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="placarDesfazer()" class="py-2.5 rounded-xl bg-white/10 text-xs font-bold text-white">Desfazer</button>
+            <button onclick="placar.ladoInvertido=!placar.ladoInvertido; render();" class="py-2.5 rounded-xl bg-white/10 text-xs font-bold text-white">Trocar Lado</button>
+            <button onclick="placarZerar()" class="py-2.5 rounded-xl bg-fx-red/20 text-xs font-bold text-fx-red">Zerar</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function placarPonto(key) {
+      placar.historico.push({ ptsA: placar.ptsA, ptsB: placar.ptsB, setsA: placar.setsA, setsB: placar.setsB });
+      if (key === 'A') placar.ptsA++; else placar.ptsB++;
+      render();
+    }
+
+    function placarSet(key) {
+      placar.historico.push({ ptsA: placar.ptsA, ptsB: placar.ptsB, setsA: placar.setsA, setsB: placar.setsB });
+      if (key === 'A') placar.setsA++; else placar.setsB++;
+      placar.ptsA = 0; placar.ptsB = 0;
+      render();
+      showToast('Set registrado!', 'gold');
+    }
+
+    function placarDesfazer() {
+      const prev = placar.historico.pop();
+      if (!prev) return;
+      Object.assign(placar, prev);
+      render();
+    }
+
+    function placarZerar() {
+      placar.ptsA = 0; placar.ptsB = 0; placar.setsA = 0; placar.setsB = 0; placar.historico = [];
+      render();
+    }
+
+    // --- Agenda de Jogos / Amistosos ---
+    function renderJogos() {
+      return `
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold text-white">Jogos e Amistosos</h2>
+            <button onclick="abrirModalJogo()" class="px-3 py-1.5 rounded-xl bg-fx-gold text-fx-bg text-xs font-extrabold">+ Novo Jogo</button>
+          </div>
+          ${state.jogos.length === 0 ? `<div class="rounded-2xl bg-fx-card border border-white/10 p-5 text-center text-xs text-fx-muted">Nenhum jogo agendado.</div>` : state.jogos.map(j => `
+            <div class="rounded-2xl bg-fx-card border border-white/10 p-3.5 space-y-2">
+              <div class="flex justify-between items-start gap-2">
+                <div>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-fx-gold/15 text-fx-gold">${formatarDataBR(j.data)} • ${j.hora || ''}</span>
+                  <h3 class="text-sm font-extrabold text-white mt-1">Fênix x ${j.adversario}</h3>
+                  <p class="text-[11px] text-fx-muted">${j.local}</p>
+                </div>
+                <span class="text-xs font-extrabold px-2 py-1 rounded-lg ${j.resultado==='Vitória'?'bg-fx-green/20 text-fx-green':j.resultado==='Derrota'?'bg-fx-red/20 text-fx-red':'bg-white/10 text-white'}">${j.placar || j.resultado}</span>
+              </div>
+              <div class="flex gap-2 pt-2 border-t border-white/10">
+                <button onclick="abrirModalJogo('${j.id}')" class="flex-1 py-1.5 rounded-lg bg-white/10 text-[11px] font-bold text-white">Editar</button>
+                <button onclick="confirmarRemoverJogo('${j.id}')" class="flex-1 py-1.5 rounded-lg bg-fx-red/20 text-[11px] font-bold text-fx-red">Remover</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function abrirModalJogo(id = null) {
+      const j = id ? state.jogos.find(x => x.id === id) : null;
+      openModal(j ? 'Editar Jogo' : 'Novo Jogo / Amistoso', `
+        <form onsubmit="salvarJogo(event, '${id || ''}')" class="space-y-3">
+          <input required id="jg-adv" type="text" value="${j ? j.adversario : ''}" placeholder="Adversário" class="w-full rounded-xl bg-fx-bg border border-white/15 px-3 py-2.5 text-sm text-white" />
+          <div class="grid grid-cols-2 gap-2">
+            <input required id="jg-data" type="date" value="${j ? j.data : getHojeISO()}" class="rounded-xl bg-fx-bg border border-white/15 px-3 py-2 text-xs text-white" />
+            <input id="jg-hora" type="time" value="${j ? (j.hora || '') : '15:00'}" class="rounded-xl bg-fx-bg border border-white/15 px-3 py-2 text-xs text-white" />
+          </div>
+          <input required id="jg-local" type="text" value="${j ? j.local : ''}" placeholder="Local" class="w-full rounded-xl bg-fx-bg border border-white/15 px-3 py-2 text-xs text-white" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="jg-placar" type="text" value="${j ? (j.placar || '') : ''}" placeholder="Placar (ex: 2x1)" class="rounded-xl bg-fx-bg border border-white/15 px-3 py-2 text-xs text-white" />
+            <select id="jg-res" class="rounded-xl bg-fx-bg border border-white/15 px-3 py-2 text-xs text-white">
+              <option value="Agendado" ${j?.resultado==='Agendado'?'selected':''}>Agendado</option>
+              <option value="Vitória" ${j?.resultado==='Vitória'?'selected':''}>Vitória</option>
+              <option value="Derrota" ${j?.resultado==='Derrota'?'selected':''}>Derrota</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-fx-gold text-fx-bg font-extrabold text-sm">Salvar Jogo</button>
+        </form>
+      `);
+    }
+
+    function salvarJogo(e, id) {
+      e.preventDefault();
+      const dados = {
+        adversario: document.getElementById('jg-adv').value.trim(),
+        data: document.getElementById('jg-data').value,
+        hora: document.getElementById('jg-hora').value,
+        local: document.getElementById('jg-local').value.trim(),
+        placar: document.getElementById('jg-placar').value.trim(),
+        resultado: document.getElementById('jg-res').value
+      };
+      if (id) {
+        const idx = state.jogos.findIndex(x => x.id === id);
+        if (idx !== -1) state.jogos[idx] = { ...state.jogos[idx], ...dados };
+      } else {
+        state.jogos.unshift({ id: 'j' + Date.now(), ...dados });
+      }
+      addLog(`Salvou jogo contra ${dados.adversario}`);
+      saveState();
+      closeModal();
+      render();
+      showToast('Jogo salvo!');
+    }
+
+    function confirmarRemoverJogo(id) {
+      openConfirm('Remover Jogo?', 'Deseja excluir este jogo da agenda?', () => {
+        state.jogos = state.jogos.filter(x => x.id !== id);
+        saveState();
+        render();
+        showToast('Jogo removido.', 'error');
+      });
+    }
+
+    // --- Financeiro Mensal ---
+    function renderFinanceiro() {
+      const valor = Number(state.config.valorMensalidade) || 0;
+      const pagos = state.atletas.filter(a => a.mensalidade === 'Pago').length;
+      const pendentesList = state.atletas.filter(a => a.mensalidade === 'Pendente');
+      const isentos = state.atletas.filter(a => a.mensalidade === 'Isento').length;
+      const arrecadado = pagos * valor;
+
+      return `
+        <div class="space-y-3">
+          <div class="rounded-2xl bg-fx-card border border-white/10 p-3.5 space-y-2">
+            <label class="block text-xs font-bold text-fx-gold">Valor da Mensalidade (R$)</label>
+            <input type="number" min="0" value="${valor}" onchange="state.config.valorMensalidade=Number(this.value)||0; saveState(); render();" class="w-full rounded-xl bg-fx-bg border border-white/15 px-3 py-2 text-sm text-white font-bold" />
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="rounded-xl bg-fx-green/15 border border-fx-green/30 p-2.5"><p class="text-lg font-extrabold text-fx-green">${pagos}</p><p class="text-[10px]">Pagos</p></div>
+            <div class="rounded-xl bg-fx-red/15 border border-fx-red/30 p-2.5"><p class="text-lg font-extrabold text-fx-red">${pendentesList.length}</p><p class="text-[10px]">Pendentes</p></div>
+            <div class="rounded-xl bg-sky-500/15 border border-sky-400/30 p-2.5"><p class="text-lg font-extrabold text-sky-400">${isentos}</p><p class="text-[10px]">Isentos</p></div>
+          </div>
+          <div class="rounded-2xl bg-fx-card border border-fx-gold/30 p-4 flex justify-between items-center">
+            <span class="text-xs font-bold text-fx-muted">Arrecadação Estimada</span>
+            <span class="text-xl font-extrabold text-fx-gold">R$ ${arrecadado.toFixed(2).replace('.', ',')}</span>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-xs font-extrabold uppercase text-fx-red">Lista de Pendentes (${pendentesList.length})</h3>
+            ${pendentesList.length === 0 ? `<p class="text-xs text-fx-muted">Todos em dia! 🎉</p>` : pendentesList.map(a => {
+              const wa = sanitizePhone(a.telefone);
+              const msg = encodeURIComponent(`Olá, ${a.nome}! Lembrete amigável da mensalidade do Vôlei Fênix (R$ ${valor.toFixed(2)}). Qualquer dúvida é só chamar!`);
+              return `
+                <div class="rounded-xl bg-fx-card border border-white/10 p-3 flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-white truncate">${a.nome}</span>
+                  ${wa ? `<a href="https://wa.me/${wa}?text=${msg}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-fx-green/20 text-fx-green text-[11px] font-bold shrink-0">Cobrar Whats</a>` : `<span class="text-[10px] text-fx-muted">Sem tel.</span>`}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- Backup ---
+    function renderBackup() {
+      return `
+        <div class="rounded-2xl bg-fx-card border border-white/10 p-4 space-y-2.5">
+          <h2 class="text-sm font-extrabold text-fx-gold">Backup & Sincronização</h2>
+          <p class="text-xs text-fx-muted">Todos os dados ficam salvos neste aparelho e podem ser compartilhados com qualquer pessoa da equipe.</p>
+          <button onclick="abrirModalSync()" class="w-full py-3 rounded-xl bg-fx-gold text-fx-bg font-extrabold text-xs">Compartilhar / Colar Código de Sync</button>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="exportarBackupJSON()" class="py-2.5 rounded-xl bg-white/10 text-white text-xs font-bold">Exportar JSON</button>
+            <button onclick="document.getElementById('import-json-input').click()" class="py-2.5 rounded-xl bg-white/10 text-white text-xs font-bold">Importar JSON</button>
+          </div>
+          <button onclick="confirmarRestaurarExemplo()" class="w-full py-2.5 rounded-xl bg-fx-red/15 border border-fx-red/30 text-fx-red text-xs font-bold">Restaurar Dados de Exemplo</button>
+        </div>
+      `;
+    }
+
+    // Inicialização
+    setEditorName(getEditorName());
+    switchTab('inicio');
+  </script>
+</body>
+</html>
