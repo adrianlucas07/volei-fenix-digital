@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Beach Volley da Fênix</title>
+  <title>Beach Volley da Ignis</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -135,8 +135,8 @@
   <!-- Splash / Animação de abertura -->
   <div id="intro-splash" aria-hidden="true">
     <div class="intro-ball">🔥🏐</div>
-    <p class="text-2xl sm:text-3xl font-bold text-amber-300 mt-3 tracking-wide">Beach Volley da Fênix</p>
-    <p class="text-xs sm:text-sm text-sky-200 mt-1">Preparando a quadra...</p>
+    <p class="text-2xl sm:text-3xl font-bold text-amber-300 mt-3 tracking-wide">Beach Volley da Ignis</p>
+    <p class="text-xs sm:text-sm text-sky-200 mt-1">Quem fizer 7 pontos ganha!</p>
     <div class="intro-bar"><span></span></div>
   </div>
 
@@ -145,7 +145,7 @@
     <div class="rotate-phone-icon">📱</div>
     <h2 class="text-2xl font-bold text-amber-300 mt-4">Vire o celular</h2>
     <p class="text-sm text-sky-100/90 mt-1 max-w-xs">
-      O <strong>Beach Volley da Fênix</strong> fica melhor na horizontal. Toque no botão abaixo para girar e entrar em tela cheia:
+      O <strong>Beach Volley da Ignis</strong> fica melhor na horizontal. Toque no botão abaixo para girar e entrar em tela cheia:
     </p>
     <button id="btn-rotate-now" class="ctrl-btn mt-5 px-7 py-3 rounded-2xl bg-gradient-to-b from-amber-300 to-orange-500 text-slate-950 font-bold text-base border-2 border-amber-100 cursor-pointer">
       🔄 Girar para Horizontal
@@ -155,59 +155,54 @@
     </button>
   </div>
 
-  <div class="game-card">
-    <!-- Placar Superior -->
-    <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-700/80 text-white">
-      <div class="flex items-center gap-2">
-        <span class="text-xl">🔥</span>
-        <div>
-          <p class="text-[10px] uppercase tracking-wider text-amber-300 font-bold leading-none">Você</p>
-          <p id="score-player" class="text-2xl font-bold text-amber-400 leading-none">0</p>
-        </div>
-      </div>
-
-      <div class="text-center">
-        <h1 class="text-base sm:text-lg font-bold tracking-wide text-white leading-none">Beach Volley da Fênix</h1>
-        <p class="text-[11px] text-sky-300 mt-0.5">Quem fizer <span class="font-bold text-amber-300">7 pontos</span> vence!</p>
-      </div>
-
-      <div class="flex items-center gap-2 text-right">
-        <div>
-          <p class="text-[10px] uppercase tracking-wider text-sky-300 font-bold leading-none">Rival</p>
-          <p id="score-ai" class="text-2xl font-bold text-sky-400 leading-none">0</p>
-        </div>
-        <span class="text-xl">❄️</span>
-      </div>
-    </div>
-
-    <!-- Canvas do Jogo -->
-    <div class="canvas-wrap" id="canvas-wrap">
+  <div class="game-card relative">
+    <!-- Canvas ocupando 100% da tela -->
+    <div class="canvas-wrap absolute inset-0" id="canvas-wrap">
       <canvas id="gameCanvas"></canvas>
 
-      <!-- Overlay de Início / Fim -->
-      <div id="overlay" class="absolute inset-0 bg-slate-950/55 backdrop-blur-[2px] flex flex-col items-center justify-center p-4 text-center">
-        <div id="overlay-badge" class="text-5xl mb-2">🔥🏐</div>
-        <h2 id="overlay-title" class="text-3xl sm:text-4xl font-bold text-amber-300 drop-shadow-md">Beach Volley da Fênix</h2>
-        <p id="overlay-sub" class="text-sm sm:text-base text-white/95 mt-1 max-w-md">
-          Use as setas <strong>← →</strong> e <strong>↑</strong> (ou os botões abaixo) para mover e pular com a Fênix!
+      <!-- Placares flutuando direto no fundo (sem barra azul) -->
+      <div class="absolute top-3 left-3 right-3 z-20 flex items-start justify-between pointer-events-none">
+        <div class="flex items-center gap-2 bg-slate-950/35 backdrop-blur-[2px] px-3.5 py-1.5 rounded-2xl border border-white/15">
+          <span class="text-2xl drop-shadow">🔥</span>
+          <div>
+            <p class="text-[10px] uppercase tracking-wider text-amber-200 font-bold leading-none drop-shadow">Você</p>
+            <p id="score-player" class="text-3xl font-bold text-amber-300 leading-none drop-shadow">0</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 text-right bg-slate-950/35 backdrop-blur-[2px] px-3.5 py-1.5 rounded-2xl border border-white/15">
+          <div>
+            <p class="text-[10px] uppercase tracking-wider text-sky-200 font-bold leading-none drop-shadow">Rival</p>
+            <p id="score-ai" class="text-3xl font-bold text-sky-300 leading-none drop-shadow">0</p>
+          </div>
+          <span class="text-2xl drop-shadow">❄️</span>
+        </div>
+      </div>
+
+      <!-- Controles flutuantes bem maiores (sem barra azul debaixo) -->
+      <div class="absolute bottom-2 left-2 right-2 z-20 flex items-end justify-between pointer-events-none">
+        <div class="flex gap-3 pointer-events-auto">
+          <button id="btn-left" class="ctrl-btn w-24 h-20 sm:w-28 sm:h-24 rounded-2xl bg-slate-900/55 hover:bg-slate-800/75 backdrop-blur-sm text-white text-4xl font-bold border-2 border-white/40">←</button>
+          <button id="btn-right" class="ctrl-btn w-24 h-20 sm:w-28 sm:h-24 rounded-2xl bg-slate-900/55 hover:bg-slate-800/75 backdrop-blur-sm text-white text-4xl font-bold border-2 border-white/40">→</button>
+        </div>
+
+        <div class="flex items-center gap-3 pointer-events-auto">
+          <button id="btn-sound" class="ctrl-btn w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-900/55 hover:bg-slate-800/75 backdrop-blur-sm text-amber-300 text-3xl font-bold border-2 border-white/35">🔊</button>
+          <button id="btn-jump" class="ctrl-btn px-9 sm:px-12 h-20 sm:h-24 rounded-2xl bg-gradient-to-b from-orange-400/90 to-red-500/90 backdrop-blur-sm text-white text-xl sm:text-2xl font-bold border-2 border-amber-200">
+            PULAR ↑
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu inicial / Fim de jogo -->
+      <div id="overlay" class="absolute inset-0 z-30 flex flex-col items-center justify-center bg-slate-950/60 backdrop-blur-sm text-center p-5">
+        <div id="overlay-badge" class="text-5xl mb-2 drop-shadow">🔥🏐❄️</div>
+        <h1 id="overlay-title" class="text-3xl sm:text-5xl font-bold text-amber-300 drop-shadow">Beach Volley da Ignis</h1>
+        <p id="overlay-sub" class="text-sm sm:text-base text-sky-100 mt-2 max-w-md drop-shadow">
+          Quem fizer 7 pontos ganha! Use as setas ou os botões na tela para mover e pular.
         </p>
-        <button id="btn-start" class="ctrl-btn mt-5 px-8 py-3 rounded-2xl bg-gradient-to-b from-amber-300 to-orange-500 text-slate-950 font-bold text-lg border-2 border-amber-100 cursor-pointer">
+        <button id="btn-start" class="ctrl-btn mt-5 px-9 py-3.5 rounded-2xl bg-gradient-to-b from-amber-300 to-orange-500 text-slate-950 font-bold text-lg border-2 border-amber-100 cursor-pointer">
           Jogar Agora!
-        </button>
-      </div>
-    </div>
-
-    <!-- Controles Touch / Clique fora do Canvas -->
-    <div class="flex items-center justify-between gap-2 px-3 py-3 bg-slate-900 border-t border-slate-700/80">
-      <div class="flex gap-2">
-        <button id="btn-left" class="ctrl-btn w-14 h-12 rounded-2xl bg-slate-700 hover:bg-slate-600 text-white text-xl font-bold border border-slate-500">←</button>
-        <button id="btn-right" class="ctrl-btn w-14 h-12 rounded-2xl bg-slate-700 hover:bg-slate-600 text-white text-xl font-bold border border-slate-500">→</button>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <button id="btn-sound" class="ctrl-btn px-3 h-12 rounded-2xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-sm font-bold border border-slate-600">🔊</button>
-        <button id="btn-jump" class="ctrl-btn px-6 h-12 rounded-2xl bg-gradient-to-b from-orange-400 to-red-500 text-white text-base font-bold border border-amber-200">
-          PULAR ↑
         </button>
       </div>
     </div>
